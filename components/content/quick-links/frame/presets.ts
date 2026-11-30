@@ -7,7 +7,7 @@ export type Preset = PresetOf< QuickLinksEditableProps, Part >;
 
 export const PRESETS = [] as const satisfies readonly Preset[];
 
-/** A new Quick Links: no tiles until the editor adds them. */
+/** A new Quick Links: its starting tiles are the tiles prop's default (props.ts). */
 export const DEFAULT_PRESET: Preset = {
 	name: 'quick-links',
 	title: 'Quick Links',
