@@ -86,4 +86,13 @@ describe( 'EventList', () => {
 			'<div class="ucf-c-event-list__date" aria-hidden="true">'
 		);
 	} );
+
+	// FIX: Safari drops a list's semantics under `list-style: none`; the role restores them.
+	it( 'marks its list as a list', () => {
+		expect(
+			renderToStaticMarkup(
+				<EventList events={ SAMPLE_EVENTS.slice( 0, 1 ) } />
+			)
+		).toContain( '<ul class="ucf-c-event-list__items" role="list">' );
+	} );
 } );

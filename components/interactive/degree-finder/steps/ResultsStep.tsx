@@ -42,7 +42,8 @@ export default function ResultsStep( { request }: ResultsStepProps ) {
 			<p className="ucf-c-degree-finder__result-count ucf-c-degree-finder__motion">
 				{ countLabel( degrees.length ) } found
 			</p>
-			<ul className="ucf-c-degree-finder__degree-list">
+			{ /* FIX: Safari drops the list's semantics under `list-style: none`; the role restores them. */ }
+			<ul className="ucf-c-degree-finder__degree-list" role="list">
 				{ degrees.map( ( degree, i ) => (
 					<li
 						key={ degree.id }

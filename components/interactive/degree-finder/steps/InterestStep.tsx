@@ -79,6 +79,8 @@ export default function InterestStep( {
 				<ul
 					className="ucf-c-degree-finder__chips"
 					aria-label="Selected interests"
+					// FIX: Safari drops the list's semantics under `list-style: none`; the role restores them.
+					role="list"
 				>
 					{ selected.map( ( interest ) => {
 						const isLeaving = removing.includes( interest.slug );

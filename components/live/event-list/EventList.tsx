@@ -65,7 +65,8 @@ export default function EventList( {
 				content={ headingOf( title ) }
 			/>
 			{ events.length ? (
-				<ul className="ucf-c-event-list__items">
+				// FIX: Safari drops the list's semantics under `list-style: none`; the role restores them.
+				<ul className="ucf-c-event-list__items" role="list">
 					{ events.map( ( event ) => {
 						const { month, day } = dateBlock( event.starts );
 						return (

@@ -21,6 +21,10 @@ const cases: Record< string, ListProps > = {
 		variant: 'definitions',
 		items: 'Phone: 407-823-3000\nHours: 8 a.m. to 5 p.m.',
 	},
+	steps: {
+		variant: 'steps',
+		items: 'Apply: Name your major.\nMeet an advisor: Plan your year.',
+	},
 	'blank lines skipped': { items: '\nFirst item\n\n  \nSecond item\n' },
 };
 
@@ -81,4 +85,28 @@ describe( 'List', () => {
 		expect( wordpress ).not.toMatch( /<script|<b>/ );
 		expect( text( wordpress ) ).toBe( text( react ) );
 	} );
+
+	// FIX: Safari drops a list's semantics under `list-style: none`; the role restores them.
+	it.each( [ 'check', 'divided', 'tags', 'definitions', 'steps' ] as const )(
+		'marks a %s list as a list',
+		( variant ) => {
+			expect(
+				renderToStaticMarkup(
+					<List variant={ variant } items={ ITEMS } />
+				)
+			).toMatch( / role="list"/ );
+		}
+	);
+
+	// WHY: the default and numbered lists keep their markers, so Safari reads them already.
+	it.each( [ 'default', 'numbered' ] as const )(
+		'leaves a %s list without the role',
+		( variant ) => {
+			expect(
+				renderToStaticMarkup(
+					<List variant={ variant } items={ ITEMS } />
+				)
+			).not.toContain( 'role=' );
+		}
+	);
 } );

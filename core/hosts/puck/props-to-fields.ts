@@ -6,10 +6,12 @@
  */
 
 import { inHost, type PropsIn } from '../read-props.ts';
-import type {
-	Link,
-	PropDefinition,
-	PropDefinitions,
+import {
+	isLinkable,
+	type Link,
+	type PropDefinition,
+	type PropDefinitions,
+	type Tile,
 } from '../prop-definitions.ts';
 import { listField } from './list-field.tsx';
 import type {
@@ -21,7 +23,7 @@ import type {
 
 /**
  * Prop definitions as Puck fields: radio buttons or a select for a choice, checkboxes for a list,
- * Puck's own array field for links, a text field otherwise, for every prop Puck has.
+ * Puck's own array field for links and tiles, a text field otherwise, for every prop Puck has.
  *
  * @param definitions A component's prop definitions.
  */
@@ -54,7 +56,8 @@ function fieldOf(
 ):
 	| PuckScalarField
 	| PuckCustomField< readonly string[] >
-	| PuckArrayField< Link > {
+	| PuckArrayField< Link >
+	| PuckArrayField< Tile > {
 	if ( definition.type === 'list' ) {
 		return listField( definition );
 	}
@@ -67,7 +70,31 @@ function fieldOf(
 				href: { type: 'text', label: 'Anchor (#section)' },
 			},
 			defaultItemProps: { label: '', href: '' },
-			getItemSummary: ( link ) => link.label || link.href || 'New link',
+			getItemSummary: ( link: Link ) =>
+				link.label || link.href || 'New link',
+		};
+	}
+	if ( definition.type === 'tiles' ) {
+		return {
+			type: 'array',
+			label: definition.label,
+			arrayFields: {
+				label: { type: 'text', label: 'Text' },
+				description: { type: 'textarea', label: 'Description' },
+				// WHY: a bare `www.ucf.edu` links relative to the page, and breaks.
+				href: {
+					type: 'text',
+					label: 'Address (/path on this site, or https://…)',
+					placeholder: '/admissions/ or https://',
+				},
+			},
+			defaultItemProps: { label: '', description: '', href: '' },
+			// WHY: a tile with no usable address shows as text; Puck has no per-item warning.
+			getItemSummary: ( tile: Tile ) =>
+				`${ tile.label || tile.href || 'New link' }${
+					isLinkable( tile.href ) ? '' : ' (no link)'
+				}`,
+			...( definition.max !== undefined && { max: definition.max } ),
 		};
 	}
 	return definition.type === 'choice'

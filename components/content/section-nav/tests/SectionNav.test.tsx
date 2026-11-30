@@ -91,4 +91,11 @@ describe( 'SectionNav', () => {
 			)
 		).toEqual( [ '#apply' ] );
 	} );
+
+	// FIX: Safari drops a list's semantics under `list-style: none`; the role restores them.
+	it( 'marks its list as a list', () => {
+		expect( renderToStaticMarkup( <SectionNav /> ) ).toContain(
+			'<ul class="ucf-c-section-nav__list" role="list">'
+		);
+	} );
 } );

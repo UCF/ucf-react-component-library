@@ -114,6 +114,12 @@ exports[`ucf-content/highlight holding other blocks > saves them inside its inne
 <!-- /wp:ucf-content/highlight -->"
 `;
 
+exports[`ucf-content/quick-links > defaults > matches the stored markup snapshot 1`] = `
+"<!-- wp:ucf-content/quick-links -->
+<div class="wp-block-ucf-content-quick-links ucf-c ucf-c-quick-links"><ul class="ucf-c-quick-links__list" role="list"><li class="ucf-c-quick-links__item ucf-c-quick-links__item--unlinked"><span class="ucf-c-quick-links__link">Can I get in?</span><p class="ucf-c-quick-links__description">Requirements, deadlines and the admitted class profile.</p></li><li class="ucf-c-quick-links__item ucf-c-quick-links__item--unlinked"><span class="ucf-c-quick-links__link">What will it cost?</span><p class="ucf-c-quick-links__description">Tuition, aid and the net price calculator.</p></li><li class="ucf-c-quick-links__item ucf-c-quick-links__item--unlinked"><span class="ucf-c-quick-links__link">What do graduates do?</span><p class="ucf-c-quick-links__description">Outcomes by program, from the people who track them.</p></li></ul></div>
+<!-- /wp:ucf-content/quick-links -->"
+`;
+
 exports[`ucf-content/section > defaults > matches the stored markup snapshot 1`] = `
 "<!-- wp:ucf-content/section -->
 <section class="wp-block-ucf-content-section alignfull ucf-section ucf-composition-light"><div class="ucf-section__inner ucf-section__inner--default"></div></section>
@@ -134,7 +140,7 @@ exports[`ucf-content/section holding other blocks > saves them inside its inner 
 
 exports[`ucf-content/section-nav > defaults > matches the stored markup snapshot 1`] = `
 "<!-- wp:ucf-content/section-nav -->
-<nav aria-label="On this page" class="wp-block-ucf-content-section-nav alignfull ucf-c ucf-c-section-nav"><ul class="ucf-c-section-nav__list"></ul></nav>
+<nav aria-label="On this page" class="wp-block-ucf-content-section-nav alignfull ucf-c ucf-c-section-nav"><ul class="ucf-c-section-nav__list" role="list"></ul></nav>
 <!-- /wp:ucf-content/section-nav -->"
 `;
 
