@@ -106,11 +106,13 @@ const preview: Preview = {
 		// component"): Content (Server) and Live (Server) work without JavaScript; Interactive
 		// (Client) needs it. Each component's meta also carries a `server` or `client` tag, so the sidebar's
 		// tag filter can show one kind. Primitives (primitives/), the pieces components are
-		// built from, come first and carry `server`: they render without JavaScript.
+		// built from, come first and carry `server`: they render without JavaScript. Layouts
+		// (layouts/), arrangements of primitives, follow them.
 		options: {
 			storySort: {
 				order: [
 					'Primitives',
+					'Layouts',
 					'Content (Server)',
 					'Live (Server)',
 					'Interactive (Client)',

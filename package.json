@@ -195,6 +195,10 @@
 			"types": "./dist/components/content/quick-links/index.d.ts",
 			"default": "./dist/components/content/quick-links/index.js"
 		},
+		"./layouts/call-to-action/puck": {
+			"types": "./dist/components/layouts/call-to-action/hosts/puck/config.d.ts",
+			"default": "./dist/components/layouts/call-to-action/hosts/puck/config.js"
+		},
 		"./quick-links/puck": {
 			"types": "./dist/components/content/quick-links/hosts/puck/config.d.ts",
 			"default": "./dist/components/content/quick-links/hosts/puck/config.js"

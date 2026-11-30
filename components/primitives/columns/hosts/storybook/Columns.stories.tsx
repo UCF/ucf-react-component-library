@@ -4,8 +4,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
+import Section from '@/components/content/section/Section';
+import '@/components/content/section/style.css';
+import Button from '@/components/primitives/button/Button';
+import '@/components/primitives/button/style.css';
 import Column from '@/components/primitives/column/Column';
 import '@/components/primitives/column/style.css';
+import Heading from '@/components/primitives/heading/Heading';
+import '@/components/primitives/heading/style.css';
+import Paragraph from '@/components/primitives/paragraph/Paragraph';
+import '@/components/primitives/paragraph/style.css';
 import Table from '@/components/primitives/table/Table';
 import '@/components/primitives/table/style.css';
 import { defaultsIn } from '@/core/hosts/read-props';
@@ -171,5 +179,81 @@ export const WideContent: Story = {
 			wrapper.getBoundingClientRect().width
 		).toBeLessThanOrEqual( column.getBoundingClientRect().width + 1 );
 		await expect( table.scrollWidth ).toBeGreaterThan( table.clientWidth );
+	},
+};
+
+/**
+ * A main side and an aside as wide as its content: the theme's call to action, built from
+ * primitives in a gold Section. Below 36rem the aside goes under the main side.
+ */
+export const MainAndAside: Story = {
+	args: { distribution: '1:auto', valign: 'center' },
+	render: ( args ) => (
+		<Section composition="gold">
+			<Columns { ...args }>
+				<Column>
+					<Heading content="Ready when you are" />
+					<Paragraph content="One sentence that says what happens next." />
+				</Column>
+				<Column>
+					<Button text="Start your application" />
+					<Button variant="outline" text="Request information" />
+				</Column>
+			</Columns>
+		</Section>
+	),
+	play: async ( { canvasElement } ) => {
+		const rem = parseFloat(
+			getComputedStyle( document.documentElement ).fontSize
+		);
+		const grid = canvasElement.querySelector< HTMLElement >(
+			'.ucf-c-columns__grid'
+		)!;
+		const [ main, aside ] = [ ...grid.children ].map( ( cell ) =>
+			cell.getBoundingClientRect()
+		);
+		const width = grid.getBoundingClientRect().width;
+		if ( width < 36 * rem ) {
+			await expect( aside!.top ).toBeGreaterThanOrEqual( main!.bottom );
+			return;
+		}
+		const gap = parseFloat( getComputedStyle( grid ).columnGap );
+		await expect( main!.width + gap + aside!.width ).toBeCloseTo(
+			width,
+			0
+		);
+		await expect( aside!.width ).toBeLessThan( main!.width );
+	},
+};
+
+/** An aside with long text stops at half the width and wraps, so the main side keeps its room. */
+export const LongAside: Story = {
+	args: { distribution: '1:auto' },
+	render: ( args ) => (
+		<Columns { ...args }>
+			<Column>
+				<p>Main side.</p>
+			</Column>
+			<Column>
+				<p>
+					An aside with far more text than an aside should hold, long
+					enough to be wider than the whole Columns on one line.
+				</p>
+			</Column>
+		</Columns>
+	),
+	play: async ( { canvasElement } ) => {
+		const grid = canvasElement.querySelector< HTMLElement >(
+			'.ucf-c-columns__grid'
+		)!;
+		const rem = parseFloat(
+			getComputedStyle( document.documentElement ).fontSize
+		);
+		const width = grid.getBoundingClientRect().width;
+		const aside = grid.children[ 1 ]!.getBoundingClientRect();
+		// WHY: stacked, below 36rem, the aside is full width, as every column is.
+		await expect( aside.width ).toBeLessThanOrEqual(
+			width < 36 * rem ? width + 1 : width / 2 + 1
+		);
 	},
 };
