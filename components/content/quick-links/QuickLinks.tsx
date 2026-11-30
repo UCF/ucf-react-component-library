@@ -33,7 +33,8 @@ function QuickLinksMarkup( {
 				.filter( Boolean )
 				.join( ' ' ) }
 		>
-			<ul className="ucf-c-quick-links__list">
+			{ /* FIX: Safari drops the list's semantics under `list-style: none`; the role restores them. */ }
+			<ul className="ucf-c-quick-links__list" role="list">
 				{ tiles
 					.filter( ( tile ) => tile.label.trim() )
 					.slice( 0, PROPS.tiles.max )

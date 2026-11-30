@@ -137,6 +137,13 @@ describe( 'QuickLinks', () => {
 		}
 	);
 
+	// FIX: Safari drops a list's semantics when `list-style: none`, so the role puts them back.
+	it( 'marks its list as a list', () => {
+		expect( renderToStaticMarkup( <QuickLinks /> ) ).toMatch(
+			/<ul class="ucf-c-quick-links__list" role="list">/
+		);
+	} );
+
 	// WHY: it takes no content, so stray children must not render.
 	it( 'renders no children', () => {
 		expect(
