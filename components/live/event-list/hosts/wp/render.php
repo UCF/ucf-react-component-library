@@ -53,7 +53,8 @@ if ( ! $ucf_events_show_dates ) {
 <div <?php echo get_block_wrapper_attributes( $ucf_events_wrapper ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress escapes each attribute. ?>>
 	<h2 class="ucf-c-event-list__heading ucf-c ucf-c-heading"><?php echo esc_html( $ucf_events_title ); ?></h2>
 	<?php if ( $ucf_events_events ) : ?>
-		<ul class="ucf-c-event-list__items">
+		<?php // FIX: Safari drops the list's semantics under `list-style: none`; the role restores them. ?>
+		<ul class="ucf-c-event-list__items" role="list">
 			<?php foreach ( $ucf_events_events as $ucf_events_event ) : ?>
 				<li class="ucf-c-event-list__item">
 					<?php if ( $ucf_events_show_dates ) : ?>

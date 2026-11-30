@@ -42,7 +42,8 @@ function SectionNavMarkup( {
 				.filter( Boolean )
 				.join( ' ' ) }
 		>
-			<ul className="ucf-c-section-nav__list">
+			{ /* FIX: Safari drops the list's semantics under `list-style: none`; the role restores them. */ }
+			<ul className="ucf-c-section-nav__list" role="list">
 				{ /* WHY anchors only: it jumps within the page; a URL or `javascript:` is left out. */ }
 				{ links
 					.filter( ( link ) => isAnchor( link.href ) )
