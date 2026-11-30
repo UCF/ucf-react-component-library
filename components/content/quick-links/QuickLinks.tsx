@@ -18,16 +18,18 @@ export type QuickLinksProps = OwnProps< typeof PROPS > &
 	PresetProps< typeof PARTS, typeof PRESETS >;
 
 /**
- * Whether an address is safe to link to.
- * WHY: a `javascript:` or `data:` address would run when clicked.
+ * Whether an address is relative or uses an allowed scheme.
+ * WHY: a subset of WordPress's allowed schemes; one it strips makes the saved block invalid.
  * FIX: browsers drop tabs and newlines inside a URL (`java\nscript:`), so those go before the check.
  *
  * @param href A tile's address.
  */
-const isSafe = ( href: string ) =>
-	! /^(?:javascript|data|vbscript):/i.test(
+const isSafe = ( href: string ) => {
+	const scheme = /^([a-z][a-z\d+.-]*):/i.exec(
 		href.replace( /[\u0000-\u0020]/g, '' )
-	);
+	)?.[ 1 ];
+	return ! scheme || /^(?:https?|mailto|tel)$/i.test( scheme );
+};
 
 function QuickLinksMarkup( {
 	tiles = [ ...PROPS.tiles.default ],

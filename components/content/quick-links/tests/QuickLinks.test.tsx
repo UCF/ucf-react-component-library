@@ -79,15 +79,17 @@ describe( 'QuickLinks', () => {
 		expect( html ).not.toContain( 'ucf-c-quick-links__description' );
 	} );
 
-	// WHY: a `javascript:` or `data:` address would run when clicked.
+	// WHY: only schemes WordPress also allows, so save() matches what WordPress keeps.
 	it.each( [
 		'javascript:alert(1)',
 		' DATA:text/html,x',
+		'ftp://files.ucf.edu/',
+		'blob:https://www.ucf.edu/x',
 		// FIX: browsers drop tabs and newlines inside a URL, and control characters at its ends.
 		'java\nscript:alert(1)',
 		'java\tscript:alert(1)',
 		'\u0001javascript:alert(1)',
-	] )( 'drops an address that would run script: %j', ( href ) => {
+	] )( 'drops an address outside the allowed schemes: %j', ( href ) => {
 		const html = renderToStaticMarkup(
 			<QuickLinks
 				tiles={ [
@@ -99,6 +101,23 @@ describe( 'QuickLinks', () => {
 		expect( html.match( /href="[^"]*"/g ) ).toEqual( [
 			'href="https://www.ucf.edu/"',
 		] );
+	} );
+
+	it.each( [
+		'/admissions/',
+		'admissions/',
+		'#apply',
+		'?term=fall',
+		'//www.ucf.edu/',
+		'http://www.ucf.edu/',
+		'HTTPS://www.ucf.edu/',
+		'mailto:admissions@ucf.edu',
+		'tel:+14078232000',
+	] )( 'keeps a relative address or an allowed scheme: %j', ( href ) => {
+		const html = renderToStaticMarkup(
+			<QuickLinks tiles={ [ tile( 'Good', href ) ] } />
+		);
+		expect( html ).toContain( `href="${ href }"` );
 	} );
 
 	// WHY: it takes no content, so stray children must not render.
