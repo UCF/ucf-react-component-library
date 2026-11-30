@@ -57,6 +57,8 @@ describe( 'TilesControl', () => {
 			'Another site: the full address, starting with https://'
 		);
 		expect( html ).toContain( 'placeholder="/admissions/ or https://"' );
+		// WHY text, not url: a browser marks the /admissions/ the help recommends as invalid.
+		expect( html ).not.toContain( 'type="url"' );
 
 		const field = puckFields( { tiles: DEFINITION } ).tiles;
 		expect( field ).toMatchObject( {

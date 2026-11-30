@@ -96,7 +96,7 @@ export function TilesControl( { definition, value, onChange }: Props ) {
 					<TextControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						type="url"
+						type="text"
 						label={ __( 'Address', 'ucf-content' ) }
 						help={ __(
 							'A page on this site: its path, like /admissions/. Another site: the full address, starting with https://',
