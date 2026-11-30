@@ -29,8 +29,9 @@ const cases: Record< string, QuickLinksProps > = {
 	},
 };
 
-const linksIn = ( html: string ) =>
-	[ ...html.matchAll( /<a [^>]*>([^<]*)<\/a>/g ) ].map(
+// Each tile's title, linked or not.
+const titlesIn = ( html: string ) =>
+	[ ...html.matchAll( /__link"[^>]*>([^<]*)</g ) ].map(
 		( [ , text ] ) => text
 	);
 
@@ -52,13 +53,13 @@ describe( 'QuickLinks', () => {
 				tiles={ [ 'A', 'B', 'C', 'D', 'E' ].map( ( l ) => tile( l ) ) }
 			/>
 		);
-		expect( linksIn( html ) ).toEqual( [ 'A', 'B', 'C', 'D' ] );
+		expect( titlesIn( html ) ).toEqual( [ 'A', 'B', 'C', 'D' ] );
 	} );
 
 	// WHY: a half-filled tile in the sidebar shouldn't publish an empty link.
 	// SPEC: a new block starts with three tiles to fill in.
 	it( 'starts with three tiles', () => {
-		expect( linksIn( renderToStaticMarkup( <QuickLinks /> ) ) ).toEqual( [
+		expect( titlesIn( renderToStaticMarkup( <QuickLinks /> ) ) ).toEqual( [
 			'Can I get in?',
 			'What will it cost?',
 			'What do graduates do?',
@@ -75,7 +76,7 @@ describe( 'QuickLinks', () => {
 				] }
 			/>
 		);
-		expect( linksIn( html ) ).toEqual( [ 'Costs' ] );
+		expect( titlesIn( html ) ).toEqual( [ 'Costs' ] );
 		expect( html ).not.toContain( 'ucf-c-quick-links__description' );
 	} );
 
@@ -119,6 +120,22 @@ describe( 'QuickLinks', () => {
 		);
 		expect( html ).toContain( `href="${ href }"` );
 	} );
+
+	// A11Y: a link with nowhere to go looks clickable but isn't, so it shows as text.
+	it.each( [ '', '  ', 'ftp://files.ucf.edu/' ] )(
+		'renders a tile with no usable address as text: %j',
+		( href ) => {
+			const html = renderToStaticMarkup(
+				<QuickLinks tiles={ [ tile( 'Bad', href ), tile( 'Good' ) ] } />
+			);
+			expect( html ).toContain(
+				'<li class="ucf-c-quick-links__item ucf-c-quick-links__item--unlinked"><span class="ucf-c-quick-links__link">Bad</span>'
+			);
+			expect( html.match( /<a\b[^>]*>/g ) ).toEqual( [
+				'<a class="ucf-c-quick-links__link" href="/admissions/">',
+			] );
+		}
+	);
 
 	// WHY: it takes no content, so stray children must not render.
 	it( 'renders no children', () => {

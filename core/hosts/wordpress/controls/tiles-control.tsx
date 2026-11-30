@@ -7,12 +7,17 @@ import {
 	Button,
 	Flex,
 	FlexBlock,
+	Notice,
 	TextareaControl,
 	TextControl,
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 
-import type { Tile, TilesProp } from '../../prop-definitions.ts';
+import {
+	isLinkable,
+	type Tile,
+	type TilesProp,
+} from '../../prop-definitions.ts';
 
 type Props = {
 	definition: TilesProp;
@@ -101,6 +106,14 @@ export function TilesControl( { definition, value, onChange }: Props ) {
 						value={ tile.href }
 						onChange={ ( href ) => change( index, { href } ) }
 					/>
+					{ isLinkable( tile.href ) ? null : (
+						<Notice status="warning" isDismissible={ false }>
+							{ __(
+								'This tile shows as text, not a link. Add an address: a /path on this site, or one starting with https://',
+								'ucf-content'
+							) }
+						</Notice>
+					) }
 					<Flex justify="flex-start">
 						<Button
 							size="small"

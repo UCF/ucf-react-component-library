@@ -9,6 +9,7 @@
  */
 import { frame } from '@/core/frame/frame';
 import type { FrameProps, OwnProps, PresetProps } from '@/core/frame/types';
+import { isLinkable } from '@/core/hosts/prop-definitions';
 import { PARTS } from './frame/parts.ts';
 import { DEFAULT_PRESET, PRESETS } from './frame/presets.ts';
 import { PROPS } from './props.ts';
@@ -16,20 +17,6 @@ import { PROPS } from './props.ts';
 /** The Quick Links' props, plus HTML attributes. */
 export type QuickLinksProps = OwnProps< typeof PROPS > &
 	PresetProps< typeof PARTS, typeof PRESETS >;
-
-/**
- * Whether an address is relative or uses an allowed scheme.
- * WHY: a subset of WordPress's allowed schemes; one it strips makes the saved block invalid.
- * FIX: browsers drop tabs and newlines inside a URL (`java\nscript:`), so those go before the check.
- *
- * @param href A tile's address.
- */
-const isSafe = ( href: string ) => {
-	const scheme = /^([a-z][a-z\d+.-]*):/i.exec(
-		href.replace( /[\u0000-\u0020]/g, '' )
-	)?.[ 1 ];
-	return ! scheme || /^(?:https?|mailto|tel)$/i.test( scheme );
-};
 
 function QuickLinksMarkup( {
 	tiles = [ ...PROPS.tiles.default ],
@@ -52,17 +39,27 @@ function QuickLinksMarkup( {
 					.slice( 0, PROPS.tiles.max )
 					.map( ( tile, index ) => (
 						// WHY the index as key: two tiles may share an address.
-						<li key={ index } className="ucf-c-quick-links__item">
-							<a
-								className="ucf-c-quick-links__link"
-								href={
-									tile.href && isSafe( tile.href )
-										? tile.href
-										: undefined
-								}
-							>
-								{ tile.label }
-							</a>
+						<li
+							key={ index }
+							className={
+								isLinkable( tile.href )
+									? 'ucf-c-quick-links__item'
+									: 'ucf-c-quick-links__item ucf-c-quick-links__item--unlinked'
+							}
+						>
+							{ /* A11Y: with nowhere to go, the title is text, not a link that does nothing. */ }
+							{ isLinkable( tile.href ) ? (
+								<a
+									className="ucf-c-quick-links__link"
+									href={ tile.href }
+								>
+									{ tile.label }
+								</a>
+							) : (
+								<span className="ucf-c-quick-links__link">
+									{ tile.label }
+								</span>
+							) }
 							{ tile.description.trim() ? (
 								<p className="ucf-c-quick-links__description">
 									{ tile.description }
@@ -82,7 +79,8 @@ function QuickLinksMarkup( {
  *     { label: 'Can I get in?', description: 'Requirements and deadlines.', href: '/admissions/' },
  *   ] } />
  *
- * A tile with no text is left out, and only the first four show.
+ * A tile with no text is left out, one with no usable address shows as text, and only the
+ * first four show.
  */
 const QuickLinks = frame( QuickLinksMarkup, {
 	// Who it is

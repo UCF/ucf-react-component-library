@@ -69,6 +69,23 @@ describe( 'TilesControl', () => {
 		} );
 	} );
 
+	// WHY: a tile with no usable address shows as text, so both editors say so.
+	it.each( [ '', 'ftp://files.ucf.edu/' ] )(
+		'flags a tile with no usable address, in WordPress and Puck: %j',
+		( href ) => {
+			const warning = 'This tile shows as text, not a link';
+			expect( render( [ TILE ] ) ).not.toContain( warning );
+			expect( render( [ { ...TILE, href } ] ) ).toContain( warning );
+
+			const { getItemSummary } = puckFields( { tiles: DEFINITION } )
+				.tiles as { getItemSummary: ( tile: Tile ) => string };
+			expect( getItemSummary( TILE ) ).toBe( 'Can I get in?' );
+			expect( getItemSummary( { ...TILE, href } ) ).toBe(
+				'Can I get in? (no link)'
+			);
+		}
+	);
+
 	// SPEC: Puck stops adding at the same max as WordPress, a zero one included.
 	it( 'gives Puck the prop’s max, even zero', () => {
 		const maxOf = ( max?: number ) =>
