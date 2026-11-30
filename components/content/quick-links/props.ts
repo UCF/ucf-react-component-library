@@ -9,7 +9,7 @@ export const PROPS = {
 	tiles: {
 		type: 'tiles',
 		label: 'Links',
-		help: 'Two to four, each a question a visitor arrives with.',
+		help: 'Up to four, each a question a visitor arrives with.',
 		panel: 'Quick Links',
 		// SPEC: the design system's quick links: never more than four.
 		max: 4,

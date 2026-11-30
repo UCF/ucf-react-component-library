@@ -1,5 +1,5 @@
 /**
- * CONTEXT: the Quick Links: two to four task tiles, each a question that links where it's
+ * CONTEXT: the Quick Links: up to four task tiles, each a question that links where it's
  * answered, with a sentence on what's there.
  *
  * SPEC: the block theme's quick-links pattern (`.ucf-quick-links`), rebuilt as our markup.
@@ -74,7 +74,7 @@ function QuickLinksMarkup( {
 }
 
 /**
- * Two to four task tiles:
+ * Up to four task tiles:
  *
  *   <QuickLinks tiles={ [
  *     { label: 'Can I get in?', description: 'Requirements and deadlines.', href: '/admissions/' },

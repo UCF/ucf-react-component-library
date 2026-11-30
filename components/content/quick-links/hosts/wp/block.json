@@ -4,7 +4,7 @@
 	"name": "ucf-content/quick-links",
 	"title": "Quick Links",
 	"category": "ucf-content",
-	"description": "Two to four task links, each a question a visitor arrives with, linking where it is answered.",
+	"description": "Up to four task links, each a question a visitor arrives with, linking where it is answered.",
 	"keywords": [ "quick links", "tasks", "questions", "links" ],
 	"textdomain": "ucf-content",
 	"attributes": {

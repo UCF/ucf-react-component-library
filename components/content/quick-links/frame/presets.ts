@@ -12,7 +12,7 @@ export const DEFAULT_PRESET: Preset = {
 	name: 'quick-links',
 	title: 'Quick Links',
 	description:
-		'Two to four task links, each a question a visitor arrives with.',
+		'Up to four task links, each a question a visitor arrives with.',
 	wpIcon: 'grid',
 	props: {},
 	parts: [],
