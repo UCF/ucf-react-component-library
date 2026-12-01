@@ -135,6 +135,10 @@
 			"types": "./dist/components/primitives/code/hosts/puck/config.d.ts",
 			"default": "./dist/components/primitives/code/hosts/puck/config.js"
 		},
+		"./puck/marks": {
+			"types": "./dist/core/hosts/puck/marks.d.ts",
+			"default": "./dist/core/hosts/puck/marks.js"
+		},
 		"./primitives/badge": {
 			"types": "./dist/components/primitives/badge/index.d.ts",
 			"default": "./dist/components/primitives/badge/index.js"
@@ -215,7 +219,13 @@
 		"*.css"
 	],
 	"peerDependencies": {
+		"@tiptap/core": "^3.30.4",
 		"react": ">=18.3"
+	},
+	"peerDependenciesMeta": {
+		"@tiptap/core": {
+			"optional": true
+		}
 	},
 	"scripts": {
 		"build": "npm run build:tokens && node scripts/build-package.mjs && wp-scripts build",
@@ -246,6 +256,11 @@
 		"@storybook/addon-a11y": "^10.6.5",
 		"@storybook/addon-vitest": "^10.6.5",
 		"@storybook/react-vite": "^10.6.5",
+		"@tiptap/core": "^3.32.1",
+		"@tiptap/extension-document": "^3.32.1",
+		"@tiptap/extension-paragraph": "^3.32.1",
+		"@tiptap/extension-text": "^3.32.1",
+		"@tiptap/html": "^3.32.1",
 		"@types/react": "^18.3.31",
 		"@types/react-dom": "^18.3.7",
 		"@vitest/browser-playwright": "^5.0.5",

@@ -247,15 +247,13 @@ Components are built from primitives in `components/primitives/` (architecture.m
     - Details, the design system's plain disclosure (core Details in the theme), sharing the
       marker.
 
-1. **Inline formats: Badge (built) and Time.** Editors select text and apply them, in WordPress
-   and in Puck. Puck's `richtext` field keeps only the tags its TipTap extensions know, on every
-   render as well as in the editor, so a field without our marks drops them. Still to do:
+1. **Inline formats: Badge (built, with its Puck mark) and Time.** Editors select text and apply
+   them, in WordPress and in Puck. Every Puck `richtext` field lists `MARKS`
+   (`core/hosts/puck/marks.ts`). Still to do:
 
-    - The Badge's TipTap mark, in `hosts/puck/`, writing `badgeClass()`'s markup, and
-      `core/hosts/puck/marks.ts` collecting every mark, exported for sites' own fields. Adds an
-      optional peer dependency on `@tiptap/core` (Puck 0.24 uses `^3.30.4`).
     - A rich-text primitive for Puck: a `<div>` holding paragraphs and lists, a `richtext` field
-      with `contentEditable` and our marks. Puck's `render` gets a React element wrapping the
+      with `contentEditable` and `MARKS`, and a Badge button with a tone picker in its inline
+      menu (`renderInlineMenu`). Puck's `render` gets a React element wrapping the
       HTML in two divs of its own, so it can't sit inside a `<p>`; a `fieldTransforms` override
       (on `<Render>` or a plugin) would hand over the HTML instead. Check in the playground
       whether the override also turns off editing on the canvas.
