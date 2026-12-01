@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Badge > renders the same in WordPress and React: default 1`] = `"<span class="badge">New</span>"`;
+
+exports[`Badge > renders the same in WordPress and React: gold 1`] = `"<span class="badge-gold">New</span>"`;
+
+exports[`Badge > renders the same in WordPress and React: inverse 1`] = `"<span class="badge-inverse">Online</span>"`;

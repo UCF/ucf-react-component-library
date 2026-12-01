@@ -21,6 +21,7 @@ import sectionNav from '@/components/content/section-nav/hosts/puck/config';
 import degreeList from '@/components/live/degree-list/hosts/puck/config';
 import accordionItem from '@/components/primitives/accordion-item/hosts/puck/config';
 import accordion from '@/components/primitives/accordion/hosts/puck/config';
+import badge from '@/components/primitives/badge/hosts/puck/config';
 import button from '@/components/primitives/button/hosts/puck/config';
 import code from '@/components/primitives/code/hosts/puck/config';
 import column from '@/components/primitives/column/hosts/puck/config';
@@ -75,6 +76,7 @@ const CONFIGS = {
 	Column: column,
 	Separator: separator,
 	Code: code,
+	Badge: badge,
 	Quote: quote,
 	Pullquote: pullquote,
 	List: list,
@@ -102,6 +104,7 @@ columns satisfies ComponentConfig< PropsOf< typeof columns > >;
 column satisfies ComponentConfig< PropsOf< typeof column > >;
 separator satisfies ComponentConfig< PropsOf< typeof separator > >;
 code satisfies ComponentConfig< PropsOf< typeof code > >;
+badge satisfies ComponentConfig< PropsOf< typeof badge > >;
 quote satisfies ComponentConfig< PropsOf< typeof quote > >;
 pullquote satisfies ComponentConfig< PropsOf< typeof pullquote > >;
 list satisfies ComponentConfig< PropsOf< typeof list > >;

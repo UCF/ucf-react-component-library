@@ -247,6 +247,25 @@ Components are built from primitives in `components/primitives/` (architecture.m
     - Details, the design system's plain disclosure (core Details in the theme), sharing the
       marker.
 
+1. **Inline formats: Badge (built) and Time.** Editors select text and apply them, in WordPress
+   and in Puck. Puck's `richtext` field keeps only the tags its TipTap extensions know, on every
+   render as well as in the editor, so a field without our marks drops them. Still to do:
+
+    - The Badge's TipTap mark, in `hosts/puck/`, writing `badgeClass()`'s markup, and
+      `core/hosts/puck/marks.ts` collecting every mark, exported for sites' own fields. Adds an
+      optional peer dependency on `@tiptap/core` (Puck 0.24 uses `^3.30.4`).
+    - A rich-text primitive for Puck: a `<div>` holding paragraphs and lists, a `richtext` field
+      with `contentEditable` and our marks. Puck's `render` gets a React element wrapping the
+      HTML in two divs of its own, so it can't sit inside a `<p>`; a `fieldTransforms` override
+      (on `<Render>` or a plugin) would hand over the HTML instead. Check in the playground
+      whether the override also turns off editing on the canvas.
+    - The Badge format moves from the theme (`src/js/editor/badge-format.js`, format names
+      `ucf/badge*`) to `plugins/shared/`, under one script handle so it registers once. Two
+      registrations of a name throw, so the theme drops its copy, and its `_badge.scss`, in the
+      same release.
+    - Time: `<time class="…" datetime="…">`, a date popover in WordPress. Gutenberg needs a
+      class to tell a format's `<time>` apart; settle it before any post saves one.
+
 1. **Heading and Paragraph** (built, for the frames' Puck templates). Their rules copy
    the values in `tokens/elements.json` (`SYNC:`); generate their CSS from it, as elements.css
    is. Decide whether Paragraph needs a Lead size.

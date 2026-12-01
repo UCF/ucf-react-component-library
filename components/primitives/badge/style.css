@@ -1,0 +1,73 @@
+/*
+ * CONTEXT: the Badge's styles, for every host and every component that uses it.
+ *
+ * SPEC: the theme's src/scss/_badge.scss: the same metrics, each tone a fill and a text color.
+ * SYNC: the theme keeps its own copy until it loads this one.
+ * A11Y: every pair clears 4.5:1; a badge is 14px bold, not large text. Re-measure on a change.
+ */
+.badge,
+.badge-gold,
+.badge-blue,
+.badge-success,
+.badge-danger,
+.badge-dark,
+.badge-inverse {
+	border-radius: 0;
+	display: inline-block;
+	font-family: var(--ucf-font-family-body);
+	font-size: var(--ucf-font-size-small);
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	line-height: 1;
+	padding: 0.35em 0.8em;
+	text-align: left;
+	text-transform: uppercase;
+	vertical-align: baseline;
+	white-space: normal;
+}
+
+.badge {
+	background-color: var(--ucf-color-gray-200);
+	color: var(--ucf-color-black);
+}
+
+.badge-gold {
+	background-color: var(--ucf-color-gold);
+	color: var(--ucf-color-black);
+}
+
+.badge-blue {
+	background-color: var(--ucf-color-horizon-deep);
+	color: var(--ucf-color-white);
+}
+
+.badge-success {
+	background-color: var(--ucf-color-green-700);
+	color: var(--ucf-color-white);
+}
+
+.badge-danger {
+	background-color: var(--ucf-color-red-700);
+	color: var(--ucf-color-white);
+}
+
+.badge-dark {
+	background-color: var(--ucf-color-gray-900);
+	color: var(--ucf-color-white);
+}
+
+.badge-inverse {
+	background-color: var(--ucf-color-white);
+	color: var(--ucf-color-black);
+}
+
+/* WHY: a format can leave an empty span behind when its text is deleted. */
+.badge:empty,
+.badge-gold:empty,
+.badge-blue:empty,
+.badge-success:empty,
+.badge-danger:empty,
+.badge-dark:empty,
+.badge-inverse:empty {
+	display: none;
+}

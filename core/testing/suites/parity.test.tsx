@@ -209,6 +209,7 @@ test( 'finds every primitive', () => {
 	expect( primitives ).toEqual( [
 		'accordion',
 		'accordion-item',
+		'badge',
 		'button',
 		'code',
 		'column',

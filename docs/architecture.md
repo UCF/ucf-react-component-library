@@ -462,6 +462,10 @@ content, so in WordPress it holds core blocks (see "Frames").
   With no block, its `style.css` reaches WordPress only through each block that uses it: that
   block's `hosts/wp/index.tsx` imports it before the component's own `style.css`
   (`core/testing/suites/parity.test.tsx` fails when one is missing).
+- **An inline primitive** (the Badge) marks a run of text inside a sentence. In WordPress it is a
+  rich-text format, and in Puck a TipTap mark on a rich-text field, each saving the primitive's
+  markup. Saved posts hold that markup, so its classes are permanent; the Badge's are the
+  theme's format's, `badge` and `badge-{tone}`, which is why they don't follow `ucf-c-*`.
 - **Its settings are core's.** Props are named after the equivalent core block's attributes
   (the Button's `text`, `url`, `linkTarget`, and core's Fill and Outline styles), and its editing
   version uses core's tools (`PlainText` or `RichText`, `LinkControl`, `MediaUpload`). An editor
