@@ -220,6 +220,7 @@ test( 'finds every primitive', () => {
 		'paragraph',
 		'pullquote',
 		'quote',
+		'rich-text',
 		'separator',
 		'table',
 	] );
@@ -400,7 +401,8 @@ describe.each( withBlock )( '%s', ( component ) => {
 		);
 		const choices = Object.entries( puck?.fields ?? {} ).flatMap(
 			( [ key, field ] ) =>
-				'options' in field && ! notAttributes.has( key )
+				( field.type === 'select' || field.type === 'radio' ) &&
+				! notAttributes.has( key )
 					? field.options.map(
 							(
 								option

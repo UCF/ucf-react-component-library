@@ -14,6 +14,7 @@ import {
 	type Tile,
 } from '../prop-definitions.ts';
 import { listField } from './list-field.tsx';
+import { richtextField } from './richtext-field.tsx';
 import type {
 	PuckArrayField,
 	PuckCustomField,
@@ -23,7 +24,7 @@ import type {
 
 /**
  * Prop definitions as Puck fields: radio buttons or a select for a choice, checkboxes for a list,
- * Puck's own array field for links and tiles, a text field otherwise, for every prop Puck has.
+ * Puck's own array field for links and tiles, its rich-text field for rich text, a text field otherwise, for every prop Puck has.
  *
  * @param definitions A component's prop definitions.
  */
@@ -60,6 +61,9 @@ function fieldOf(
 	| PuckArrayField< Tile > {
 	if ( definition.type === 'list' ) {
 		return listField( definition );
+	}
+	if ( 'control' in definition && definition.control === 'rich' ) {
+		return richtextField( definition );
 	}
 	if ( definition.type === 'links' ) {
 		return {

@@ -13,16 +13,53 @@ import type {
 	ReactNode,
 } from 'react';
 
+import type { Editor, Extensions } from '@tiptap/core';
+
 import type { Link } from '../prop-definitions.ts';
 
 // ── Fields ─────────────────────────────────────────────────────────────────────────────────────
 
 type Option = { label: string; value: string };
 
-/** A field for a string: free text, or one of a list. */
+/** A field for a string: free text, formatted text, or one of a list. */
 export type PuckScalarField =
 	| { type: 'text' | 'textarea'; label?: string; placeholder?: string }
-	| { type: 'select' | 'radio'; label?: string; options: Option[] };
+	| { type: 'select' | 'radio'; label?: string; options: Option[] }
+	| PuckRichtextField;
+
+/** What a rich-text field's menus get. Only the props used here are typed. */
+type PuckRichtextMenuProps = {
+	children: ReactNode;
+	editor: Editor | null;
+	readOnly: boolean;
+};
+
+/**
+ * Formatted text, stored as HTML (core/hosts/puck/richtext-field.tsx).
+ * UPSTREAM: `RichtextField` in `@puckeditor/core`. `options` turns off Puck's own extensions by
+ * name; `tiptap.extensions` adds ours.
+ */
+export type PuckRichtextField = {
+	type: 'richtext';
+	label?: string;
+	contentEditable?: boolean;
+	options?: Partial<
+		Record<
+			| 'blockquote'
+			| 'code'
+			| 'codeBlock'
+			| 'heading'
+			| 'horizontalRule'
+			| 'strike'
+			| 'textAlign'
+			| 'underline',
+			false
+		>
+	>;
+	tiptap?: { extensions?: Extensions };
+	renderMenu?: ( props: PuckRichtextMenuProps ) => ReactNode;
+	renderInlineMenu?: ( props: PuckRichtextMenuProps ) => ReactNode;
+};
 
 /**
  * A field that draws its own control: a list prop's checkboxes (core/hosts/puck/list-field.tsx).

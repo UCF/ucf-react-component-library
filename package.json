@@ -147,6 +147,14 @@
 			"types": "./dist/components/primitives/badge/hosts/puck/config.d.ts",
 			"default": "./dist/components/primitives/badge/hosts/puck/config.js"
 		},
+		"./primitives/rich-text": {
+			"types": "./dist/components/primitives/rich-text/index.d.ts",
+			"default": "./dist/components/primitives/rich-text/index.js"
+		},
+		"./primitives/rich-text/puck": {
+			"types": "./dist/components/primitives/rich-text/hosts/puck/config.d.ts",
+			"default": "./dist/components/primitives/rich-text/hosts/puck/config.js"
+		},
 		"./primitives/quote": {
 			"types": "./dist/components/primitives/quote/index.d.ts",
 			"default": "./dist/components/primitives/quote/index.js"

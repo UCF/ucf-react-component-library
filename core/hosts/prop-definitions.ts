@@ -48,6 +48,18 @@ export type TextProp = Field & {
 	default: string;
 };
 
+/**
+ * Formatted text, stored as HTML: paragraphs, lists, bold, italic, links and our inline
+ * primitives (the Badge). Puck edits it on the canvas (core/hosts/puck/richtext-field.tsx).
+ * WHY Puck only: WordPress editors use core's text blocks, whose formats the plugins add.
+ */
+export type RichTextProp = Field & {
+	type: 'text';
+	control: 'rich';
+	hosts: readonly [ 'puck' ];
+	default: string;
+};
+
 /** A number: a media library ID. */
 export type NumberProp = Field & { type: 'number'; default: number };
 
@@ -152,7 +164,13 @@ export function targetOptions(
 }
 
 export type PropDefinition =
-	ChoiceProp | TextProp | NumberProp | ListProp | LinksProp | TilesProp;
+	| ChoiceProp
+	| TextProp
+	| RichTextProp
+	| NumberProp
+	| ListProp
+	| LinksProp
+	| TilesProp;
 
 export type PropDefinitions = Record< string, PropDefinition >;
 

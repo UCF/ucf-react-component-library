@@ -466,6 +466,10 @@ content, so in WordPress it holds core blocks (see "Frames").
   rich-text format, and in Puck a TipTap mark on a rich-text field, each saving the primitive's
   markup. Saved posts hold that markup, so its classes are permanent; the Badge's are the
   theme's format's, `badge` and `badge-{tone}`, which is why they don't follow `ucf-c-*`.
+  Each one's mark and menu control are listed in `core/hosts/puck/marks.ts`, which every Puck
+  rich-text field (a prop with `control: 'rich'`) uses: a field keeps only the tags its marks
+  know, on every render. The Rich Text primitive is the block Puck editors place for formatted
+  paragraphs and lists.
 - **Its settings are core's.** Props are named after the equivalent core block's attributes
   (the Button's `text`, `url`, `linkTarget`, and core's Fill and Outline styles), and its editing
   version uses core's tools (`PlainText` or `RichText`, `LinkControl`, `MediaUpload`). An editor

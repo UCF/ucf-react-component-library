@@ -247,21 +247,23 @@ Components are built from primitives in `components/primitives/` (architecture.m
     - Details, the design system's plain disclosure (core Details in the theme), sharing the
       marker.
 
-1. **Inline formats: Badge (built, with its Puck mark) and Time.** Editors select text and apply
-   them, in WordPress and in Puck. Every Puck `richtext` field lists `MARKS`
-   (`core/hosts/puck/marks.ts`). Still to do:
+1. **Inline formats: Badge (built) and Time.** Editors select text and apply them, in WordPress
+   and in Puck. In Puck they are marks on a rich-text prop (`control: 'rich'`), which the Rich
+   Text primitive uses. Still to do:
 
-    - A rich-text primitive for Puck: a `<div>` holding paragraphs and lists, a `richtext` field
-      with `contentEditable` and `MARKS`, and a Badge button with a tone picker in its inline
-      menu (`renderInlineMenu`). Puck's `render` gets a React element wrapping the
-      HTML in two divs of its own, so it can't sit inside a `<p>`; a `fieldTransforms` override
-      (on `<Render>` or a plugin) would hand over the HTML instead. Check in the playground
-      whether the override also turns off editing on the canvas.
-    - The Badge format moves from the theme (`src/js/editor/badge-format.js`, format names
+    - **Check the Rich Text in a real Puck editor** (needs the playground): editing on the canvas,
+      the Badge select in the menu over the selection (whether choosing from a `<select>` keeps the
+      selection), and the select's look beside Puck's buttons. Tests run the field through
+      Puck's `<Render>` and the control against a TipTap editor, not in Puck's editor.
+    - **Rich text inside other components** (a Card's title): Puck's `render` gets a React element
+      wrapping the HTML in two `<div>`s of its own, which no `<p>` or heading may hold. A
+      `fieldTransforms` override (on `<Render>`, or a Puck plugin) would hand over the HTML
+      instead; check whether it also turns off editing on the canvas.
+    - **The Badge format moves from the theme** (`src/js/editor/badge-format.js`, format names
       `ucf/badge*`) to `plugins/shared/`, under one script handle so it registers once. Two
       registrations of a name throw, so the theme drops its copy, and its `_badge.scss`, in the
       same release.
-    - Time: `<time class="…" datetime="…">`, a date popover in WordPress. Gutenberg needs a
+    - **Time:** `<time class="…" datetime="…">`, a date popover in WordPress. Gutenberg needs a
       class to tell a format's `<time>` apart; settle it before any post saves one.
 
 1. **Heading and Paragraph** (built, for the frames' Puck templates). Their rules copy

@@ -1,0 +1,39 @@
+/*
+ * CONTEXT: the Rich Text's styles. Its paragraphs and lists are bare elements, so these rules
+ * reach them inside Puck's wrappers.
+ *
+ * SYNC: the Paragraph's and the List's style.css, whose values these copy.
+ */
+.ucf-c-rich-text {
+	color: var(--ucf-c-body);
+	font-family: var(--ucf-font-family-body);
+	font-size: var(--ucf-font-size-body);
+	line-height: 1.65;
+}
+
+.ucf-c-rich-text :where(p, ul, ol) {
+	margin-block: 0;
+}
+
+/* SYNC: the theme's block gap (spacing 40), as between blocks in a Section. */
+.ucf-c-rich-text :where(p, ul, ol) + :where(p, ul, ol) {
+	margin-top: var(--ucf-spacing-40);
+}
+
+.ucf-c-rich-text ul {
+	list-style-type: square;
+}
+
+.ucf-c-rich-text ul > li::marker {
+	color: var(--ucf-c-accent);
+}
+
+.ucf-c-rich-text ol > li::marker {
+	color: var(--ucf-c-heading);
+	font-family: var(--ucf-font-family-display);
+	font-weight: 600;
+}
+
+.ucf-c-rich-text li + li {
+	margin-top: var(--ucf-spacing-30);
+}
