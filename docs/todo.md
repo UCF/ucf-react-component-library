@@ -251,10 +251,12 @@ Components are built from primitives in `components/primitives/` (architecture.m
    and in Puck. In Puck they are marks on a rich-text prop (`control: 'rich'`), which the Rich
    Text primitive uses. Still to do:
 
-    - **Check the Rich Text in a real Puck editor** (needs the playground): editing on the canvas,
-      the Badge select in the menu over the selection (whether choosing from a `<select>` keeps the
-      selection), and the select's look beside Puck's buttons. Tests run the field through
-      Puck's `<Render>` and the control against a TipTap editor, not in Puck's editor.
+    - **Check the Rich Text in a real Puck editor** (the demo, or the playground): editing on the
+      canvas, and the Badge select in both menus (`withRichTextMenu()`, given Puck's
+      `RichTextMenu`). Puck keeps the selection while focus moves inside its marked menu, which
+      the select sits in; tests check the markup, not Puck's focus handling.
+    - **A link control.** Puck 0.24's menu has none, so editors can only paste links. Build one
+      in our menu (a `RichTextMenu.Control` opening an address field), or wait for Puck's.
     - **Rich text inside other components** (a Card's title): Puck's `render` gets a React element
       wrapping the HTML in two `<div>`s of its own, which no `<p>` or heading may hold. A
       `fieldTransforms` override (on `<Render>`, or a Puck plugin) would hand over the HTML

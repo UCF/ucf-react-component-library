@@ -1,36 +1,15 @@
 /**
  * Step 6 · Puck · a rich-text prop (`control: 'rich'`) → Puck's `richtext` field.
  *
- * Edited on the canvas: editors select text and format it. Our marks and their controls are in
- * both menus, the one over the selection and the sidebar field's.
+ * Edited on the canvas: editors select text and format it. `richtextMenus()` adds our marks'
+ * controls to both menus, the one over the selection and the sidebar field's.
  */
 import type { RichTextProp } from '../prop-definitions.ts';
 import { MARK_MENUS, MARKS } from './marks.ts';
-import type { PuckRichtextField } from './types.ts';
+import type { PuckRichtextField, PuckRichTextMenu } from './types.ts';
 
 /**
- * Puck's menu, then one control per mark.
- *
- * @param props          What Puck passes a menu.
- * @param props.children Puck's own controls.
- * @param props.editor   The field's editor.
- * @param props.readOnly Whether the field is locked.
- */
-const menu: NonNullable< PuckRichtextField[ 'renderMenu' ] > = ( {
-	children,
-	editor,
-	readOnly,
-} ) => (
-	<>
-		{ children }
-		{ MARK_MENUS.map( ( Menu, index ) => (
-			<Menu key={ index } editor={ editor } readOnly={ readOnly } />
-		) ) }
-	</>
-);
-
-/**
- * A rich-text prop as a Puck field.
+ * A rich-text prop as a Puck field, with Puck's own menus until `richtextMenus()` replaces them.
  *
  * @param definition The prop.
  */
@@ -52,7 +31,57 @@ export function richtextField( definition: RichTextProp ): PuckRichtextField {
 			underline: false,
 		},
 		tiptap: { extensions: MARKS },
-		renderMenu: menu,
-		renderInlineMenu: menu,
+	};
+}
+
+/**
+ * A rich-text field's two menus: only the controls its options allow, then our marks'.
+ * WHY not Puck's `children`: they include controls the field turns off (Underline).
+ * UPSTREAM: Puck 0.24's menu has no link control; links come in by pasting.
+ *
+ * @param Menu Puck's `RichTextMenu`, from the site.
+ */
+export function richtextMenus(
+	Menu: PuckRichTextMenu
+): Required< Pick< PuckRichtextField, 'renderMenu' | 'renderInlineMenu' > > {
+	const marks = ( {
+		editor,
+		readOnly,
+	}: Parameters<
+		NonNullable< PuckRichtextField[ 'renderMenu' ] >
+	>[ 0 ] ) => (
+		<Menu.Group>
+			{ MARK_MENUS.map( ( MarkMenu, index ) => (
+				<MarkMenu
+					key={ index }
+					editor={ editor }
+					readOnly={ readOnly }
+				/>
+			) ) }
+		</Menu.Group>
+	);
+
+	return {
+		renderInlineMenu: ( props ) => (
+			<Menu>
+				<Menu.Group>
+					<Menu.Bold />
+					<Menu.Italic />
+				</Menu.Group>
+				{ marks( props ) }
+			</Menu>
+		),
+		renderMenu: ( props ) => (
+			<Menu>
+				<Menu.Group>
+					<Menu.ListSelect />
+				</Menu.Group>
+				<Menu.Group>
+					<Menu.Bold />
+					<Menu.Italic />
+				</Menu.Group>
+				{ marks( props ) }
+			</Menu>
+		),
 	};
 }

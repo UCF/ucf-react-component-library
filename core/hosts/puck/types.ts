@@ -170,6 +170,19 @@ export type PuckControls = {
 };
 
 /**
+ * Puck's `RichTextMenu`, passed in by the site so a rich-text field's menus are Puck's own.
+ * WHY needed: Puck keeps a field selected only while focus stays inside it or an element its
+ * menu marks; a menu of our own drawing loses the selection on every click.
+ * Only the parts used here are typed; tests/puck.test.tsx checks them against Puck's.
+ */
+export type PuckRichTextMenu = ComponentType< { children: ReactNode } > & {
+	Group: ComponentType< { children: ReactNode } >;
+	Bold: ComponentType;
+	Italic: ComponentType;
+	ListSelect: ComponentType;
+};
+
+/**
  * A slot prop as Puck stores it: the components dropped into it.
  * SYNC: `Slot` in `@puckeditor/core`.
  */
