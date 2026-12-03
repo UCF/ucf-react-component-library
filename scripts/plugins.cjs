@@ -77,7 +77,11 @@ function componentDir( name ) {
 }
 
 /**
- * @return {{ name: string, dir: string, blocks: string[] }[]} Every plugin, with its blocks.
+ * `release`, when set, is the GitHub repo the plugin's files are released into (see
+ * scripts/release-plugins.mjs).
+ *
+ * @return {{ name: string, dir: string, blocks: string[], release?: { repo: string, branch: string, folder: string } }[]}
+ * Every plugin, with its blocks.
  */
 function getPlugins() {
 	const pluginsDir = path.join( root, 'plugins' );
@@ -86,11 +90,17 @@ function getPlugins() {
 		.filter( ( entry ) => entry.isDirectory() )
 		.map( ( entry ) => path.join( pluginsDir, entry.name, 'plugin.json' ) )
 		.filter( ( manifest ) => existsSync( manifest ) )
-		.map( ( manifest ) => ( {
-			name: path.basename( path.dirname( manifest ) ),
-			dir: path.dirname( manifest ),
-			blocks: JSON.parse( readFileSync( manifest, 'utf8' ) ).blocks,
-		} ) );
+		.map( ( manifest ) => {
+			const { blocks, release } = JSON.parse(
+				readFileSync( manifest, 'utf8' )
+			);
+			return {
+				name: path.basename( path.dirname( manifest ) ),
+				dir: path.dirname( manifest ),
+				blocks,
+				...( release && { release } ),
+			};
+		} );
 }
 
 /**

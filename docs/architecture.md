@@ -683,12 +683,28 @@ whose blocks it ships. `build:plugins` builds each into `plugins/{plugin}/build/
 - **Every plugin carries `base.css`** (tokens pointing at the theme, and the component layer)
   under one style handle, so it loads once.
 
-Until there is a release job, they are installed by zip (`npm run release:temp` writes them to `temp-release/wordpress/`), or
-copied into a development WordPress by `npm run deploy` (or on every change,
-`npm run deploy:watch`), which reads the folder from a local `.env` (template:
-`.env.example`). The same commands copy the npm package into a local React site; see "Working
-against local sites" in the README. How sites will get them through Composer is in
-`docs/todo.md`.
+**A plugin with a `release` in its `plugin.json` ships through another repo.** A `v*` tag whose
+version matches `package.json` runs `.github/workflows/release.yml`. It builds every plugin,
+writes each one with a `release` into the named `folder` of the named `repo`, and opens a pull
+request against `branch`. A pre-release tag opens a draft. The release repo's main file requires
+`{folder}/{plugin}.php`. Its version and releases stay its own. `ucf-events` ships into
+`UCF/UCF-Events-Plugin`, under `blocks/`.
+
+- **A pull request opens only when the built files differ from `branch`.** The comparison is of
+  the build, not the source. A change to `shared.php`, `base.css` or `editor.css`, or a bundled
+  dependency, changes every plugin.
+- **The comparison is with `branch`, not the last pull request.** While one is unmerged, the
+  next tag opens a second that includes it. Merge the newer one and close the older.
+- **Re-running a tag updates its branch** (`ucf-components/{tag}`) and its open pull request.
+
+**WHY a folder, not the repo's root:** a release repo can be an existing plugin with its own
+main file, as UCF-Events-Plugin is.
+
+Plugins with no `release` are installed by zip (`npm run release:temp` writes them to
+`temp-release/wordpress/`). Any plugin can be copied into a development WordPress by
+`npm run deploy` (or on every change, `npm run deploy:watch`), which reads the folder from a
+local `.env` (template: `.env.example`). The same commands copy the npm package into a local
+React site; see "Working against local sites" in the README.
 
 ## Tokens, roles and fonts
 

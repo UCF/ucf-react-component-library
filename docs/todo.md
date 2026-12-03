@@ -109,13 +109,16 @@ gives them:
 
 ## Release
 
-- **A release job.** CI checks every push (`ci.yml`) and pull request (`ci-full.yml`), but
-  nothing publishes the npm package or the plugins; `npm run release:temp` stands in.
-- **Plugin distribution through Composer.** UCF sites install plugins with Composer from GitHub
-  releases, one plugin per repo. Likely: CI pushes each built plugin to its own release repo,
-  and sites install from those. Not needed until there's a pipeline.
-- **A version check.** Each plugin's `Version:` header and `package.json` are kept in step by
-  hand; CI should fail when they disagree, as the block theme's does.
+- **Run the release job once against UCF-Events-Plugin.** It needs a fine-grained personal
+  access token with Contents and Pull requests write access to that repo, in the secret
+  `RELEASE_REPOS_PAT`. The plugin's `ucf-events.php` also has to require
+  `blocks/ucf-events.php`. Then push a pre-release tag matching `package.json`.
+- **Release repos for `ucf-content` and `ucf-degrees`,** once events works: a `release` in each
+  `plugin.json`.
+- **Publishing the npm package.** Nothing publishes it; `npm run release:temp` stands in.
+- **A version check for plugins installed on their own.** Their `Version:` header and
+  `package.json` are kept in step by hand. A plugin shipped into another repo carries that
+  repo's version instead.
 
 ## The block theme and tokens
 
