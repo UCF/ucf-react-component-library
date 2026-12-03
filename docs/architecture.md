@@ -696,6 +696,10 @@ request against `branch`. A pre-release tag opens a draft. The release repo's ma
 - **The comparison is with `branch`, not the last pull request.** While one is unmerged, the
   next tag opens a second that includes it. Merge the newer one and close the older.
 - **Re-running a tag updates its branch** (`ucf-components/{tag}`) and its open pull request.
+- **The pull request lists the commits since the previous tag** that touched a file the plugin's
+  blocks import (from their `hosts/wp/`, through core and primitives), its own folder, or
+  `plugins/shared` and `tokens` (`changePaths()` in `scripts/release-plugins.mjs`). A
+  primitive's commits appear only for plugins whose blocks use it.
 
 **WHY a folder, not the repo's root:** a release repo can be an existing plugin with its own
 main file, as UCF-Events-Plugin is.
@@ -705,6 +709,29 @@ Plugins with no `release` are installed by zip (`npm run release:temp` writes th
 `npm run deploy` (or on every change, `npm run deploy:watch`), which reads the folder from a
 local `.env` (template: `.env.example`). The same commands copy the npm package into a local
 React site; see "Working against local sites" in the README.
+
+### Versions
+
+| What                  | Version                                   | Who sets it                              |
+| --------------------- | ----------------------------------------- | ---------------------------------------- |
+| The npm package       | `package.json`, semver; the release tag   | Bumped here for each release             |
+| A plugin release repo | Its own (UCF-Events-Plugin is on 2.x)     | Its maintainers, when they cut a release |
+| A built block         | `block.json` `version`: a hash of its CSS | The build                                |
+| A component           | None                                      |                                          |
+
+- **A breaking change in any component is a major version of the package:** a removed or
+  renamed prop or export, or saved markup ("Changing a content component's markup").
+- **A plugin's version follows its own repo.** The release pull request names the package
+  version it was built from and lists what changed, and the repo's maintainers choose the bump.
+  Saved posts are protected by block deprecations, not by version numbers.
+- **A block's version only busts caches.** WordPress adds it to the block's stylesheet URL.
+
+**WHY no version per component:** neither host installs a component on its own. npm sites install
+the package and WordPress sites install plugins, so a component version would be one more number
+to keep with nothing reading it. Split the package before giving components versions
+("npm: one package").
+**WHY the package version isn't in a block's version:** every release would change every
+plugin's files, and every release repo would get a pull request.
 
 ## Tokens, roles and fonts
 

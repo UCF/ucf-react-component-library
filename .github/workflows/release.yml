@@ -101,9 +101,11 @@ jobs:
                       exit 1
                   fi
 
+            # WHY all history: the pull request lists the commits since the previous tag.
             - uses: actions/checkout@v7.0.1
               with:
                   path: source
+                  fetch-depth: 0
                   persist-credentials: false
 
             - uses: actions/download-artifact@v8.0.2
@@ -139,6 +141,7 @@ jobs:
                   FOLDER: ${{ matrix.folder }}
                   ENTRY: ${{ matrix.entry }}
                   BLOCKS: ${{ matrix.blocks }}
+                  REPO: ${{ github.repository }}
                   SOURCE: ${{ github.server_url }}/${{ github.repository }}
               run: |
                   git add -A -- "$FOLDER"
@@ -172,6 +175,10 @@ jobs:
                           echo "> Nothing in this repo requires \`$ENTRY\` yet, so the blocks won't load."
                           echo "> Add \`require_once __DIR__ . '/$ENTRY';\` to the plugin's main file."
                       fi
+                      echo
+                      echo "## Changes"
+                      echo
+                      node ../source/scripts/release-plugins.mjs changes "$PLUGIN" "$TAG" "$REPO" ../source
                   } > "$RUNNER_TEMP/body.md"
 
                   draft=()

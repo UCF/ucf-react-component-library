@@ -66,10 +66,6 @@ function entriesFor( name ) {
 // ours would not match. These two are what assume a single source folder.
 const REPLACED = [ 'CopyPlugin', 'PhpFilePathsPlugin' ];
 
-const { version: packageVersion } = JSON.parse(
-	readFileSync( path.join( root, 'package.json' ) )
-);
-
 const plugins = getPlugins();
 assertEveryBlockHasOnePlugin( plugins );
 
@@ -96,7 +92,6 @@ module.exports = plugins.map( ( plugin ) => ( {
 			blocks: plugin.blocks,
 			blockJsonOf: ( name ) =>
 				path.join( blockDir( name ), 'block.json' ),
-			packageVersion,
 		} ),
 		new CopyWebpackPlugin( {
 			patterns: [

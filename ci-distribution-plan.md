@@ -35,6 +35,18 @@ whose built files changed, CI opens a pull request in that repo. Events is first
 - **The comparison is with `branch`, not the last pull request.** While one is unmerged, the
   next tag opens a second that includes it. Merge the newer and close the older.
 - **Re-running a tag** updates its branch and its open pull request instead of opening another.
+- **Block versions are a hash of their CSS,** with no package version in them, so a release
+  doesn't change a plugin's files unless its build changed. Confirmed: two builds with different
+  `package.json` versions give identical plugins.
+
+## Versions
+
+- **npm:** one semver for `@ucf/components`, in `package.json` and the tag.
+- **WordPress:** each release repo keeps its own version. The pull request names the package
+  version and lists the commits since the previous tag that touched a file its blocks import
+  (traced from `hosts/wp/`, so a primitive counts only where it's used) or the shared files, so
+  its maintainers can pick the bump.
+- **Components:** no version of their own. See `docs/architecture.md`, "Versions".
 
 ## Built
 
@@ -63,3 +75,4 @@ whose built files changed, CI opens a pull request in that repo. Events is first
 | npm publish                  | Not in this job yet                                                |
 | Version check                | Plugin headers against `package.json`, for plugins installed alone |
 | GitHub App                   | The alternative to the token: org-owned, scoped and short-lived    |
+| Changesets                   | Bump types and a changelog per pull request, for the package       |
