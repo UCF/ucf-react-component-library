@@ -3,7 +3,10 @@
 #
 #   build        tests, the tag against package.json, the build; the plugins as an artifact.
 #   distribute   once per release repo: stage the plugin into its folder, push a branch, open a
-#                pull request against its base branch. No change, no pull request.
+#                pull request against the repo's default branch. No change, no pull request.
+#
+# WHY the default branch: a release is reviewed here, before its tag; the release repo's pull
+# request delivers it to the branch that repo releases from.
 #
 # A pre-release tag (v1.0.0-alpha.1) opens a draft pull request.
 #
@@ -117,7 +120,6 @@ jobs:
               uses: actions/checkout@v7.0.1
               with:
                   repository: ${{ matrix.owner }}/${{ matrix.repo }}
-                  ref: ${{ matrix.branch }}
                   token: ${{ secrets.RELEASE_REPOS_PAT }}
                   path: target
 
@@ -135,15 +137,18 @@ jobs:
               working-directory: target
               env:
                   GH_TOKEN: ${{ secrets.RELEASE_REPOS_PAT }}
+                  RELEASE_REPO: ${{ matrix.owner }}/${{ matrix.repo }}
                   TAG: ${{ github.ref_name }}
                   PLUGIN: ${{ matrix.plugin }}
-                  BASE: ${{ matrix.branch }}
                   FOLDER: ${{ matrix.folder }}
                   ENTRY: ${{ matrix.entry }}
                   BLOCKS: ${{ matrix.blocks }}
                   REPO: ${{ github.repository }}
                   SOURCE: ${{ github.server_url }}/${{ github.repository }}
               run: |
+                  # The checkout, with no ref, is the default branch; ask for its name.
+                  base="$(gh repo view "$RELEASE_REPO" --json defaultBranchRef -q .defaultBranchRef.name)"
+
                   git add -A -- "$FOLDER"
                   if git diff --cached --quiet; then
                       echo "No changes to $FOLDER/; no pull request."
@@ -185,7 +190,7 @@ jobs:
                   case "$TAG" in *-*) draft=(--draft) ;; esac
 
                   gh pr create "${draft[@]}" \
-                      --base "$BASE" \
+                      --base "$base" \
                       --head "$branch" \
                       --title "Update $PLUGIN blocks to @ucf/components $TAG" \
                       --body-file "$RUNNER_TEMP/body.md"

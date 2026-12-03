@@ -1,7 +1,7 @@
 /**
  * CONTEXT: puts built plugins into the GitHub repos they ship from. Run by
  * .github/workflows/release.yml on a version tag; each plugin's `release` in plugin.json names
- * its repo, base branch and folder.
+ * its repo and folder. Pull requests go to the repo's default branch.
  *
  *   node scripts/release-plugins.mjs matrix                  plugins to release, as JSON
  *   node scripts/release-plugins.mjs stage {plugin} {repo}   replace {repo}/{folder} with the build
@@ -47,7 +47,7 @@ const NOT_BUILT = /(^|\/)tests\/|\.(stories|test)\.[jt]sx?$/;
  * One entry per plugin that has a release repo, for a GitHub Actions matrix.
  *
  * @param {ReturnType<typeof getPlugins>} plugins From getPlugins().
- * @return {{ plugin: string, owner: string, repo: string, branch: string, folder: string, entry: string, blocks: string }[]}
+ * @return {{ plugin: string, owner: string, repo: string, folder: string, entry: string, blocks: string }[]}
  * What release.yml's distribute job runs once each.
  */
 export function releaseMatrix( plugins ) {
@@ -59,7 +59,6 @@ export function releaseMatrix( plugins ) {
 				plugin: name,
 				owner,
 				repo,
-				branch: release.branch,
 				folder: checkFolder( release.folder, name ),
 				// The file the release repo's own main file requires.
 				entry: `${ release.folder }/${ name }.php`,

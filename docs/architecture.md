@@ -686,20 +686,23 @@ whose blocks it ships. `build:plugins` builds each into `plugins/{plugin}/build/
 **A plugin with a `release` in its `plugin.json` ships through another repo.** A `v*` tag whose
 version matches `package.json` runs `.github/workflows/release.yml`. It builds every plugin,
 writes each one with a `release` into the named `folder` of the named `repo`, and opens a pull
-request against `branch`. A pre-release tag opens a draft. The release repo's main file requires
+request against that repo's default branch. A pre-release tag opens a draft. The release repo's main file requires
 `{folder}/{plugin}.php`. Its version and releases stay its own. `ucf-events` ships into
 `UCF/UCF-Events-Plugin`, under `blocks/`.
 
-- **A pull request opens only when the built files differ from `branch`.** The comparison is of
+- **A pull request opens only when the built files differ from the default branch.** The comparison is of
   the build, not the source. A change to `shared.php`, `base.css` or `editor.css`, or a bundled
   dependency, changes every plugin.
-- **The comparison is with `branch`, not the last pull request.** While one is unmerged, the
+- **The comparison is with the default branch, not the last pull request.** While one is unmerged, the
   next tag opens a second that includes it. Merge the newer one and close the older.
 - **Re-running a tag updates its branch** (`ucf-components/{tag}`) and its open pull request.
 - **The pull request lists the commits since the previous tag** that touched a file the plugin's
   blocks import (from their `hosts/wp/`, through core and primitives), its own folder, or
   `plugins/shared` and `tokens` (`changePaths()` in `scripts/release-plugins.mjs`). A
   primitive's commits appear only for plugins whose blocks use it.
+
+How to cut a release, merge its pull requests and set up a release repo is in
+[releasing.md](releasing.md).
 
 **WHY a folder, not the repo's root:** a release repo can be an existing plugin with its own
 main file, as UCF-Events-Plugin is.

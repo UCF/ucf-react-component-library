@@ -80,7 +80,7 @@ function componentDir( name ) {
  * `release`, when set, is the GitHub repo the plugin's files are released into (see
  * scripts/release-plugins.mjs).
  *
- * @return {{ name: string, dir: string, blocks: string[], release?: { repo: string, branch: string, folder: string } }[]}
+ * @return {{ name: string, dir: string, blocks: string[], release?: { repo: string, folder: string } }[]}
  * Every plugin, with its blocks.
  */
 function getPlugins() {

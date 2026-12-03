@@ -59,7 +59,6 @@ afterEach( () => rmSync( tmp, { recursive: true, force: true } ) );
 
 const RELEASE = {
 	repo: 'UCF/UCF-Events-Plugin',
-	branch: 'develop',
 	folder: 'blocks',
 };
 
@@ -74,7 +73,6 @@ describe( 'releaseMatrix', () => {
 				plugin: 'ucf-events',
 				owner: 'UCF',
 				repo: 'UCF-Events-Plugin',
-				branch: 'develop',
 				folder: 'blocks',
 				entry: 'blocks/ucf-events.php',
 				blocks: 'event-list',

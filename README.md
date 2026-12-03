@@ -14,6 +14,7 @@ Components are written once in React and shipped to every place UCF builds pages
 | -------------------------------------------------- | ---------------------------------------------------- |
 | [docs/first-component.md](docs/first-component.md) | Building a component, step by step: start here       |
 | [docs/architecture.md](docs/architecture.md)       | How the library is built, and the rules it follows   |
+| [docs/releasing.md](docs/releasing.md)             | Cutting a release and shipping it to plugin repos    |
 | [CONTRIBUTING.md](CONTRIBUTING.md)                 | Issues, pull requests, and what tests a change needs |
 | [docs/todo.md](docs/todo.md)                       | Open work                                            |
 
@@ -90,7 +91,7 @@ tokens/tokens.json every value, role and composition (W3C Design Tokens format)
 scripts/           the token, package, release and deploy scripts, and their tests
 .storybook/        the catalog: theme, toolbar, logo
 docs/              first-component.md (a walkthrough), architecture.md (how it works),
-                   todo.md (open work)
+                   releasing.md (cutting a release), todo.md (open work)
 ```
 
 ## Commands
@@ -130,9 +131,9 @@ npm run release:temp
 That builds everything and collects it into `temp-release/`, one folder for each kind of site,
 with a README that explains each. Hand over the folder, or the part someone needs.
 
-**These builds are temporary.** They stand in for a real release until we decide how the plugins
-and package are published (docs/todo.md). They are generated and never committed, and the "temp"
-names go away when a release pipeline replaces them.
+**These builds are temporary.** A plugin with a release repo ships through it
+([docs/releasing.md](docs/releasing.md)); the other plugins and the npm package have no release
+yet (docs/todo.md). They are generated and never committed.
 
 | Folder                                            | For                              |
 | ------------------------------------------------- | -------------------------------- |

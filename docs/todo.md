@@ -109,16 +109,24 @@ gives them:
 
 ## Release
 
-- **Run the release job once against UCF-Events-Plugin.** It needs a fine-grained personal
-  access token with Contents and Pull requests write access to that repo, in the secret
-  `RELEASE_REPOS_PAT`. The plugin's `ucf-events.php` also has to require
-  `blocks/ucf-events.php`. Then push a pre-release tag matching `package.json`.
-- **Release repos for `ucf-content` and `ucf-degrees`,** once events works: a `release` in each
-  `plugin.json`.
+- **Run the release once against UCF-Events-Plugin.** Create the token, add the loader to the
+  plugin's `ucf-events.php` and push a pre-release tag ([releasing.md](releasing.md)).
+- **Settle UCF-Events-Plugin's requirements** before its first release with the blocks: add
+  `Requires PHP: 8.1` and `Requires at least: 6.6` to its header if older sites should be refused
+  the update, or leave them off so they update without the blocks.
+- **Release repos for `ucf-content` and `ucf-degrees`,** once events works ([releasing.md](releasing.md),
+  "Setting up a release repo").
 - **Publishing the npm package.** Nothing publishes it; `npm run release:temp` stands in.
 - **A version check for plugins installed on their own.** Their `Version:` header and
   `package.json` are kept in step by hand. A plugin shipped into another repo carries that
   repo's version instead.
+- **Releasing release repos without a person:** auto-merge the pull request once the repo's checks
+  pass, then bump its version and publish its release. Worth it after a few releases go through
+  by hand.
+- **A GitHub App in place of the token:** owned by the org, scoped to the release repos, and its
+  tokens last an hour, so nothing expires.
+- **Changesets:** each pull request here records its bump (patch, minor, major) and a changelog
+  line; the release sets the version and writes `CHANGELOG.md`.
 
 ## The block theme and tokens
 
