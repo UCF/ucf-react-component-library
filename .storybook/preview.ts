@@ -6,10 +6,10 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { createElement } from 'react';
 
-import Section from '../components/content/section/Section.tsx';
-import type { SectionProps } from '../components/content/section/Section.tsx';
+import Section from '../components/page-parts/section/Section.tsx';
+import type { SectionProps } from '../components/page-parts/section/Section.tsx';
 import type { Composition } from '../core/design/compositions.ts';
-import '../components/content/section/style.css';
+import '../components/page-parts/section/style.css';
 import tokens from '../tokens/tokens.json';
 import { STORYBOOK_VIEWPORTS } from './viewports.mts';
 // WHY base.css, not the package's ucf.css: stories import their component's source style.css,
@@ -33,25 +33,37 @@ const compositions = Object.entries( tokens.composition )
 // WHY every story inside the real Section: that is how a page places a component, in a band
 // that sets the composition, so a story shows the component as it will look. Every role in it
 // re-resolves from the Section, and the element styles apply inside it.
-// A story that is a Section itself (components/content/section/hosts/storybook/) sets
+// A story that is a Section itself (components/page-parts/section/hosts/storybook/) sets
 // `parameters.section: false`.
-// A story that is a band of its own (the Hero) sets `parameters.section` to the Section props
-// it needs, e.g. `{ width: 'wide', spacing: 'compact' }`, so it isn't framed like a card.
-const withSection: Decorator = ( Story, context ) =>
-	context.parameters.section === false
-		? createElement( Story )
-		: createElement(
-				Section,
-				{
-					composition: ( context.globals.composition ??
-						'light' ) as Composition,
-					width: ( context.globals.width ??
-						'default' ) as SectionProps[ 'width' ],
-					...( context.parameters.section as
-						Partial< SectionProps > | undefined ),
-				},
-				createElement( Story )
-			);
+// A story that is a band with colors of its own (the Hero) sets `parameters.section: 'own'`:
+// no Section around it; it reads the Composition menu itself where it can.
+// A story that needs other Section props sets `parameters.section` to them, e.g.
+// `{ width: 'wide' }`.
+// SYNC: vitest.setup.ts checks a story with its own colors only for a component.
+const withSection: Decorator = ( Story, context ) => {
+	if ( context.parameters.section === false ) {
+		return createElement( Story );
+	}
+	if ( context.parameters.section === 'own' ) {
+		return createElement(
+			'div',
+			{ 'data-own-composition': '' },
+			createElement( Story )
+		);
+	}
+	return createElement(
+		Section,
+		{
+			composition: ( context.globals.composition ??
+				'light' ) as Composition,
+			width: ( context.globals.width ??
+				'default' ) as SectionProps[ 'width' ],
+			...( context.parameters.section as
+				Partial< SectionProps > | undefined ),
+		},
+		createElement( Story )
+	);
+};
 
 const preview: Preview = {
 	globalTypes: {
@@ -81,9 +93,12 @@ const preview: Preview = {
 		},
 	},
 	// WHY from the environment: the story tests run once per composition (vitest.config.mts).
-	// In Storybook itself it is unset, so stories open on Light.
+	// In Storybook itself it is unset, so stories open on Light, and a story with colors of its
+	// own (the Call to Action's gold) opens on those until the menu picks one.
 	initialGlobals: {
-		composition: import.meta.env.VITE_UCF_COMPOSITION ?? 'light',
+		...( import.meta.env.VITE_UCF_COMPOSITION && {
+			composition: import.meta.env.VITE_UCF_COMPOSITION,
+		} ),
 		width: 'default',
 		// FIX: the story tests' width (.storybook/viewports.mts says why). Unset in Storybook.
 		...( import.meta.env.VITE_UCF_VIEWPORT
@@ -103,17 +118,23 @@ const preview: Preview = {
 		layout: 'fullscreen',
 		// WHY: content, live, interactive, the order the architecture doc explains them in.
 		// Each group says where its components render (docs/architecture.md, "Three kinds of
-		// component"): Content (Server) and Live (Server) work without JavaScript; Interactive
-		// (Client) needs it. Each component's meta also carries a `server` or `client` tag, so the sidebar's
-		// tag filter can show one kind. Primitives (primitives/), the pieces components are
-		// built from, come first and carry `server`: they render without JavaScript.
+		// component"): Content (SSR) and Live (SSR) work without JavaScript; Interactive
+		// (CSR) needs it. Each component's meta also carries an `ssr` or `csr` tag, so the sidebar's
+		// tag filter can show one kind. Layouts (layouts/), arrangements of primitives, follow
+		// them; then Page Parts (page-parts/), the content components a page is built from;
+		// and last Primitives (primitives/), the pieces components are built from.
+		// Primitives carry `ssr`: they render without JavaScript.
+		// SYNC: .storybook/manager.ts collapses each of these groups.
 		options: {
 			storySort: {
 				order: [
+					'Welcome',
+					'Content (SSR)',
+					'Live (SSR)',
+					'Interactive (CSR)',
+					'Layouts',
+					'Page Parts',
 					'Primitives',
-					'Content (Server)',
-					'Live (Server)',
-					'Interactive (Client)',
 				],
 			},
 		},

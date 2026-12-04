@@ -166,7 +166,7 @@
  * padding and fades it, so it reads as part of the gradient, not a box.
  * WHY 85%: the least that passes. The eyebrow's accent text has the least contrast to spare;
  * at 75% it fell to 3.5:1 on three compositions.
- * storybook/Card.checks.stories.tsx (CaptionOverPhoto) measures it on every composition.
+ * storybook/Card.stories.tsx (CaptionOverPhoto) measures it on every composition.
  */
 .ucf-c-card__overlay[data-overlay="gradient"] ~ .ucf-c-card__content {
 	--ucc-text-ground: color-mix(

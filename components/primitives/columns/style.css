@@ -45,6 +45,10 @@
 	align-items: stretch;
 }
 
+.ucf-c-columns[data-valign="bottom"] > .ucf-c-columns__grid {
+	align-items: end;
+}
+
 @container ucf-c-columns (min-width: 36rem) {
 	.ucf-c-columns > .ucf-c-columns__grid {
 		grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -71,6 +75,32 @@
 		> .ucf-c-columns__grid
 		> :nth-child(odd) {
 		grid-column: span 4;
+	}
+
+	/*
+	 * Reversed: the grid fills right to left, so each row's columns swap sides and keep their
+	 * spans (2:1's wide column lands on the right). The columns' own text stays left to right.
+	 * WHY direction, not `order`: it reverses every row, for any count and distribution.
+	 * UPSTREAM: the columns are set left to right; a right-to-left site would need `inherit` here.
+	 */
+	.ucf-c-columns[data-order="reverse"] > .ucf-c-columns__grid {
+		direction: rtl;
+	}
+
+	.ucf-c-columns[data-order="reverse"] > .ucf-c-columns__grid > * {
+		direction: ltr;
+	}
+
+	/*
+	 * SPEC: a main side and an aside as wide as its content: a call to action's text and buttons.
+	 * WHY fit-content(50%), not auto: a long aside would take its full text width and squeeze the main.
+	 */
+	.ucf-c-columns[data-distribution="1:auto"] > .ucf-c-columns__grid {
+		grid-template-columns: minmax(0, 1fr) fit-content(50%);
+	}
+
+	.ucf-c-columns[data-distribution="1:auto"] > .ucf-c-columns__grid > * {
+		grid-column: auto;
 	}
 }
 

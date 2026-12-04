@@ -1,9 +1,9 @@
 /**
  * The Hero, a trial port of P1's Hero block. Hero.tsx lists what changed from P1 and why.
  *
- * The Hero is a band of its own and picks its colors with its Tone, so the Composition toolbar
- * only shows at its edges. That is one of the questions this port raises: in UCF the Section
- * picks the colors, in P1 each block does.
+ * The Hero is a band of its own and picks its colors with its Tone. The Composition menu sets the
+ * Tone where one matches (TONES); Light and Dark Alt have none. That is one of the questions
+ * this port raises: in UCF the Section picks the colors, in P1 each block does.
  */
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -19,15 +19,22 @@ import {
 } from '../../../../../.storybook/placeholder.ts';
 import { defaultsIn } from '@/core/hosts/read-props';
 import { argTypesOf } from '@/core/hosts/storybook/props-to-controls';
-import Hero from '../../Hero.tsx';
+import Hero, { type HeroProps } from '../../Hero.tsx';
 import { PARTS } from '../../frame/parts.ts';
 import { PROPS } from '../../props.ts';
 import '../../style.css';
 
+/** The Composition menu's colors that are a Tone. */
+const TONES: Record< string, HeroProps[ 'tone' ] > = {
+	gold: 'accent',
+	dark: 'dark',
+	alt: 'light',
+};
+
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Content (Server)/Hero',
-	tags: [ 'server' ],
+	title: 'Page Parts/Hero',
+	tags: [ 'ssr' ],
 	component: Hero,
 	// WHY the defaults: what a new Hero starts with in WordPress and Puck, with the stories' photo.
 	args: {
@@ -36,12 +43,15 @@ const meta = {
 		imageAlt: PLACEHOLDER_ALT,
 	},
 	argTypes: argTypesOf( PROPS ),
-	// WHY: a band of its own, so the Section around it runs edge to edge with the least padding.
-	parameters: { section: { width: 'wide', spacing: 'compact' } },
+	// WHY own: a band with its own colors, so no Section goes around it.
+	parameters: { section: 'own' },
 	// The default preset's copy (presets.ts), from the primitives.
 	// WHY the buttons in a row here: Puck has no Buttons group yet, and WordPress uses core's.
-	render: ( args ) => (
-		<Hero { ...args }>
+	render: ( args, { globals } ) => (
+		<Hero
+			{ ...args }
+			tone={ TONES[ globals.composition as string ] ?? args.tone }
+		>
 			<Paragraph
 				className={ PARTS.eyebrow.className }
 				content="Undergraduate admissions"

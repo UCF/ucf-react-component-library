@@ -8,11 +8,14 @@ import { PARTS } from './frame/parts.ts';
 import { DEFAULT_PRESET, PRESETS } from './frame/presets.ts';
 import { PROPS } from './props.ts';
 
-/** Everything the Column takes: its children, and a site's HTML attributes. */
+/** Everything the Column takes: its props, its children, and a site's HTML attributes. */
 export type ColumnProps = OwnProps< typeof PROPS > &
 	PresetProps< typeof PARTS, typeof PRESETS >;
 
 function ColumnMarkup( {
+	direction = PROPS.direction.default,
+	justify = PROPS.justify.default,
+	gap = PROPS.gap.default,
 	children,
 	className,
 	area,
@@ -24,6 +27,14 @@ function ColumnMarkup( {
 			className={ [ className, 'ucf-c-column' ]
 				.filter( Boolean )
 				.join( ' ' ) }
+			// WHY only when not the default: the base rules are the default.
+			data-direction={
+				direction === PROPS.direction.default ? undefined : direction
+			}
+			data-justify={
+				justify === PROPS.justify.default ? undefined : justify
+			}
+			data-gap={ gap === PROPS.gap.default ? undefined : gap }
 		>
 			{ area(
 				'content',

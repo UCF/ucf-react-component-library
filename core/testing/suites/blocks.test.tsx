@@ -31,13 +31,13 @@ import {
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 
-import Section from '@/components/content/section/Section';
+import Section from '@/components/page-parts/section/Section';
 import { blockEdit } from '../../hosts/wordpress/block.tsx';
 import { CATEGORY_OF, kindOf } from '../../hosts/wordpress/kind.ts';
 
 // Registers every block, as each plugin's editor script does.
 import.meta.glob(
-	'../../../components/{content,live,interactive}/*/hosts/wp/index.tsx',
+	'../../../components/{content,page-parts,live,interactive}/*/hosts/wp/index.tsx',
 	{
 		eager: true,
 	}
@@ -52,7 +52,7 @@ type BlockJson = {
 };
 
 const blockJsons = import.meta.glob< BlockJson >(
-	'../../../components/{content,live,interactive}/*/hosts/wp/block.json',
+	'../../../components/{content,page-parts,live,interactive}/*/hosts/wp/block.json',
 	{
 		eager: true,
 		import: 'default',
@@ -68,7 +68,7 @@ const examples: Record<
 > = Object.fromEntries(
 	Object.entries(
 		import.meta.glob< Record< string, unknown > >(
-			'../../../components/{content,live,interactive}/*/example.json',
+			'../../../components/{content,page-parts,live,interactive}/*/example.json',
 			{
 				eager: true,
 				import: 'default',
@@ -82,7 +82,7 @@ type Preset = { name: string; props: Record< string, unknown > };
 const presets: Record< string, Preset[] > = Object.fromEntries(
 	Object.entries(
 		import.meta.glob< Preset[] >(
-			'../../../components/{content,live,interactive}/*/frame/presets.ts',
+			'../../../components/{content,page-parts,live,interactive}/*/frame/presets.ts',
 			{
 				eager: true,
 				import: 'PRESETS',

@@ -33,24 +33,33 @@ const byComponent = < T, >( modules: Record< string, T > ) =>
 
 const presetFiles = byComponent(
 	import.meta.glob< { PRESETS: Preset[]; DEFAULT_PRESET: Preset } >(
-		'../../../components/{content,live,interactive}/*/frame/presets.ts',
+		'../../../components/{content,page-parts,live,interactive}/*/frame/presets.ts',
 		{ eager: true }
 	)
 );
 // WHY eager: importing each block's index.tsx registers it, with its presets as variations.
 import.meta.glob(
-	'../../../components/{content,live,interactive}/*/hosts/wp/index.tsx',
+	'../../../components/{content,page-parts,live,interactive}/*/hosts/wp/index.tsx',
 	{ eager: true }
+);
+// WHY: a layout is a variation of its root block too, checked in the layout's own tests.
+const layoutNames = new Set(
+	Object.values(
+		import.meta.glob< { name: string } >(
+			'../../../components/layouts/*/layout.ts',
+			{ eager: true, import: 'LAYOUT' }
+		)
+	).map( ( layout ) => layout.name )
 );
 const blockJsons = byComponent(
 	import.meta.glob< { name: string; title: string } >(
-		'../../../components/{content,live,interactive}/*/hosts/wp/block.json',
+		'../../../components/{content,page-parts,live,interactive}/*/hosts/wp/block.json',
 		{ eager: true, import: 'default' }
 	)
 );
 const partFiles = byComponent(
 	import.meta.glob< PartDefinitions >(
-		'../../../components/{content,live,interactive}/*/frame/parts.ts',
+		'../../../components/{content,page-parts,live,interactive}/*/frame/parts.ts',
 		{ eager: true, import: 'PARTS' }
 	)
 );
@@ -84,7 +93,7 @@ const asBlocks = ( template: BlockTemplate ): Block[] =>
 
 const definitions = byComponent(
 	import.meta.glob< PropDefinitions >(
-		'../../../components/{content,live,interactive}/*/props.ts',
+		'../../../components/{content,page-parts,live,interactive}/*/props.ts',
 		{
 			eager: true,
 			import: 'PROPS',
@@ -97,7 +106,9 @@ describe.each( Object.keys( presetFiles ).sort() )( '%s', ( component ) => {
 	const icons = ICONS;
 	const json = blockJsons[ component ];
 	const registered = () =>
-		getBlockVariations( json?.name ?? '', 'inserter' ) ?? [];
+		( getBlockVariations( json?.name ?? '', 'inserter' ) ?? [] ).filter(
+			( variation ) => ! layoutNames.has( variation.name )
+		);
 
 	it( 'registers every preset as a variation, the default preset as the default', () => {
 		expect( registered().map( ( variation ) => variation.name ) ).toEqual(

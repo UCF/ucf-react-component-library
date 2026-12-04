@@ -45,6 +45,18 @@ const brand = `<span class="ucf-brand">
 </span>`;
 
 addons.setConfig( {
+	// WHY collapsed: Storybook opens every top-level group, which lists every story at once.
+	// SYNC: the groups in preview.ts's storySort, as Storybook writes their ids.
+	sidebar: {
+		collapsedRoots: [
+			'content-ssr',
+			'live-ssr',
+			'interactive-csr',
+			'layouts',
+			'page-parts',
+			'primitives',
+		],
+	},
 	theme: create( {
 		base: 'dark',
 

@@ -72,8 +72,10 @@ core/              how a component works in WordPress, Puck and Storybook, writt
 components/        one self-contained folder per component, in a bucket by role:
   primitives/      the pieces components are built from: Button, Image, Heading, Paragraph
                    (Puck places them; WordPress editors use core's blocks instead)
-  content/         what editors place, saved as HTML, works without JavaScript: Section,
-                   Highlight, Hero, Card
+  content/         what editors place, saved as HTML, works without JavaScript: Highlight,
+                   Card, Quick Links
+  page-parts/      the page's structure, content components like those above: Section,
+                   Hero, Section Nav
   live/            what editors place, fetched and written by the server, works without
                    JavaScript: Event List, Degree List
   interactive/     what editors place, built in the browser: Degree Finder

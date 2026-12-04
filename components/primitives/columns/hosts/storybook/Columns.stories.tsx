@@ -4,10 +4,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
+import Section from '@/components/page-parts/section/Section';
+import '@/components/page-parts/section/style.css';
+import Button from '@/components/primitives/button/Button';
+import '@/components/primitives/button/style.css';
 import Column from '@/components/primitives/column/Column';
 import '@/components/primitives/column/style.css';
+import Heading from '@/components/primitives/heading/Heading';
+import '@/components/primitives/heading/style.css';
+import Paragraph from '@/components/primitives/paragraph/Paragraph';
+import '@/components/primitives/paragraph/style.css';
 import Table from '@/components/primitives/table/Table';
 import '@/components/primitives/table/style.css';
+import type { Composition } from '@/core/design/compositions';
 import { defaultsIn } from '@/core/hosts/read-props';
 import { argTypesOf } from '@/core/hosts/storybook/props-to-controls';
 import Columns, { type ColumnsProps } from '../../Columns.tsx';
@@ -50,7 +59,7 @@ const Example = ( props: ColumnsProps ) => (
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/Columns',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: Columns,
 	argTypes: argTypesOf( PROPS ),
 	args: defaults,
@@ -171,5 +180,115 @@ export const WideContent: Story = {
 			wrapper.getBoundingClientRect().width
 		).toBeLessThanOrEqual( column.getBoundingClientRect().width + 1 );
 		await expect( table.scrollWidth ).toBeGreaterThan( table.clientWidth );
+	},
+};
+
+/**
+ * A main side and an aside as wide as its content: the theme's call to action, built from
+ * primitives in a gold Section. Below 36rem the aside goes under the main side.
+ */
+export const MainAndAside: Story = {
+	args: { distribution: '1:auto', valign: 'center' },
+	// WHY section: false: it brings its own Section, gold until the Composition menu picks one.
+	parameters: { section: false },
+	render: ( args, { globals } ) => (
+		<Section
+			composition={ ( globals.composition ?? 'gold' ) as Composition }
+		>
+			<Columns { ...args }>
+				<Column>
+					<Heading content="Ready when you are" />
+					<Paragraph content="One sentence that says what happens next." />
+				</Column>
+				<Column direction="row">
+					<Button text="Start your application" />
+					<Button variant="outline" text="Request information" />
+				</Column>
+			</Columns>
+		</Section>
+	),
+	play: async ( { canvasElement } ) => {
+		const rem = parseFloat(
+			getComputedStyle( document.documentElement ).fontSize
+		);
+		const grid = canvasElement.querySelector< HTMLElement >(
+			'.ucf-c-columns__grid'
+		)!;
+		const [ main, aside ] = [ ...grid.children ].map( ( cell ) =>
+			cell.getBoundingClientRect()
+		);
+		const width = grid.getBoundingClientRect().width;
+		if ( width < 36 * rem ) {
+			await expect( aside!.top ).toBeGreaterThanOrEqual( main!.bottom );
+			return;
+		}
+		const gap = parseFloat( getComputedStyle( grid ).columnGap );
+		await expect( main!.width + gap + aside!.width ).toBeCloseTo(
+			width,
+			0
+		);
+		// SPEC: the aside stops at half; wider buttons wrap inside it (style.css, fit-content).
+		await expect( aside!.width ).toBeLessThanOrEqual( width / 2 + 1 );
+	},
+};
+
+/** An aside with long text stops at half the width and wraps, so the main side keeps its room. */
+export const LongAside: Story = {
+	args: { distribution: '1:auto' },
+	render: ( args ) => (
+		<Columns { ...args }>
+			<Column>
+				<p>Main side.</p>
+			</Column>
+			<Column>
+				<p>
+					An aside with far more text than an aside should hold, long
+					enough to be wider than the whole Columns on one line.
+				</p>
+			</Column>
+		</Columns>
+	),
+	play: async ( { canvasElement } ) => {
+		const grid = canvasElement.querySelector< HTMLElement >(
+			'.ucf-c-columns__grid'
+		)!;
+		const rem = parseFloat(
+			getComputedStyle( document.documentElement ).fontSize
+		);
+		const width = grid.getBoundingClientRect().width;
+		const aside = grid.children[ 1 ]!.getBoundingClientRect();
+		// WHY: stacked, below 36rem, the aside is full width, as every column is.
+		await expect( aside.width ).toBeLessThanOrEqual(
+			width < 36 * rem ? width + 1 : width / 2 + 1
+		);
+	},
+};
+
+/**
+ * Reversed: side by side, the columns swap sides and keep their spans, so 2:1's wide first column
+ * is on the right; stacked, below 36rem, they keep the order they were placed in.
+ */
+export const Reversed: Story = {
+	args: { distribution: '2:1', order: 'reverse' },
+	play: async ( { canvasElement } ) => {
+		const rem = parseFloat(
+			getComputedStyle( document.documentElement ).fontSize
+		);
+		const grid = canvasElement.querySelector< HTMLElement >(
+			'.ucf-c-columns__grid'
+		)!;
+		const [ first, second ] = [ ...grid.children ].map( ( cell ) =>
+			cell.getBoundingClientRect()
+		);
+		if ( grid.getBoundingClientRect().width < 36 * rem ) {
+			await expect( second!.top ).toBeGreaterThanOrEqual( first!.bottom );
+			return;
+		}
+		await expect( first!.left ).toBeGreaterThan( second!.left );
+		await expect( first!.width ).toBeGreaterThan( second!.width );
+		// The columns' own text still runs left to right.
+		await expect( getComputedStyle( grid.children[ 0 ]! ).direction ).toBe(
+			'ltr'
+		);
 	},
 };
