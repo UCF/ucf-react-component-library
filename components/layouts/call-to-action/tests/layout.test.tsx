@@ -2,7 +2,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { PROPS as SECTION } from '@/components/content/section/props';
+import { PROPS as SECTION } from '@/components/sections/section/props';
 import { renderLayout } from '../../render.tsx';
 import { toPuckSlot } from '../../to-puck.ts';
 import config from '../hosts/puck/config.tsx';

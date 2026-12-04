@@ -4,7 +4,7 @@
  * WHY the Puck keys as block names: they are the names the README tells hosts to register
  * the primitives under, so a tree is Puck's data with the slots spelled out.
  */
-import type { SectionEditableProps } from '@/components/content/section/props';
+import type { SectionEditableProps } from '@/components/sections/section/props';
 import type { ButtonEditableProps } from '@/components/primitives/button/props';
 import type { ColumnEditableProps } from '@/components/primitives/column/props';
 import type { ColumnsEditableProps } from '@/components/primitives/columns/props';

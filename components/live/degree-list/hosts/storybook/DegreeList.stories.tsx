@@ -19,8 +19,8 @@ const defaults = defaultsIn( PROPS, 'wp' );
  */
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Live (Server)/Degree List',
-	tags: [ 'server' ],
+	title: 'Live (SSR)/Degree List',
+	tags: [ 'ssr' ],
 	component: DegreeList,
 	argTypes: argTypesOf( { columns: PROPS.columns } ),
 	args: {

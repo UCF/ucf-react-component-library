@@ -33,13 +33,13 @@ const byComponent = < T, >( modules: Record< string, T > ) =>
 
 const presetFiles = byComponent(
 	import.meta.glob< { PRESETS: Preset[]; DEFAULT_PRESET: Preset } >(
-		'../../../components/{content,live,interactive}/*/frame/presets.ts',
+		'../../../components/{content,sections,live,interactive}/*/frame/presets.ts',
 		{ eager: true }
 	)
 );
 // WHY eager: importing each block's index.tsx registers it, with its presets as variations.
 import.meta.glob(
-	'../../../components/{content,live,interactive}/*/hosts/wp/index.tsx',
+	'../../../components/{content,sections,live,interactive}/*/hosts/wp/index.tsx',
 	{ eager: true }
 );
 // WHY: a layout is a variation of its root block too, checked in the layout's own tests.
@@ -53,13 +53,13 @@ const layoutNames = new Set(
 );
 const blockJsons = byComponent(
 	import.meta.glob< { name: string; title: string } >(
-		'../../../components/{content,live,interactive}/*/hosts/wp/block.json',
+		'../../../components/{content,sections,live,interactive}/*/hosts/wp/block.json',
 		{ eager: true, import: 'default' }
 	)
 );
 const partFiles = byComponent(
 	import.meta.glob< PartDefinitions >(
-		'../../../components/{content,live,interactive}/*/frame/parts.ts',
+		'../../../components/{content,sections,live,interactive}/*/frame/parts.ts',
 		{ eager: true, import: 'PARTS' }
 	)
 );
@@ -93,7 +93,7 @@ const asBlocks = ( template: BlockTemplate ): Block[] =>
 
 const definitions = byComponent(
 	import.meta.glob< PropDefinitions >(
-		'../../../components/{content,live,interactive}/*/props.ts',
+		'../../../components/{content,sections,live,interactive}/*/props.ts',
 		{
 			eager: true,
 			import: 'PROPS',

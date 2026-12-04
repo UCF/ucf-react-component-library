@@ -70,7 +70,7 @@ it)? Then, if it does: **is what it shows typed in by an editor, or fetched?**
 
 The kind is read from block.json (`kindOf()` in `core/hosts/wordpress/kind.ts`), so it can't
 disagree with how the block is built. It is also the component's bucket (`components/live/`),
-its Storybook group (`Live (Server)`) and its inserter category (UCF Live).
+its Storybook group (`Live (SSR)`) and its inserter category (UCF Live).
 
 **WHY a content or live core imports nothing at runtime:** WordPress's `save()` renders a
 content core synchronously, once, to a string, and stores the result. Anything that varies
@@ -158,11 +158,12 @@ One name per component, spelled the same way in every layer:
 - **Interactive is named for the subject and the task:** Degree Finder, Tuition Calculator,
   Event Search.
 - **In Storybook, a component sits under its kind** and carries the matching tag:
-  `Content (Server)/Highlight` and `Live (Server)/Event List` with `tags: [ 'server' ]`,
-  `Interactive (Client)/Degree Finder` with `tags: [ 'client' ]`. Its first story is `Default`. A component whose stories are split
-  into several files is a group: `Content (Server)/Card/Props`, `…/Card/Presets`,
-  `…/Card/Checks`. Section colors are not separate
-  stories; the Composition toolbar sets them.
+  `Content (SSR)/Highlight` and `Live (SSR)/Event List` with `tags: [ 'ssr' ]`,
+  `Interactive (CSR)/Degree Finder` with `tags: [ 'csr' ]`. The Section, Hero and Section
+  Nav (folder `sections/`) sit under `Section Parts`, with `tags: [ 'ssr' ]`. A component's
+  first story is `Default`; its presets and measured checks follow it in the same file, so each
+  component is one entry in the sidebar. Section colors are not separate stories; the
+  Composition toolbar sets them.
 - **Display names can change any time;** nothing stores them. **Block names and a content
   block's attribute names are stored in every post** that uses the block, so once a site uses
   them they are permanent. Settle them before the first deploy.
@@ -191,8 +192,7 @@ components/{bucket}/{name}/
                          render.php + view.tsx (interactive)
     puck/                the Puck adapter: config.tsx, a plain object in Puck's
                          ComponentConfig shape
-    storybook/           {Name}.stories.tsx. Split into {Name}.presets.stories.tsx and
-                         {Name}.checks.stories.tsx, with shared.tsx, when it has presets or
+    storybook/           {Name}.stories.tsx: its props, a story per preset, and its
                          measured checks
   tests/                 every test, mirroring the folder it tests (tests/utils/…), and
                          __snapshots__/; {Name}.test.tsx, {Name}.presets.test.tsx; a live
@@ -200,11 +200,13 @@ components/{bucket}/{name}/
 ```
 
 **Components sit in a bucket by role:** `components/primitives/` (the pieces: no block of their
-own), `components/content/` (placed by editors, saved as HTML), `components/live/` (placed by
+own), `components/content/` (placed by editors, saved as HTML), `components/sections/` (the
+page's structure: the Section, the Hero and the Section Nav), `components/live/` (placed by
 editors, fetched and written by the server) and `components/interactive/` (placed by editors,
-built in the browser). The bucket is the kind, so the folder says which
-rules apply (save.tsx or render.php, presets or a client); core/testing/suites/parity.test.tsx
-fails when a component sits in the wrong one. WHY the bucket is left out of
+built in the browser). The bucket is the kind, so the folder says which rules apply (save.tsx or
+render.php, presets or a client); `sections/` holds content components, grouped apart because a
+page is built from them rather than filled with them. core/testing/suites/parity.test.tsx fails
+when a component sits in the wrong one. WHY the bucket is left out of
 every name (block names, `@ucf/components/{name}`, plugin.json): a component that changes kind
 moves folder without breaking a site. Names are unique across buckets; scripts/plugins.cjs
 (`componentDirs()`) finds a component by name and fails on a duplicate.
@@ -291,7 +293,7 @@ Each host reads the same objects:
 | Component | its prop types (`PropsOf`) and defaults (`PROPS.{key}.default`)      | (its `style.css` styles PARTS)                               |                                                                           |
 | WordPress | block.json attributes (`npm run sync:blocks`); the sidebar, by panel | `core/hosts/wordpress/parts-to-blocks.ts`: kind → core block | block variations; DEFAULT_PRESET is the block's template and its preview  |
 | Puck      | `puckFields()` and `defaultsIn()`                                    | `core/hosts/puck/parts-to-primitives.ts`: kind → primitive   | `withPreset( name )`; `withTemplate()` starts with DEFAULT_PRESET's parts |
-| Storybook | `argTypesOf()`, and the defaults as the starting args                | `core/hosts/storybook/parts-to-samples.tsx`                  | `{Name}.presets.stories.tsx`                                              |
+| Storybook | `argTypesOf()`, and the defaults as the starting args                | `core/hosts/storybook/parts-to-samples.tsx`                  | a story per preset in `{Name}.stories.tsx`                                |
 
 The core defines the shape of each beside the code that reads it:
 `core/hosts/prop-definitions.ts` what prop definitions look like (the functions above are in

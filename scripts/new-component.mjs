@@ -44,7 +44,9 @@ const BUCKET_OF = {
 	interactive: 'interactive',
 	primitive: 'primitives',
 };
-const BUCKETS = Object.values( BUCKET_OF );
+// WHY sections too: it holds content components (the Section, Hero, Section Nav) by role, not
+// kind; a new name must not repeat one there either.
+const BUCKETS = [ ...Object.values( BUCKET_OF ), 'sections' ];
 
 // WHY: `ucf-c-panel` is the component layer's panel class (docs/architecture.md).
 const RESERVED = new Set( [ 'panel' ] );
@@ -525,8 +527,8 @@ import '../../style.css';
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Content (Server)/${ n.title }',
-	tags: [ 'server' ],
+	title: 'Content (SSR)/${ n.title }',
+	tags: [ 'ssr' ],
 	component: ${ n.Name },
 	// WHY the defaults: what a new ${ n.title } starts with in WordPress and Puck.
 	args: defaultsIn( PROPS, 'puck' ),
@@ -757,8 +759,8 @@ import '../../style.css';
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Interactive (Client)/${ n.title }',
-	tags: [ 'client' ],
+	title: 'Interactive (CSR)/${ n.title }',
+	tags: [ 'csr' ],
 	component: ${ n.Name },
 } satisfies Meta< typeof ${ n.Name } >;
 
@@ -1192,8 +1194,8 @@ import '../../style.css';
 // WHY sample items, not the feed: a story must look the same on every run.
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Live (Server)/${ n.title }',
-	tags: [ 'server' ],
+	title: 'Live (SSR)/${ n.title }',
+	tags: [ 'ssr' ],
 	component: ${ n.Name },
 	args: { items: SAMPLE_ITEMS, title: '${ n.title }' },
 } satisfies Meta< typeof ${ n.Name } >;
@@ -1625,7 +1627,7 @@ import '../../style.css';
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/${ n.title }',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: ${ n.Name },
 	args: defaultsIn( PROPS, 'puck' ),
 	argTypes: argTypesOf( PROPS ),

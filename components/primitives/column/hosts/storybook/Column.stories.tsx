@@ -16,7 +16,7 @@ import '../../style.css';
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/Column',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: Column,
 	argTypes: argTypesOf( PROPS ),
 	args: defaultsIn( PROPS, 'puck' ),

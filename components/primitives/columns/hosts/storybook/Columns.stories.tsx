@@ -4,8 +4,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import Section from '@/components/content/section/Section';
-import '@/components/content/section/style.css';
+import Section from '@/components/sections/section/Section';
+import '@/components/sections/section/style.css';
 import Button from '@/components/primitives/button/Button';
 import '@/components/primitives/button/style.css';
 import Column from '@/components/primitives/column/Column';
@@ -16,6 +16,7 @@ import Paragraph from '@/components/primitives/paragraph/Paragraph';
 import '@/components/primitives/paragraph/style.css';
 import Table from '@/components/primitives/table/Table';
 import '@/components/primitives/table/style.css';
+import type { Composition } from '@/core/design/compositions';
 import { defaultsIn } from '@/core/hosts/read-props';
 import { argTypesOf } from '@/core/hosts/storybook/props-to-controls';
 import Columns, { type ColumnsProps } from '../../Columns.tsx';
@@ -58,7 +59,7 @@ const Example = ( props: ColumnsProps ) => (
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/Columns',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: Columns,
 	argTypes: argTypesOf( PROPS ),
 	args: defaults,
@@ -188,8 +189,12 @@ export const WideContent: Story = {
  */
 export const MainAndAside: Story = {
 	args: { distribution: '1:auto', valign: 'center' },
-	render: ( args ) => (
-		<Section composition="gold">
+	// WHY section: false: it brings its own Section, gold until the Composition menu picks one.
+	parameters: { section: false },
+	render: ( args, { globals } ) => (
+		<Section
+			composition={ ( globals.composition ?? 'gold' ) as Composition }
+		>
 			<Columns { ...args }>
 				<Column>
 					<Heading content="Ready when you are" />

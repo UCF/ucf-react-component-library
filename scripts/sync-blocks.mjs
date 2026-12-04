@@ -59,22 +59,26 @@ export function syncAttributes( json, attributes ) {
  * @return {{ props: string, blockJson: string }[]} Absolute paths.
  */
 function components( root ) {
-	return [ 'content', 'live', 'interactive' ].flatMap( ( bucket ) => {
-		const dir = path.join( root, 'components', bucket );
-		if ( ! existsSync( dir ) ) {
-			return [];
+	return [ 'content', 'sections', 'live', 'interactive' ].flatMap(
+		( bucket ) => {
+			const dir = path.join( root, 'components', bucket );
+			if ( ! existsSync( dir ) ) {
+				return [];
+			}
+			return readdirSync( dir ).flatMap( ( name ) => {
+				const folder = path.join( dir, name );
+				const props = existsSync( folder )
+					? readdirSync( folder ).find(
+							( file ) => file === 'props.ts'
+						)
+					: undefined;
+				const blockJson = path.join( folder, 'hosts/wp/block.json' );
+				return props && existsSync( blockJson )
+					? [ { props: path.join( folder, props ), blockJson } ]
+					: [];
+			} );
 		}
-		return readdirSync( dir ).flatMap( ( name ) => {
-			const folder = path.join( dir, name );
-			const props = existsSync( folder )
-				? readdirSync( folder ).find( ( file ) => file === 'props.ts' )
-				: undefined;
-			const blockJson = path.join( folder, 'hosts/wp/block.json' );
-			return props && existsSync( blockJson )
-				? [ { props: path.join( folder, props ), blockJson } ]
-				: [];
-		} );
-	} );
+	);
 }
 
 /**

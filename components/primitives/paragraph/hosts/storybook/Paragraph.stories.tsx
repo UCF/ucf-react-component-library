@@ -12,7 +12,7 @@ const { className, ...defaults } = defaultsIn( PROPS, 'puck' );
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/Paragraph',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: Paragraph,
 	args: defaults,
 	argTypes: argTypesOf( PROPS ),

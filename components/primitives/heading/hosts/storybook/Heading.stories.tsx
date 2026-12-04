@@ -16,7 +16,7 @@ const {
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/Heading',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: Heading,
 	args: {
 		...defaults,
