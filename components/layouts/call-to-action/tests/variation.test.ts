@@ -3,7 +3,7 @@
 import { getBlockVariations } from '@wordpress/blocks';
 import { describe, expect, it } from 'vitest';
 
-import '@/components/sections/section/hosts/wp/index';
+import '@/components/page-parts/section/hosts/wp/index';
 import type { BlockTemplate } from '@/core/hosts/wordpress/parts-to-blocks';
 import { LAYOUT } from '../layout.ts';
 

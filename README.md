@@ -74,7 +74,7 @@ components/        one self-contained folder per component, in a bucket by role:
                    (Puck places them; WordPress editors use core's blocks instead)
   content/         what editors place, saved as HTML, works without JavaScript: Highlight,
                    Card, Quick Links
-  sections/        the page's structure, content components like those above: Section,
+  page-parts/      the page's structure, content components like those above: Section,
                    Hero, Section Nav
   live/            what editors place, fetched and written by the server, works without
                    JavaScript: Event List, Degree List

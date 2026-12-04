@@ -4,8 +4,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import Section from '@/components/sections/section/Section';
-import '@/components/sections/section/style.css';
+import Section from '@/components/page-parts/section/Section';
+import '@/components/page-parts/section/style.css';
 import Button from '@/components/primitives/button/Button';
 import '@/components/primitives/button/style.css';
 import Column from '@/components/primitives/column/Column';

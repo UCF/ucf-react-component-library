@@ -1,7 +1,7 @@
 /** CONTEXT: the Call to Action layout, rendered from its tree. */
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import '@/components/sections/section/style.css';
+import '@/components/page-parts/section/style.css';
 import '@/components/primitives/button/style.css';
 import '@/components/primitives/column/style.css';
 import '@/components/primitives/columns/style.css';

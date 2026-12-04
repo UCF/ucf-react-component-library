@@ -59,7 +59,7 @@ export function syncAttributes( json, attributes ) {
  * @return {{ props: string, blockJson: string }[]} Absolute paths.
  */
 function components( root ) {
-	return [ 'content', 'sections', 'live', 'interactive' ].flatMap(
+	return [ 'content', 'page-parts', 'live', 'interactive' ].flatMap(
 		( bucket ) => {
 			const dir = path.join( root, 'components', bucket );
 			if ( ! existsSync( dir ) ) {

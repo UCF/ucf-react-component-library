@@ -17,7 +17,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import quickLinks from '@/components/content/quick-links/hosts/puck/config';
-import sectionNav from '@/components/sections/section-nav/hosts/puck/config';
+import sectionNav from '@/components/page-parts/section-nav/hosts/puck/config';
 import degreeList from '@/components/live/degree-list/hosts/puck/config';
 import accordionItem from '@/components/primitives/accordion-item/hosts/puck/config';
 import accordion from '@/components/primitives/accordion/hosts/puck/config';
@@ -45,10 +45,10 @@ import list from '@/components/primitives/list/hosts/puck/config';
 import table from '@/components/primitives/table/hosts/puck/config';
 import hero, {
 	withTemplate as heroWithTemplate,
-} from '@/components/sections/hero/hosts/puck/config';
+} from '@/components/page-parts/hero/hosts/puck/config';
 import section, {
 	withTemplate as sectionWithTemplate,
-} from '@/components/sections/section/hosts/puck/config';
+} from '@/components/page-parts/section/hosts/puck/config';
 import highlight, {
 	withTemplate as highlightWithTemplate,
 	withPreset as highlightWithPreset,

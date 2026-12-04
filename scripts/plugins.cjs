@@ -22,7 +22,13 @@ const root = path.dirname( __dirname );
  * SYNC: docs/architecture.md, "A component's folder". core/testing/suites/parity.test.tsx checks
  * each bucket holds only its kind.
  */
-const BUCKETS = [ 'primitives', 'content', 'sections', 'live', 'interactive' ];
+const BUCKETS = [
+	'primitives',
+	'content',
+	'page-parts',
+	'live',
+	'interactive',
+];
 
 /**
  * Every component and primitive, by name: its bucket and its folder.

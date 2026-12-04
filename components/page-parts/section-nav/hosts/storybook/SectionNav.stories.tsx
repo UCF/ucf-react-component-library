@@ -6,7 +6,7 @@ import { expect, userEvent, waitFor } from 'storybook/test';
 import { argTypesOf } from '@/core/hosts/storybook/props-to-controls';
 import { COMPOSITIONS, type Composition } from '@/core/design/compositions';
 import type { Link } from '@/core/hosts/prop-definitions';
-import Section from '@/components/sections/section/Section';
+import Section from '@/components/page-parts/section/Section';
 import Heading from '@/components/primitives/heading/Heading';
 import Paragraph from '@/components/primitives/paragraph/Paragraph';
 import '@/components/primitives/heading/style.css';

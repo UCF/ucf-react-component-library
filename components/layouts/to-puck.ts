@@ -3,7 +3,7 @@
  * the slot every container here names, and each block's defaults filled in.
  * WHY no ids: Puck gives each inserted item its own; one here would be shared by every copy.
  */
-import { PROPS as SECTION } from '@/components/sections/section/props';
+import { PROPS as SECTION } from '@/components/page-parts/section/props';
 import { PROPS as BUTTON } from '@/components/primitives/button/props';
 import { PROPS as COLUMN } from '@/components/primitives/column/props';
 import { PROPS as COLUMNS } from '@/components/primitives/columns/props';

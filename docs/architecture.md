@@ -160,7 +160,7 @@ One name per component, spelled the same way in every layer:
 - **In Storybook, a component sits under its kind** and carries the matching tag:
   `Content (SSR)/Highlight` and `Live (SSR)/Event List` with `tags: [ 'ssr' ]`,
   `Interactive (CSR)/Degree Finder` with `tags: [ 'csr' ]`. The Section, Hero and Section
-  Nav (folder `sections/`) sit under `Page Parts`, with `tags: [ 'ssr' ]`. A component's
+  Nav (folder `page-parts/`) sit under `Page Parts`, with `tags: [ 'ssr' ]`. A component's
   first story is `Default`; its presets and measured checks follow it in the same file, so each
   component is one entry in the sidebar. Section colors are not separate stories; the
   Composition toolbar sets them.
@@ -200,11 +200,11 @@ components/{bucket}/{name}/
 ```
 
 **Components sit in a bucket by role:** `components/primitives/` (the pieces: no block of their
-own), `components/content/` (placed by editors, saved as HTML), `components/sections/` (the
+own), `components/content/` (placed by editors, saved as HTML), `components/page-parts/` (the
 page's structure: the Section, the Hero and the Section Nav), `components/live/` (placed by
 editors, fetched and written by the server) and `components/interactive/` (placed by editors,
 built in the browser). The bucket is the kind, so the folder says which rules apply (save.tsx or
-render.php, presets or a client); `sections/` holds content components, grouped apart because a
+render.php, presets or a client); `page-parts/` holds content components, grouped apart because a
 page is built from them rather than filled with them. core/testing/suites/parity.test.tsx fails
 when a component sits in the wrong one. WHY the bucket is left out of
 every name (block names, `@ucf/components/{name}`, plugin.json): a component that changes kind

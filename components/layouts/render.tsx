@@ -4,7 +4,7 @@
  */
 import type { ReactElement } from 'react';
 
-import Section from '@/components/sections/section/Section';
+import Section from '@/components/page-parts/section/Section';
 import Button from '@/components/primitives/button/Button';
 import Column from '@/components/primitives/column/Column';
 import Columns from '@/components/primitives/columns/Columns';

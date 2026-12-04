@@ -24,12 +24,12 @@
 			"default": "./dist/components/content/highlight/hosts/puck/config.js"
 		},
 		"./section": {
-			"types": "./dist/components/sections/section/index.d.ts",
-			"default": "./dist/components/sections/section/index.js"
+			"types": "./dist/components/page-parts/section/index.d.ts",
+			"default": "./dist/components/page-parts/section/index.js"
 		},
 		"./section/puck": {
-			"types": "./dist/components/sections/section/hosts/puck/config.d.ts",
-			"default": "./dist/components/sections/section/hosts/puck/config.js"
+			"types": "./dist/components/page-parts/section/hosts/puck/config.d.ts",
+			"default": "./dist/components/page-parts/section/hosts/puck/config.js"
 		},
 		"./degree-finder": {
 			"types": "./dist/components/interactive/degree-finder/index.d.ts",
@@ -40,12 +40,12 @@
 			"default": "./dist/components/interactive/degree-finder/hosts/puck/config.js"
 		},
 		"./hero": {
-			"types": "./dist/components/sections/hero/index.d.ts",
-			"default": "./dist/components/sections/hero/index.js"
+			"types": "./dist/components/page-parts/hero/index.d.ts",
+			"default": "./dist/components/page-parts/hero/index.js"
 		},
 		"./hero/puck": {
-			"types": "./dist/components/sections/hero/hosts/puck/config.d.ts",
-			"default": "./dist/components/sections/hero/hosts/puck/config.js"
+			"types": "./dist/components/page-parts/hero/hosts/puck/config.d.ts",
+			"default": "./dist/components/page-parts/hero/hosts/puck/config.js"
 		},
 		"./primitives/button": {
 			"types": "./dist/components/primitives/button/index.d.ts",
@@ -168,12 +168,12 @@
 			"default": "./dist/components/primitives/table/hosts/puck/config.js"
 		},
 		"./section-nav": {
-			"types": "./dist/components/sections/section-nav/index.d.ts",
-			"default": "./dist/components/sections/section-nav/index.js"
+			"types": "./dist/components/page-parts/section-nav/index.d.ts",
+			"default": "./dist/components/page-parts/section-nav/index.js"
 		},
 		"./section-nav/puck": {
-			"types": "./dist/components/sections/section-nav/hosts/puck/config.d.ts",
-			"default": "./dist/components/sections/section-nav/hosts/puck/config.js"
+			"types": "./dist/components/page-parts/section-nav/hosts/puck/config.d.ts",
+			"default": "./dist/components/page-parts/section-nav/hosts/puck/config.js"
 		},
 		"./primitives/accordion": {
 			"types": "./dist/components/primitives/accordion/index.d.ts",
