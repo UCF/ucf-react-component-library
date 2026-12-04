@@ -6,11 +6,12 @@
  */
 
 import { inHost, type PropsIn } from '../read-props.ts';
-import type {
-	Link,
-	PropDefinition,
-	PropDefinitions,
-	Tile,
+import {
+	isLinkable,
+	type Link,
+	type PropDefinition,
+	type PropDefinitions,
+	type Tile,
 } from '../prop-definitions.ts';
 import { listField } from './list-field.tsx';
 import type {
@@ -88,8 +89,11 @@ function fieldOf(
 				},
 			},
 			defaultItemProps: { label: '', description: '', href: '' },
+			// WHY: a tile with no usable address shows as text; Puck has no per-item warning.
 			getItemSummary: ( tile: Tile ) =>
-				tile.label || tile.href || 'New link',
+				`${ tile.label || tile.href || 'New link' }${
+					isLinkable( tile.href ) ? '' : ' (no link)'
+				}`,
 			...( definition.max !== undefined && { max: definition.max } ),
 		};
 	}

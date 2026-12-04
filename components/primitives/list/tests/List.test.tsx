@@ -85,4 +85,28 @@ describe( 'List', () => {
 		expect( wordpress ).not.toMatch( /<script|<b>/ );
 		expect( text( wordpress ) ).toBe( text( react ) );
 	} );
+
+	// FIX: Safari drops a list's semantics under `list-style: none`; the role restores them.
+	it.each( [ 'check', 'divided', 'tags', 'definitions', 'steps' ] as const )(
+		'marks a %s list as a list',
+		( variant ) => {
+			expect(
+				renderToStaticMarkup(
+					<List variant={ variant } items={ ITEMS } />
+				)
+			).toMatch( / role="list"/ );
+		}
+	);
+
+	// WHY: the default and numbered lists keep their markers, so Safari reads them already.
+	it.each( [ 'default', 'numbered' ] as const )(
+		'leaves a %s list without the role',
+		( variant ) => {
+			expect(
+				renderToStaticMarkup(
+					<List variant={ variant } items={ ITEMS } />
+				)
+			).not.toContain( 'role=' );
+		}
+	);
 } );

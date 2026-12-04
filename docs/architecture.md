@@ -911,6 +911,8 @@ Things in the tools that look wrong and aren't. Don't "clean them up".
   project's, and `vitest.setup.ts` fails a story that didn't render at it.
 - **The root `package.json` is not `"type": "module"`.** wp-scripts loads the webpack and
   ESLint configs as CommonJS. `dist/package.json` sets it for the package instead.
+- **A `<ul>` or `<ol>` with `list-style: none` carries `role="list"`.** Safari stops reading it
+  as a list without the role. `eslint.config.cjs` allows that one redundant role.
 
 ## Comments
 

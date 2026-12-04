@@ -1,5 +1,5 @@
 /**
- * CONTEXT: the Quick Links: two to four task tiles, each a question that links where it's
+ * CONTEXT: the Quick Links: up to four task tiles, each a question that links where it's
  * answered, with a sentence on what's there.
  *
  * SPEC: the block theme's quick-links pattern (`.ucf-quick-links`), rebuilt as our markup.
@@ -9,6 +9,7 @@
  */
 import { frame } from '@/core/frame/frame';
 import type { FrameProps, OwnProps, PresetProps } from '@/core/frame/types';
+import { isLinkable } from '@/core/hosts/prop-definitions';
 import { PARTS } from './frame/parts.ts';
 import { DEFAULT_PRESET, PRESETS } from './frame/presets.ts';
 import { PROPS } from './props.ts';
@@ -16,18 +17,6 @@ import { PROPS } from './props.ts';
 /** The Quick Links' props, plus HTML attributes. */
 export type QuickLinksProps = OwnProps< typeof PROPS > &
 	PresetProps< typeof PARTS, typeof PRESETS >;
-
-/**
- * Whether an address is safe to link to.
- * WHY: a `javascript:` or `data:` address would run when clicked.
- * FIX: browsers drop tabs and newlines inside a URL (`java\nscript:`), so those go before the check.
- *
- * @param href A tile's address.
- */
-const isSafe = ( href: string ) =>
-	! /^(?:javascript|data|vbscript):/i.test(
-		href.replace( /[\u0000-\u0020]/g, '' )
-	);
 
 function QuickLinksMarkup( {
 	tiles = [ ...PROPS.tiles.default ],
@@ -44,23 +33,34 @@ function QuickLinksMarkup( {
 				.filter( Boolean )
 				.join( ' ' ) }
 		>
-			<ul className="ucf-c-quick-links__list">
+			{ /* FIX: Safari drops the list's semantics under `list-style: none`; the role restores them. */ }
+			<ul className="ucf-c-quick-links__list" role="list">
 				{ tiles
 					.filter( ( tile ) => tile.label.trim() )
 					.slice( 0, PROPS.tiles.max )
 					.map( ( tile, index ) => (
 						// WHY the index as key: two tiles may share an address.
-						<li key={ index } className="ucf-c-quick-links__item">
-							<a
-								className="ucf-c-quick-links__link"
-								href={
-									tile.href && isSafe( tile.href )
-										? tile.href
-										: undefined
-								}
-							>
-								{ tile.label }
-							</a>
+						<li
+							key={ index }
+							className={
+								isLinkable( tile.href )
+									? 'ucf-c-quick-links__item'
+									: 'ucf-c-quick-links__item ucf-c-quick-links__item--unlinked'
+							}
+						>
+							{ /* A11Y: with nowhere to go, the title is text, not a link that does nothing. */ }
+							{ isLinkable( tile.href ) ? (
+								<a
+									className="ucf-c-quick-links__link"
+									href={ tile.href }
+								>
+									{ tile.label }
+								</a>
+							) : (
+								<span className="ucf-c-quick-links__link">
+									{ tile.label }
+								</span>
+							) }
 							{ tile.description.trim() ? (
 								<p className="ucf-c-quick-links__description">
 									{ tile.description }
@@ -74,13 +74,14 @@ function QuickLinksMarkup( {
 }
 
 /**
- * Two to four task tiles:
+ * Up to four task tiles:
  *
  *   <QuickLinks tiles={ [
  *     { label: 'Can I get in?', description: 'Requirements and deadlines.', href: '/admissions/' },
  *   ] } />
  *
- * A tile with no text is left out, and only the first four show.
+ * A tile with no text is left out, one with no usable address shows as text, and only the
+ * first four show.
  */
 const QuickLinks = frame( QuickLinksMarkup, {
 	// Who it is

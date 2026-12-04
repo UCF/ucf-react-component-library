@@ -59,6 +59,12 @@ export default function List( {
 					? undefined
 					: variant
 			}
+			// FIX: Safari drops a styled list's semantics under `list-style: none`; the role restores them.
+			role={
+				variant === 'default' || variant === 'numbered'
+					? undefined
+					: 'list'
+			}
 		>
 			{ itemsOf( items ).map( ( item, index ) => {
 				const definition = titled ? definitionOf( item ) : null;

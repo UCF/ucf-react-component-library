@@ -103,6 +103,21 @@ export type TilesProp = Field & {
 };
 
 /**
+ * Whether a tile's address can be linked: relative, or an allowed scheme.
+ * WHY: a subset of WordPress's allowed schemes; one it strips makes the saved block invalid.
+ * FIX: browsers drop tabs and newlines inside a URL (`java\nscript:`), so those go before the check.
+ *
+ * @param href A tile's address.
+ */
+export const isLinkable = ( href: string ): boolean => {
+	const bare = href.replace( /[\u0000-\u0020]/g, '' );
+	const scheme = /^([a-z][a-z\d+.-]*):/i.exec( bare )?.[ 1 ];
+	return (
+		bare !== '' && ( ! scheme || /^(?:https?|mailto|tel)$/i.test( scheme ) )
+	);
+};
+
+/**
  * Whether an address is an anchor on this page: `#` and a name.
  *
  * @param href A link's address.

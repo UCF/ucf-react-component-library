@@ -111,11 +111,20 @@
 }
 
 /* A11Y: hover and focus underline the title in the accent: a shape, not a color alone. */
-.ucf-c-quick-links .ucf-c-quick-links__item:hover .ucf-c-quick-links__link,
+.ucf-c-quick-links .ucf-c-quick-links__item:hover a.ucf-c-quick-links__link,
 .ucf-c-quick-links
 	.ucf-c-quick-links__item:focus-within
-	.ucf-c-quick-links__link {
+	a.ucf-c-quick-links__link {
 	text-decoration-color: var(--ucf-c-accent);
+}
+
+/* WHY: a tile that isn't a link drops the hover and accent bar, so it doesn't look clickable. */
+.ucf-c-quick-links .ucf-c-quick-links__item--unlinked:hover {
+	background-color: var(--ucf-c-surface);
+}
+
+.ucf-c-quick-links .ucf-c-quick-links__item--unlinked::after {
+	content: none;
 }
 
 .ucf-c-quick-links .ucf-c-quick-links__description {
