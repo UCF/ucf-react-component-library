@@ -102,6 +102,26 @@ describe( 'toBlockTemplate()', () => {
 		] );
 	} );
 
+	// FIX: grouping a Row's buttons changed the blocks it fell back to, so a paragraph and two
+	// buttons came out as One, One and Two, then Two.
+	it( 'keeps each button once in a Row that isn’t only buttons', () => {
+		const [ group ] = inside( {
+			block: 'Column',
+			props: { direction: 'row' },
+			children: [ { block: 'Paragraph', props: {} }, ...buttons ],
+		} )!;
+		expect(
+			group![ 2 ]!.map( ( [ name, , inner = [] ] ) => [
+				name,
+				inner.map( ( [ , attributes ] ) => attributes?.placeholder ),
+			] )
+		).toEqual( [
+			[ 'core/paragraph', [] ],
+			[ 'core/buttons', [ 'One' ] ],
+			[ 'core/buttons', [ 'Two' ] ],
+		] );
+	} );
+
 	// WHY: core Columns can't swap sides, and inserting them unswapped is a different design.
 	it( 'refuses reversed Columns', () => {
 		expect( () =>

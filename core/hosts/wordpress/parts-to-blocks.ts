@@ -126,8 +126,13 @@ export function groupButtons( blocks: BlockTemplate ): BlockTemplate {
 	return blocks.reduce< BlockTemplate >( ( merged, block ) => {
 		const last = merged.at( -1 );
 		if ( block[ 0 ] === 'core/buttons' && last?.[ 0 ] === 'core/buttons' ) {
-			last[ 2 ] = [ ...( last[ 2 ] ?? [] ), ...( block[ 2 ] ?? [] ) ];
-			return merged;
+			// FIX: a new group, not the given one changed: a caller still holding `blocks` got
+			// its buttons twice (layouts/to-blocks.ts, a Row that isn't only buttons).
+			const [ name, attributes, inner = [] ] = last;
+			return [
+				...merged.slice( 0, -1 ),
+				[ name, attributes, [ ...inner, ...( block[ 2 ] ?? [] ) ] ],
+			];
 		}
 		return [ ...merged, block ];
 	}, [] );

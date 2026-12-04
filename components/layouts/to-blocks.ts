@@ -208,13 +208,20 @@ function toColumn(
 		};
 	}
 
-	const [ group ] = groupButtons( blocks );
-	if ( group && blocks.every( ( [ name ] ) => name === 'core/buttons' ) ) {
-		group[ 1 ] = {
-			...group[ 1 ],
-			...( justified && { layout: { type: 'flex', ...justified } } ),
-			...spacing,
-		};
+	if (
+		blocks.length > 0 &&
+		blocks.every( ( [ name ] ) => name === 'core/buttons' )
+	) {
+		const [ name, attributes, inner ] = groupButtons( blocks )[ 0 ]!;
+		const group: BlockTemplate[ number ] = [
+			name,
+			{
+				...attributes,
+				...( justified && { layout: { type: 'flex', ...justified } } ),
+				...spacing,
+			},
+			inner,
+		];
 		return { attributes: {}, blocks: [ group ] };
 	}
 	const layout = {
