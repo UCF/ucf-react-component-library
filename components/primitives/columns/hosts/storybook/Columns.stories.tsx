@@ -195,7 +195,7 @@ export const MainAndAside: Story = {
 					<Heading content="Ready when you are" />
 					<Paragraph content="One sentence that says what happens next." />
 				</Column>
-				<Column>
+				<Column direction="row">
 					<Button text="Start your application" />
 					<Button variant="outline" text="Request information" />
 				</Column>
@@ -222,7 +222,8 @@ export const MainAndAside: Story = {
 			width,
 			0
 		);
-		await expect( aside!.width ).toBeLessThan( main!.width );
+		// SPEC: the aside stops at half; wider buttons wrap inside it (style.css, fit-content).
+		await expect( aside!.width ).toBeLessThanOrEqual( width / 2 + 1 );
 	},
 };
 
@@ -254,6 +255,35 @@ export const LongAside: Story = {
 		// WHY: stacked, below 36rem, the aside is full width, as every column is.
 		await expect( aside.width ).toBeLessThanOrEqual(
 			width < 36 * rem ? width + 1 : width / 2 + 1
+		);
+	},
+};
+
+/**
+ * Reversed: side by side, the columns swap sides and keep their spans, so 2:1's wide first column
+ * is on the right; stacked, below 36rem, they keep the order they were placed in.
+ */
+export const Reversed: Story = {
+	args: { distribution: '2:1', order: 'reverse' },
+	play: async ( { canvasElement } ) => {
+		const rem = parseFloat(
+			getComputedStyle( document.documentElement ).fontSize
+		);
+		const grid = canvasElement.querySelector< HTMLElement >(
+			'.ucf-c-columns__grid'
+		)!;
+		const [ first, second ] = [ ...grid.children ].map( ( cell ) =>
+			cell.getBoundingClientRect()
+		);
+		if ( grid.getBoundingClientRect().width < 36 * rem ) {
+			await expect( second!.top ).toBeGreaterThanOrEqual( first!.bottom );
+			return;
+		}
+		await expect( first!.left ).toBeGreaterThan( second!.left );
+		await expect( first!.width ).toBeGreaterThan( second!.width );
+		// The columns' own text still runs left to right.
+		await expect( getComputedStyle( grid.children[ 0 ]! ).direction ).toBe(
+			'ltr'
 		);
 	},
 };

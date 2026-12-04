@@ -36,6 +36,7 @@ export const LAYOUT = {
 					},
 					{
 						block: 'Column',
+						props: { direction: 'row' },
 						children: [
 							{
 								block: 'Button',

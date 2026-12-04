@@ -4,6 +4,8 @@ exports[`Columns > renders the same in WordPress and React: defaults 1`] = `"<di
 
 exports[`Columns > renders the same in WordPress and React: four 1`] = `"<div class="ucf-c-columns" data-distribution="1:1:1:1"><div class="ucf-c-columns__grid"><div class="ucf-c-column"><div class="ucf-c-column__content"><p>One</p></div></div><div class="ucf-c-column"><div class="ucf-c-column__content"><p>Two</p></div></div></div></div>"`;
 
+exports[`Columns > renders the same in WordPress and React: left wider, reversed 1`] = `"<div class="ucf-c-columns" data-distribution="2:1" data-order="reverse"><div class="ucf-c-columns__grid"><div class="ucf-c-column"><div class="ucf-c-column__content"><p>One</p></div></div><div class="ucf-c-column"><div class="ucf-c-column__content"><p>Two</p></div></div></div></div>"`;
+
 exports[`Columns > renders the same in WordPress and React: main and aside, bottom 1`] = `"<div class="ucf-c-columns" data-distribution="1:auto" data-valign="bottom"><div class="ucf-c-columns__grid"><div class="ucf-c-column"><div class="ucf-c-column__content"><p>One</p></div></div><div class="ucf-c-column"><div class="ucf-c-column__content"><p>Two</p></div></div></div></div>"`;
 
 exports[`Columns > renders the same in WordPress and React: three 1`] = `"<div class="ucf-c-columns" data-distribution="1:1:1"><div class="ucf-c-columns__grid"><div class="ucf-c-column"><div class="ucf-c-column__content"><p>One</p></div></div><div class="ucf-c-column"><div class="ucf-c-column__content"><p>Two</p></div></div></div></div>"`;

@@ -19,6 +19,7 @@ const cases: Record< string, ColumnsProps > = {
 	'tight, centered': { gap: 'tight', valign: 'center' },
 	'wide, stretched': { gap: 'wide', valign: 'stretch' },
 	'main and aside, bottom': { distribution: '1:auto', valign: 'bottom' },
+	'left wider, reversed': { distribution: '2:1', order: 'reverse' },
 	'with an id and a class': { id: 'facts', className: 'is-featured' },
 };
 

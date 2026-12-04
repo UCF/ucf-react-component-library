@@ -113,7 +113,16 @@ export function toBlocks(
 				return unhandledPart( part );
 		}
 	} );
-	// WHY: buttons side by side share one core Buttons group, so they sit in a row.
+	return groupButtons( blocks );
+}
+
+/**
+ * Core Buttons groups side by side merged into one.
+ * WHY: buttons side by side share one core Buttons group, so they sit in a row.
+ *
+ * @param blocks Blocks, each button in its own core Buttons.
+ */
+export function groupButtons( blocks: BlockTemplate ): BlockTemplate {
 	return blocks.reduce< BlockTemplate >( ( merged, block ) => {
 		const last = merged.at( -1 );
 		if ( block[ 0 ] === 'core/buttons' && last?.[ 0 ] === 'core/buttons' ) {
@@ -127,7 +136,7 @@ export function toBlocks(
 // ── The inserter preview ───────────────────────────────────────────────────────────────────────
 
 /** A block as `registerBlockType()`'s `example` takes it. */
-type ExampleBlock = {
+export type ExampleBlock = {
 	name: string;
 	attributes: Record< string, unknown >;
 	innerBlocks: ExampleBlock[];
