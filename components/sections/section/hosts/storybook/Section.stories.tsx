@@ -11,7 +11,7 @@ import '../../style.css';
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Section Parts/Section',
+	title: 'Page Parts/Section',
 	tags: [ 'ssr' ],
 	component: Section,
 	args: { width: 'default', spacing: 'default' },

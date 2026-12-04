@@ -160,7 +160,7 @@ One name per component, spelled the same way in every layer:
 - **In Storybook, a component sits under its kind** and carries the matching tag:
   `Content (SSR)/Highlight` and `Live (SSR)/Event List` with `tags: [ 'ssr' ]`,
   `Interactive (CSR)/Degree Finder` with `tags: [ 'csr' ]`. The Section, Hero and Section
-  Nav (folder `sections/`) sit under `Section Parts`, with `tags: [ 'ssr' ]`. A component's
+  Nav (folder `sections/`) sit under `Page Parts`, with `tags: [ 'ssr' ]`. A component's
   first story is `Default`; its presets and measured checks follow it in the same file, so each
   component is one entry in the sidebar. Section colors are not separate stories; the
   Composition toolbar sets them.

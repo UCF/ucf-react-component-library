@@ -32,7 +32,7 @@ const GROUPS = [
 	],
 	[ 'Layouts', 'Ready-made sections to start a page from.' ],
 	[
-		'Section Parts',
+		'Page Parts',
 		'The structure that creates a page’s content areas and helps visitors move between them.',
 	],
 	[ 'Primitives', 'The basic building blocks content is made from.' ],

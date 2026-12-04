@@ -82,7 +82,7 @@ function Page( { links, linkLayout, composition, script }: PageProps ) {
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Section Parts/Section Nav',
+	title: 'Page Parts/Section Nav',
 	tags: [ 'ssr' ],
 	component: SectionNav,
 	// WHY its own Sections: see Page.
