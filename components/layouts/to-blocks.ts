@@ -4,7 +4,7 @@
  * WHY placeholders, not text: a variation inserts real blocks, and text that looks written would
  * get published (core/hosts/wordpress/parts-to-blocks.ts). Only the preview (`sample`) has text.
  */
-import { PROPS as SECTION } from '@/components/page-parts/section/props';
+import { PROPS as SECTION } from '@/components/page-structure/section/props';
 import type { ColumnEditableProps } from '@/components/primitives/column/props';
 import type { ColumnsEditableProps } from '@/components/primitives/columns/props';
 import { inHost } from '@/core/hosts/read-props';

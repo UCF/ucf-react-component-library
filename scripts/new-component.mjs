@@ -44,9 +44,9 @@ const BUCKET_OF = {
 	interactive: 'interactive',
 	primitive: 'primitives',
 };
-// WHY page-parts too: it holds content components (the Section, Hero, Section Nav) by role, not
-// kind; a new name must not repeat one there either.
-const BUCKETS = [ ...Object.values( BUCKET_OF ), 'page-parts' ];
+// WHY page-structure too: it holds content components (the Section, Hero, Section Nav) by
+// role, not kind; a new name must not repeat one there either.
+const BUCKETS = [ ...Object.values( BUCKET_OF ), 'page-structure' ];
 
 // WHY: `ucf-c-panel` is the component layer's panel class (docs/architecture.md).
 const RESERVED = new Set( [ 'panel' ] );

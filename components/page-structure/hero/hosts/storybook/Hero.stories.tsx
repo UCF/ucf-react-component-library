@@ -33,7 +33,7 @@ const TONES: Record< string, HeroProps[ 'tone' ] > = {
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Page Parts/Hero',
+	title: 'Page Structure/Hero',
 	tags: [ 'ssr' ],
 	component: Hero,
 	// WHY the defaults: what a new Hero starts with in WordPress and Puck, with the stories' photo.

@@ -20,7 +20,7 @@ export type BlockSelectors = {
 	getBlock: ( clientId: string ) => BlockNode | null;
 };
 
-// SYNC: components/page-parts/section/hosts/wp/block.json.
+// SYNC: components/page-structure/section/hosts/wp/block.json.
 const SECTION = 'ucf-content/section';
 const HEADING = 'core/heading';
 

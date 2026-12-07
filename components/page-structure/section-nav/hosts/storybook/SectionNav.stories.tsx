@@ -6,7 +6,7 @@ import { expect, userEvent, waitFor } from 'storybook/test';
 import { argTypesOf } from '@/core/hosts/storybook/props-to-controls';
 import { COMPOSITIONS, type Composition } from '@/core/design/compositions';
 import type { Link } from '@/core/hosts/prop-definitions';
-import Section from '@/components/page-parts/section/Section';
+import Section from '@/components/page-structure/section/Section';
 import Heading from '@/components/primitives/heading/Heading';
 import Paragraph from '@/components/primitives/paragraph/Paragraph';
 import '@/components/primitives/heading/style.css';
@@ -82,7 +82,7 @@ function Page( { links, linkLayout, composition, script }: PageProps ) {
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Page Parts/Section Nav',
+	title: 'Page Structure/Section Nav',
 	tags: [ 'ssr' ],
 	component: SectionNav,
 	// WHY its own Sections: see Page.

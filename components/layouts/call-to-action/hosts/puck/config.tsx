@@ -2,7 +2,7 @@
  * CONTEXT: the Call to Action in Puck: a Section starting with the layout's blocks inside it.
  * SYNC: the blocks are registered under the keys the README gives (Columns, Column, Heading…).
  */
-import { withTemplate } from '@/components/page-parts/section/hosts/puck/config';
+import { withTemplate } from '@/components/page-structure/section/hosts/puck/config';
 import { toPuckSlot } from '../../../to-puck.ts';
 import { LAYOUT } from '../../layout.ts';
 

@@ -6,10 +6,10 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { createElement } from 'react';
 
-import Section from '../components/page-parts/section/Section.tsx';
-import type { SectionProps } from '../components/page-parts/section/Section.tsx';
+import Section from '../components/page-structure/section/Section.tsx';
+import type { SectionProps } from '../components/page-structure/section/Section.tsx';
 import type { Composition } from '../core/design/compositions.ts';
-import '../components/page-parts/section/style.css';
+import '../components/page-structure/section/style.css';
 import tokens from '../tokens/tokens.json';
 import { STORYBOOK_VIEWPORTS } from './viewports.mts';
 // WHY base.css, not the package's ucf.css: stories import their component's source style.css,
@@ -33,7 +33,7 @@ const compositions = Object.entries( tokens.composition )
 // WHY every story inside the real Section: that is how a page places a component, in a band
 // that sets the composition, so a story shows the component as it will look. Every role in it
 // re-resolves from the Section, and the element styles apply inside it.
-// A story that is a Section itself (components/page-parts/section/hosts/storybook/) sets
+// A story that is a Section itself (components/page-structure/section/hosts/storybook/) sets
 // `parameters.section: false`.
 // A story that is a band with colors of its own (the Hero) sets `parameters.section: 'own'`:
 // no Section around it; it reads the Composition menu itself where it can.
@@ -121,8 +121,8 @@ const preview: Preview = {
 		// component"): Content (SSR) and Live (SSR) work without JavaScript; Interactive
 		// (CSR) needs it. Each component's meta also carries an `ssr` or `csr` tag, so the sidebar's
 		// tag filter can show one kind. Layouts (layouts/), arrangements of primitives, follow
-		// them; then Page Parts (page-parts/), the content components a page is built from;
-		// and last Primitives (primitives/), the pieces components are built from.
+		// them; then Page Structure (page-structure/), the content components a page is built
+		// from; and last Primitives (primitives/), the pieces components are built from.
 		// Primitives carry `ssr`: they render without JavaScript.
 		// SYNC: .storybook/manager.ts collapses each of these groups.
 		options: {
@@ -133,7 +133,7 @@ const preview: Preview = {
 					'Live (SSR)',
 					'Interactive (CSR)',
 					'Layouts',
-					'Page Parts',
+					'Page Structure',
 					'Primitives',
 				],
 			},
