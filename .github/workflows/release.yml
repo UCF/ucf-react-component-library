@@ -174,7 +174,7 @@ jobs:
                       echo "Replaces \`$FOLDER/\` with the \`$PLUGIN\` build: $BLOCKS."
                       echo "This repo's version and release are unchanged."
                       # WHY: until the main file requires ours, the blocks are shipped but never load.
-                      if ! grep -rqF -- "$ENTRY" --include='*.php' --exclude-dir="$FOLDER" .; then
+                      if ! grep -rqF --include='*.php' --exclude-dir="$FOLDER" -- "$ENTRY" .; then
                           echo
                           echo "> [!WARNING]"
                           echo "> Nothing in this repo requires \`$ENTRY\` yet, so the blocks won't load."
