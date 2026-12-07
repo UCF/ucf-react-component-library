@@ -18,11 +18,12 @@ the tag; the pull request delivers it.
    requests.
 1. Tag that commit with the same version and push the tag:
 
-   ```sh
-   git tag v1.2.0 && git push origin v1.2.0
-   ```
+    ```sh
+    git tag v1.2.0 && git push origin v1.2.0
+    ```
 
     The build fails when the tag and `package.json` disagree.
+
 1. Under **Actions → Release**, the build job runs, then one distribute job per release repo.
    A plugin whose build didn't change ends with "No changes to {folder}/; no pull request."
 1. Review and merge each pull request (below).
@@ -74,37 +75,38 @@ same account; the secret only changes if the value does.
    keeps its value, so the secret stays.
 1. **Point the plugin at it:** add `release` to the plugin's `plugin.json` here.
 
-   ```json
-   {
-   	"blocks": [ "event-list" ],
-   	"release": { "repo": "UCF/UCF-Events-Plugin", "folder": "blocks" }
-   }
-   ```
+    ```json
+    {
+    	"blocks": [ "event-list" ],
+    	"release": { "repo": "UCF/UCF-Events-Plugin", "folder": "blocks" }
+    }
+    ```
 
     `folder` is one plain name. The release replaces that folder and nothing else in the repo.
+
 1. **Load it from the repo's main file,** on its default branch:
 
-   ```php
-   /**
-    * Blocks from ucf-react-component-library, written into blocks/ by its release workflow.
-    * Skipped where WordPress or PHP is too old for them, or where the standalone
-    * ucf-events blocks plugin already loaded them.
-    */
-   if (
-   	file_exists( __DIR__ . '/blocks/ucf-events.php' )
-   	&& version_compare( PHP_VERSION, '8.1', '>=' )
-   	&& version_compare( get_bloginfo( 'version' ), '6.6', '>=' )
-   	&& ! function_exists( 'ucf_events_event_list_settings' )
-   ) {
-   	require_once __DIR__ . '/blocks/ucf-events.php';
-   }
-   ```
+    ```php
+    /**
+     * Blocks from ucf-react-component-library, written into blocks/ by its release workflow.
+     * Skipped where WordPress or PHP is too old for them, or where the standalone
+     * ucf-events blocks plugin already loaded them.
+     */
+    if (
+    	file_exists( __DIR__ . '/blocks/ucf-events.php' )
+    	&& version_compare( PHP_VERSION, '8.1', '>=' )
+    	&& version_compare( get_bloginfo( 'version' ), '6.6', '>=' )
+    	&& ! function_exists( 'ucf_events_event_list_settings' )
+    ) {
+    	require_once __DIR__ . '/blocks/ucf-events.php';
+    }
+    ```
 
-   - `file_exists`: the line can merge before the first release pull request.
-   - The versions: the blocks need PHP 8.1 and WordPress 6.6. An older site keeps the rest of
-     the plugin, without the blocks.
-   - `function_exists`: one of the loader's functions. A site with the standalone plugin's zip
-     active (`npm run release:temp`) would otherwise fail with "Cannot redeclare".
+    - `file_exists`: the line can merge before the first release pull request.
+    - The versions: the blocks need PHP 8.1 and WordPress 6.6. An older site keeps the rest of
+      the plugin, without the blocks.
+    - `function_exists`: one of the loader's functions. A site with the standalone plugin's zip
+      active (`npm run release:temp`) would otherwise fail with "Cannot redeclare".
 
 WordPress reads plugin headers only in a plugin's top folder, so the loader's header doesn't
 make a second plugin.
