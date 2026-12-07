@@ -198,6 +198,14 @@
 		"./quick-links/puck": {
 			"types": "./dist/components/content/quick-links/hosts/puck/config.d.ts",
 			"default": "./dist/components/content/quick-links/hosts/puck/config.js"
+		},
+		"./mosaic-grid": {
+			"types": "./dist/components/content/mosaic-grid/index.d.ts",
+			"default": "./dist/components/content/mosaic-grid/index.js"
+		},
+		"./mosaic-grid/puck": {
+			"types": "./dist/components/content/mosaic-grid/hosts/puck/config.d.ts",
+			"default": "./dist/components/content/mosaic-grid/hosts/puck/config.js"
 		}
 	},
 	"files": [

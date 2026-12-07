@@ -181,17 +181,7 @@ const withStories = [
 ].sort();
 
 test( 'finds every component', () => {
-	expect( components ).toEqual( [
-		'card',
-		'degree-finder',
-		'degree-list',
-		'event-list',
-		'hero',
-		'highlight',
-		'quick-links',
-		'section',
-		'section-nav',
-	] );
+	expect( components ).toEqual( [ 'card', 'degree-finder', 'degree-list', 'event-list', 'hero', 'highlight', 'mosaic-grid', 'quick-links', 'section', 'section-nav' ] );
 } );
 
 // Primitives (primitives/): the pieces our components are built from. Each has stories and a

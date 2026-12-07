@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ucf-content/mosaic-grid",
+	"title": "Mosaic Grid",
+	"category": "ucf-content",
+	"description": "The Mosaic Grid.",
+	"keywords": [ "mosaic grid" ],
+	"textdomain": "ucf-content",
+	"attributes": {
+		"columns": {
+			"type": "string",
+			"default": "4"
+		},
+		"layout": {
+			"type": "string",
+			"default": "balanced"
+		},
+		"gap": {
+			"type": "string",
+			"default": "none"
+		},
+		"imageEffect": {
+			"type": "string",
+			"default": "grayscale-hover"
+		},
+		"imageOverlay": {
+			"type": "string",
+			"default": "always"
+		},
+		"composition": {
+			"type": "string",
+			"default": "gold"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.tsx",
+	"style": "file:./style-index.css"
+}

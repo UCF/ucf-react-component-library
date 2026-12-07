@@ -117,17 +117,7 @@ const blocks = Object.entries( blockJsons ).map( ( [ file, json ] ) => {
 } );
 
 test( 'finds every block', () => {
-	expect( blocks.map( ( block ) => block.component ).sort() ).toEqual( [
-		'card',
-		'degree-finder',
-		'degree-list',
-		'event-list',
-		'hero',
-		'highlight',
-		'quick-links',
-		'section',
-		'section-nav',
-	] );
+	expect( blocks.map( ( block ) => block.component ).sort() ).toEqual( [ 'card', 'degree-finder', 'degree-list', 'event-list', 'hero', 'highlight', 'mosaic-grid', 'quick-links', 'section', 'section-nav' ] );
 } );
 
 describe.each( blocks )(

@@ -144,7 +144,10 @@ export function planComponent( { root, name, kind, plugin, title } ) {
 		if ( ! existsSync( full ) ) {
 			throw new Error( `${ file } is missing.` );
 		}
-		files.set( file, change( readFileSync( full, 'utf8' ), file ) );
+		const source = readFileSync( full, 'utf8' );
+		const crlf = source.includes( '\r\n' );
+		const updated = change( source.replace( /\r\n/g, '\n' ), file );
+		files.set( file, crlf ? updated.replace( /\n/g, '\r\n' ) : updated );
 	};
 
 	edit( 'package.json', ( source ) => addExports( source, n, kind ) );
