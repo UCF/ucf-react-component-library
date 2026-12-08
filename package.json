@@ -1,6 +1,6 @@
 {
 	"name": "@ucf/components",
-	"version": "0.1.0",
+	"version": "1.0.0-alpha.2",
 	"description": "A framework-agnostic, React-based component library and testbench for UCF websites and applications",
 	"private": true,
 	"license": "GPL-3.0-or-later",

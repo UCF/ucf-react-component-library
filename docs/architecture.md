@@ -683,12 +683,59 @@ whose blocks it ships. `build:plugins` builds each into `plugins/{plugin}/build/
 - **Every plugin carries `base.css`** (tokens pointing at the theme, and the component layer)
   under one style handle, so it loads once.
 
-Until there is a release job, they are installed by zip (`npm run release:temp` writes them to `temp-release/wordpress/`), or
-copied into a development WordPress by `npm run deploy` (or on every change,
-`npm run deploy:watch`), which reads the folder from a local `.env` (template:
-`.env.example`). The same commands copy the npm package into a local React site; see "Working
-against local sites" in the README. How sites will get them through Composer is in
-`docs/todo.md`.
+**A plugin with a `release` in its `plugin.json` ships through another repo.** A published GitHub release
+whose tag matches the version in `package.json` (`v1.2.0` or `1.2.0`) runs
+`.github/workflows/release.yml`. It builds every plugin,
+writes each one with a `release` into the named `folder` of the named `repo`, and opens a pull
+request against that repo's default branch. A release marked pre-release opens a draft. The release repo's main file requires
+`{folder}/{plugin}.php`. Its version and releases stay its own. `ucf-events` ships into
+`UCF/UCF-Events-Plugin`, under `blocks/`.
+
+- **A pull request opens only when the built files differ from the default branch.** The comparison is of
+  the build, not the source. A change to `shared.php`, `base.css` or `editor.css`, or a bundled
+  dependency, changes every plugin.
+- **The comparison is with the default branch, not the last pull request.** While one is unmerged, the
+  next release opens a second that includes it. Merge the newer one and close the older.
+- **Re-running a release updates its branch** (`ucf-components/{tag}`) and its open pull request.
+- **The pull request lists the commits since the previous version tag** that touched a file the plugin's
+  blocks import (from their `hosts/wp/`, through core and primitives), its own folder, or
+  `plugins/shared` and `tokens` (`changePaths()` in `scripts/release-plugins.mjs`). A
+  primitive's commits appear only for plugins whose blocks use it.
+
+How to cut a release, merge its pull requests and set up a release repo is in
+[releasing.md](releasing.md).
+
+**WHY a folder, not the repo's root:** a release repo can be an existing plugin with its own
+main file, as UCF-Events-Plugin is.
+
+Plugins with no `release` are installed by zip (`npm run release:temp` writes them to
+`temp-release/wordpress/`). Any plugin can be copied into a development WordPress by
+`npm run deploy` (or on every change, `npm run deploy:watch`), which reads the folder from a
+local `.env` (template: `.env.example`). The same commands copy the npm package into a local
+React site; see "Working against local sites" in the README.
+
+### Versions
+
+| What                  | Version                                   | Who sets it                              |
+| --------------------- | ----------------------------------------- | ---------------------------------------- |
+| The npm package       | `package.json`, semver; the release tag   | Bumped here for each release             |
+| A plugin release repo | Its own (UCF-Events-Plugin is on 2.x)     | Its maintainers, when they cut a release |
+| A built block         | `block.json` `version`: a hash of its CSS | The build                                |
+| A component           | None                                      |                                          |
+
+- **A breaking change in any component is a major version of the package:** a removed or
+  renamed prop or export, or saved markup ("Changing a content component's markup").
+- **A plugin's version follows its own repo.** The release pull request names the package
+  version it was built from and lists what changed, and the repo's maintainers choose the bump.
+  Saved posts are protected by block deprecations, not by version numbers.
+- **A block's version only busts caches.** WordPress adds it to the block's stylesheet URL.
+
+**WHY no version per component:** neither host installs a component on its own. npm sites install
+the package and WordPress sites install plugins, so a component version would be one more number
+to keep with nothing reading it. Split the package before giving components versions
+("npm: one package").
+**WHY the package version isn't in a block's version:** every release would change every
+plugin's files, and every release repo would get a pull request.
 
 ## Tokens, roles and fonts
 

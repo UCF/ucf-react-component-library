@@ -1,3 +1,7 @@
 {
-	"blocks": [ "event-list" ]
+	"blocks": [ "event-list" ],
+	"release": {
+		"repo": "UCF/UCF-Events-Plugin",
+		"folder": "blocks"
+	}
 }
