@@ -1,14 +1,14 @@
-# Release: a version tag builds every plugin and opens a pull request in each plugin's release
+# Release: publishing a GitHub release builds every plugin and opens a pull request in each plugin's release
 # repo (plugin.json `release`), for plugins whose files changed.
 #
-#   build        tests, the tag against package.json, the build; the plugins as an artifact.
+#   build        tests, the release's tag against package.json, the build; the plugins as an artifact.
 #   distribute   once per release repo: stage the plugin into its folder, push a branch, open a
 #                pull request against the repo's default branch. No change, no pull request.
 #
 # WHY the default branch: a release is reviewed here, before its tag; the release repo's pull
 # request delivers it to the branch that repo releases from.
 #
-# A pre-release tag (v1.0.0-alpha.1) opens a draft pull request.
+# A release marked pre-release opens a draft pull request.
 #
 # The release repo keeps its own version and releases; merging the pull request doesn't
 # release it.
@@ -20,9 +20,10 @@
 
 name: Release
 
+# WHY a release, not a tag push: a tag alone (or a draft release) ships nothing.
 on:
-    push:
-        tags: ['v*']
+    release:
+        types: [published]
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
@@ -51,12 +52,13 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
+            # The tag is the version, with or without a leading v.
             - name: Tag matches package.json
               env:
                   TAG: ${{ github.ref_name }}
               run: |
                   version="$(node -p "require('./package.json').version")"
-                  if [ "$TAG" != "v$version" ]; then
+                  if [ "${TAG#v}" != "$version" ]; then
                       echo "::error::Tag $TAG doesn't match package.json version $version."
                       exit 1
                   fi
@@ -139,6 +141,7 @@ jobs:
                   GH_TOKEN: ${{ secrets.RELEASE_REPOS_PAT }}
                   RELEASE_REPO: ${{ matrix.owner }}/${{ matrix.repo }}
                   TAG: ${{ github.ref_name }}
+                  PRERELEASE: ${{ github.event.release.prerelease }}
                   PLUGIN: ${{ matrix.plugin }}
                   FOLDER: ${{ matrix.folder }}
                   ENTRY: ${{ matrix.entry }}
@@ -187,7 +190,7 @@ jobs:
                   } > "$RUNNER_TEMP/body.md"
 
                   draft=()
-                  case "$TAG" in *-*) draft=(--draft) ;; esac
+                  if [ "$PRERELEASE" = true ]; then draft=(--draft); fi
 
                   gh pr create "${draft[@]}" \
                       --base "$base" \

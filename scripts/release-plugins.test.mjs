@@ -270,6 +270,20 @@ describe( 'changes', () => {
 		expect( markdown ).not.toContain( 'First' );
 	} );
 
+	test( 'counts a version tag without the v, and skips other tags', () => {
+		commit( 'events/a.css', 'Fix the date' );
+		git( 'tag', '1.1.0' );
+		commit( 'events/a.css', 'Fix the time' );
+		git( 'tag', 'staging' );
+		commit( 'events/a.css', 'Fix the place' );
+		git( 'tag', '1.2.0' );
+
+		const markdown = list( '1.2.0' );
+		expect( markdown ).toMatch( /^Since \[1\.1\.0\]/ );
+		expect( markdown ).toContain( '- Fix the time ([' );
+		expect( markdown ).not.toContain( 'Fix the date' );
+	} );
+
 	test( 'points issue numbers at this repo and breaks mentions', () => {
 		commit( 'events/a.css', 'Fix #12 for @someone' );
 		git( 'tag', 'v1.1.0' );

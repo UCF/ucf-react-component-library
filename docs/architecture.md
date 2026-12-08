@@ -683,10 +683,11 @@ whose blocks it ships. `build:plugins` builds each into `plugins/{plugin}/build/
 - **Every plugin carries `base.css`** (tokens pointing at the theme, and the component layer)
   under one style handle, so it loads once.
 
-**A plugin with a `release` in its `plugin.json` ships through another repo.** A `v*` tag whose
-version matches `package.json` runs `.github/workflows/release.yml`. It builds every plugin,
+**A plugin with a `release` in its `plugin.json` ships through another repo.** A published GitHub release
+whose tag matches the version in `package.json` (`v1.2.0` or `1.2.0`) runs
+`.github/workflows/release.yml`. It builds every plugin,
 writes each one with a `release` into the named `folder` of the named `repo`, and opens a pull
-request against that repo's default branch. A pre-release tag opens a draft. The release repo's main file requires
+request against that repo's default branch. A release marked pre-release opens a draft. The release repo's main file requires
 `{folder}/{plugin}.php`. Its version and releases stay its own. `ucf-events` ships into
 `UCF/UCF-Events-Plugin`, under `blocks/`.
 
@@ -694,9 +695,9 @@ request against that repo's default branch. A pre-release tag opens a draft. The
   the build, not the source. A change to `shared.php`, `base.css` or `editor.css`, or a bundled
   dependency, changes every plugin.
 - **The comparison is with the default branch, not the last pull request.** While one is unmerged, the
-  next tag opens a second that includes it. Merge the newer one and close the older.
-- **Re-running a tag updates its branch** (`ucf-components/{tag}`) and its open pull request.
-- **The pull request lists the commits since the previous tag** that touched a file the plugin's
+  next release opens a second that includes it. Merge the newer one and close the older.
+- **Re-running a release updates its branch** (`ucf-components/{tag}`) and its open pull request.
+- **The pull request lists the commits since the previous version tag** that touched a file the plugin's
   blocks import (from their `hosts/wp/`, through core and primitives), its own folder, or
   `plugins/shared` and `tokens` (`changePaths()` in `scripts/release-plugins.mjs`). A
   primitive's commits appear only for plugins whose blocks use it.

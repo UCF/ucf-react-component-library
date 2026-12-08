@@ -1,6 +1,6 @@
 /**
  * CONTEXT: puts built plugins into the GitHub repos they ship from. Run by
- * .github/workflows/release.yml on a version tag; each plugin's `release` in plugin.json names
+ * .github/workflows/release.yml on a published release; each plugin's `release` in plugin.json names
  * its repo and folder. Pull requests go to the repo's default branch.
  *
  *   node scripts/release-plugins.mjs matrix                  plugins to release, as JSON
@@ -166,7 +166,7 @@ function resolve( spec, from, base ) {
 }
 
 /**
- * The pull request's list of changes: commits since the previous `v*` tag that touched `paths`,
+ * The pull request's list of changes: commits since the previous version tag (`v1.2.0` or `1.2.0`) that touched `paths`,
  * as Markdown.
  *
  * @param {Object}   options
@@ -193,7 +193,9 @@ export function changes( { tag, repo, paths, gitDir } ) {
 			'--tags',
 			'--abbrev=0',
 			'--match',
-			'v*',
+			'v[0-9]*',
+			'--match',
+			'[0-9]*',
 			`${ tag }^`
 		);
 	} catch {

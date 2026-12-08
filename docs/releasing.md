@@ -3,10 +3,11 @@
 How a version of this library reaches the WordPress plugins that ship it. What the release
 does, and why, is in [architecture.md](architecture.md), "Distribution" and "Versions".
 
-A `v*` tag runs `.github/workflows/release.yml`. For each plugin with a `release` in its
-`plugin.json`, it writes the build into that plugin's release repo and opens a pull request
-against the repo's default branch, if the build changed. The release is reviewed here, before
-the tag; the pull request delivers it.
+Publishing a GitHub release runs `.github/workflows/release.yml`. For each plugin with a
+`release` in its `plugin.json`, it writes the build into that plugin's release repo and opens a
+pull request against the repo's default branch, if the build changed. The release is reviewed
+here, before it is published; the pull request delivers it. A tag pushed on its own, or a draft
+release, runs nothing.
 
 | Plugin       | Release repo            | Folder    |
 | ------------ | ----------------------- | --------- |
@@ -14,26 +15,23 @@ the tag; the pull request delivers it.
 
 ## Cutting a release
 
-1. Set `version` in `package.json` and merge it. A pre-release (`1.2.0-alpha.1`) opens draft pull
-   requests.
-1. Tag that commit with the same version and push the tag:
+1. Set `version` in `package.json` and merge it.
+1. Under **Releases → Draft a new release**, create a tag named for that version (`v1.2.0` or
+   `1.2.0`) on the merged commit and publish the release. Mark it **pre-release** to open draft
+   pull requests.
 
-    ```sh
-    git tag v1.2.0 && git push origin v1.2.0
-    ```
-
-    The build fails when the tag and `package.json` disagree.
+    The build fails when the tag, less any leading `v`, and `package.json` disagree.
 
 1. Under **Actions → Release**, the build job runs, then one distribute job per release repo.
    A plugin whose build didn't change ends with "No changes to {folder}/; no pull request."
 1. Review and merge each pull request (below).
 
-Re-running a tag updates its branch (`ucf-components/{tag}`) and its open pull request in the defined plugin repo with that name.
+Re-running a release's workflow updates its branch (`ucf-components/{tag}`) and its open pull request in the defined plugin repo with that name.
 
 ## Merging a release pull request
 
-The pull request names the tag, lists the blocks and lists the commits since the previous tag
-that touched what the plugin's blocks are built from. A warning in it means the repo's main
+The pull request names the tag, lists the blocks and lists the commits since the previous version
+tag (with or without the `v`) that touched what the plugin's blocks are built from. A warning in it means the repo's main
 file doesn't load the folder yet (see "Setting up a release repo").
 
 1. Check out the pull request's branch in a development WordPress and activate the plugin.
@@ -46,7 +44,7 @@ file doesn't load the folder yet (see "Setting up a release repo").
    a GitHub release. For UCF-Events-Plugin, publishing the release rebuilds UCF's Packagist, and
    sites update through Composer.
 
-**While one pull request is unmerged, the next tag opens another** that includes it: it compares
+**While one pull request is unmerged, the next release opens another** that includes it: it compares
 with the default branch, not the last pull request. Merge the newer one and close the older.
 
 **The folder is generated.** The next release overwrites any edit made to it in the release repo;
