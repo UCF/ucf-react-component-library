@@ -7,6 +7,7 @@ import type { FrameProps, OwnProps, PresetProps } from '@/core/frame/types';
 import { PARTS } from './frame/parts.ts';
 import { DEFAULT_PRESET, PRESETS } from './frame/presets.ts';
 import { PROPS } from './props.ts';
+import { layoutChildren } from './layout-children.tsx';
 
 /** Everything the Mosaic Grid takes: its props, `preset`, `content`, and a site's HTML attributes. */
 export type MosaicGridProps = OwnProps< typeof PROPS > &
@@ -44,7 +45,9 @@ function MosaicGridMarkup( {
 			{ area(
 				'content',
 				{ className: 'ucf-c-mosaic-grid__content' },
-				children
+				area.hosted( 'content' )
+					? children
+					: layoutChildren( children, Number( columns ), layout )
 			) }
 		</div>
 	);

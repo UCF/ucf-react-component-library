@@ -1,3 +1,14 @@
+import type { CSSProperties } from 'react';
+import type { LayoutSpans } from './layout-children.tsx';
+
+function spanStyle( spans?: LayoutSpans ): CSSProperties | undefined {
+	return spans
+		? ( {
+				'--mosaic-span-desktop': spans.desktop,
+				'--mosaic-span-tablet': spans.tablet,
+			} as CSSProperties )
+		: undefined;
+}
 import Image from '@/components/primitives/image/Image';
 import Heading from '@/components/primitives/heading/Heading';
 import Paragraph from '@/components/primitives/paragraph/Paragraph';
@@ -6,6 +17,7 @@ import { isLinkable } from '@/core/hosts/prop-definitions';
 type Width = 'standard' | 'double';
 type Target = 'same' | 'new';
 export type MosaicGridImageProps = {
+	layoutSpans?: LayoutSpans;
 	imageSrc: string;
 	imageAlt?: string;
 	imageId?: number;
@@ -24,6 +36,7 @@ export function MosaicGridImage( {
 	tileWidth = 'standard',
 	imagePosition = 'center',
 	linkTarget = 'same',
+	layoutSpans,
 }: MosaicGridImageProps ) {
 	const linked =
 		isLinkable( href ) && Boolean( title.trim() || imageAlt.trim() );
@@ -46,6 +59,7 @@ export function MosaicGridImage( {
 			className="ucf-c-mosaic-grid__tile ucf-c-mosaic-grid__tile--image"
 			data-tile-width={ tileWidth }
 			data-image-position={ imagePosition }
+			style={ spanStyle( layoutSpans ) }
 		>
 			{ linked ? (
 				<a
@@ -64,6 +78,7 @@ export function MosaicGridImage( {
 	);
 }
 export type MosaicGridIntroProps = {
+	layoutSpans?: LayoutSpans;
 	title: string;
 	description?: string;
 	href?: string;
@@ -76,6 +91,7 @@ function Panel( {
 	href = '',
 	tileWidth,
 	linkTarget = 'same',
+	layoutSpans,
 	intro,
 }: MosaicGridCTAProps & { intro: boolean } ) {
 	const linked = isLinkable( href ) && Boolean( title.trim() );
@@ -113,6 +129,7 @@ function Panel( {
 		<div
 			className={ `ucf-c-mosaic-grid__tile ucf-c-mosaic-grid__tile--${ intro ? 'intro' : 'cta' }` }
 			data-tile-width={ tileWidth ?? ( intro ? 'double' : 'standard' ) }
+			style={ spanStyle( layoutSpans ) }
 		>
 			{ linked ? (
 				<a

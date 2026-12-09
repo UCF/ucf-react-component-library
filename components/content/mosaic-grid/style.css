@@ -289,7 +289,23 @@
 	outline-offset: -3px;
 }
 
-/* Layout strategies are implemented in a later phase. */
+/* Calculated spans override configured widths only for recognized tiles. */
+.ucf-c-mosaic-grid__content
+	> .ucf-c-mosaic-grid__tile[style*="--mosaic-span-desktop"] {
+	grid-column: span var(--mosaic-span-desktop);
+}
+@container (max-width: 767px) {
+	.ucf-c-mosaic-grid__content
+		> .ucf-c-mosaic-grid__tile[style*="--mosaic-span-desktop"] {
+		grid-column: span var(--mosaic-span-tablet);
+	}
+}
+@container (max-width: 479px) {
+	.ucf-c-mosaic-grid__content
+		> .ucf-c-mosaic-grid__tile[style*="--mosaic-span-desktop"] {
+		grid-column: span 1;
+	}
+}
 
 /* Tablet: two columns */
 

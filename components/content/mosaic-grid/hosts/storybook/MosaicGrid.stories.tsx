@@ -182,7 +182,7 @@ const meta = {
 									? `Explore ${ title }`
 									: ''
 							}
-							imageSrc={ `https://picsum.photos/seed/ucf-mosaic-${ i }/600/600` }
+							imageSrc={`https://picsum.photos/seed/ucf-campus-${i}/600/600`}
 							tileWidth={ double ? 'double' : 'standard' }
 						/>
 					);
@@ -207,3 +207,23 @@ export const ImagesOnly: Story = { args: { showIntro: false, showCta: false } };
 export const WithIntroduction: Story = { args: { showCta: false } };
 export const WithCallToAction: Story = { args: { showIntro: false } };
 export const MixedTileWidths: Story = { args: { imageWidths: 'mixed' } };
+
+export const BalancedLayout: Story = {
+	args: {
+		layout: 'balanced',
+		showIntro: false,
+		showCta: false,
+		imageCount: 6,
+	},
+};
+export const LastExpandsLayout: Story = {
+	args: { layout: 'last', showIntro: false, showCta: false, imageCount: 6 },
+};
+export const AdaptiveLayout: Story = {
+	args: {
+		layout: 'adaptive',
+		showIntro: false,
+		showCta: false,
+		imageCount: 6,
+	},
+};
