@@ -109,11 +109,7 @@ gives them:
 
 ## Release
 
-- **Set up UCF/ucf-content-blocks-plugin.** It is the plugin template: its main file is
-  `my-project.php`, with `{{My Project}}` placeholders. Name the plugin and its main file, then
-  add the loader ([releasing.md](releasing.md), "Setting up a release repo").
-- **Add the loader to UCF-Degree-Search-Plugin's `ucf-degree-search.php`.**
-- **Give the release token access** to UCF-Degree-Search-Plugin and ucf-content-blocks-plugin,
+- **Give the release token access** to ucf-content-blocks-plugin and ucf-degree-blocks-plugin,
   or their distribute jobs fail.
 
 - **Run the release once against UCF-Events-Plugin.** Create the token, add the loader to the
@@ -121,8 +117,8 @@ gives them:
 - **Settle UCF-Events-Plugin's requirements** before its first release with the blocks: add
   `Requires PHP: 8.1` and `Requires at least: 6.6` to its header if older sites should be refused
   the update, or leave them off so they update without the blocks.
-- **Release repos for `ucf-content` and `ucf-degrees`,** once events works ([releasing.md](releasing.md),
-  "Setting up a release repo").
+- **First releases of `ucf-content` and `ucf-degrees`,** once events works: their release repos,
+  ucf-content-blocks-plugin and ucf-degree-blocks-plugin, already load `blocks/`.
 - **Publishing the npm package.** Nothing publishes it; `npm run release:temp` stands in.
 - **A version check for plugins installed on their own.** Their `Version:` header and
   `package.json` are kept in step by hand. A plugin shipped into another repo carries that

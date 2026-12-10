@@ -12,7 +12,7 @@ release, runs nothing.
 | Plugin        | Release repo                    | Folder    |
 | ------------- | ------------------------------- | --------- |
 | `ucf-content` | `UCF/ucf-content-blocks-plugin` | `blocks/` |
-| `ucf-degrees` | `UCF/UCF-Degree-Search-Plugin`  | `blocks/` |
+| `ucf-degrees` | `UCF/ucf-degree-blocks-plugin`  | `blocks/` |
 | `ucf-events`  | `UCF/UCF-Events-Plugin`         | `blocks/` |
 
 The release is tested before it is published, in each release repo, through `npm run setup`
