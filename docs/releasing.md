@@ -9,13 +9,23 @@ pull request against the repo's default branch, if the build changed. The releas
 here, before it is published; the pull request delivers it. A tag pushed on its own, or a draft
 release, runs nothing.
 
-| Plugin       | Release repo            | Folder    |
-| ------------ | ----------------------- | --------- |
-| `ucf-events` | `UCF/UCF-Events-Plugin` | `blocks/` |
+| Plugin        | Release repo                    | Folder    |
+| ------------- | ------------------------------- | --------- |
+| `ucf-content` | `UCF/ucf-content-blocks-plugin` | `blocks/` |
+| `ucf-degrees` | `UCF/UCF-Degree-Search-Plugin`  | `blocks/` |
+| `ucf-events`  | `UCF/UCF-Events-Plugin`         | `blocks/` |
+
+The release is tested before it is published, in each release repo, through `npm run setup`
+and `npm run deploy` (README, "Working against local sites"). The pull request shows the repo's
+maintainers what changes; it isn't a second round of testing.
 
 ## Cutting a release
 
 1. Set `version` in `package.json` and merge it.
+1. Check out the merged commit and run `npm run deploy`. It must finish with no errors: every
+   plugin went into its release repo. In WordPress, insert each changed block, save and reload,
+   then check `wp.data.select( 'core/block-editor' ).getBlocks()` in the editor and the console
+   for "Updated Block"; the front end renders invalid blocks too.
 1. Under **Releases → Draft a new release**, create a tag named for that version (`v1.2.0` or
    `1.2.0`) on the merged commit and publish the release. Mark it **pre-release** to open draft
    pull requests.

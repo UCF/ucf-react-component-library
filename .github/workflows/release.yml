@@ -153,7 +153,9 @@ jobs:
                   base="$(gh repo view "$RELEASE_REPO" --json defaultBranchRef -q .defaultBranchRef.name)"
 
                   git add -A -- "$FOLDER"
-                  if git diff --cached --quiet; then
+                  # WHY: build/library.json changes with every release; alone, it isn't a change.
+                  # SYNC: written by webpack.config.js.
+                  if git diff --cached --quiet -- "$FOLDER" ":(exclude)$FOLDER/build/library.json"; then
                       echo "No changes to $FOLDER/; no pull request."
                       exit 0
                   fi

@@ -708,11 +708,21 @@ How to cut a release, merge its pull requests and set up a release repo is in
 **WHY a folder, not the repo's root:** a release repo can be an existing plugin with its own
 main file, as UCF-Events-Plugin is.
 
-Plugins with no `release` are installed by zip (`npm run release:temp` writes them to
-`temp-release/wordpress/`). Any plugin can be copied into a development WordPress by
-`npm run deploy` (or on every change, `npm run deploy:watch`), which reads the folder from a
-local `.env` (template: `.env.example`). The same commands copy the npm package into a local
-React site; see "Working against local sites" in the README.
+**Every plugin has a `release`, and is tested in it.** `npm run setup` clones each release repo
+and the block theme into a development WordPress (`WP_CONTENT_DIR` in a local `.env`; template:
+`.env.example`). `npm run deploy` (or on every change, `npm run deploy:watch`) writes each
+plugin's build into its repo's `folder` there, as a release does; a repo that isn't installed is
+an error, not a standalone copy. The same commands copy the npm package into a local React
+site; see "Working against local sites" in the README. `npm run release:temp` still zips each
+plugin on its own, for a site without its release repo.
+
+**A plugin active twice loads once.** Each plugin's main file declares its functions inside
+`ucf_components_claim()` (`plugins/shared/shared.php`): the first copy loaded claims the name,
+and a second skips itself with an admin notice instead of failing with "Cannot redeclare".
+
+**A block's description ends with where it came from:** after a blank line, the WordPress
+plugin that loaded it and its version, then the library it was built from (`@ucf/components
+1.2.0`, from the build's `library.json`).
 
 ### Versions
 

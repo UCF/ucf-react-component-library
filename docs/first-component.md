@@ -547,11 +547,12 @@ npm run test:stories
 Tell the repo where your local WordPress is, once:
 
 ```sh
-cp .env.example .env    # set WP_PLUGINS_DIR to your wp-content/plugins folder
+cp .env.example .env    # set WP_CONTENT_DIR to your wp-content folder
+npm run setup           # once: clones the plugins' release repos and the theme
 npm run deploy          # or `npm run deploy:watch` to redeploy on every save
 ```
 
-Activate **UCF Content Blocks**, edit a page, and insert your block from the **UCF Content**
+Activate the block theme and the content blocks plugin (`ucf-content-blocks-plugin`), edit a page, and insert your block from the **UCF Content**
 category. Your presets are listed there too.
 
 **Check the block in the editor, not on the front end.** A broken block still shows on the

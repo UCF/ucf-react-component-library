@@ -109,6 +109,13 @@ gives them:
 
 ## Release
 
+- **Set up UCF/ucf-content-blocks-plugin.** It is the plugin template: its main file is
+  `my-project.php`, with `{{My Project}}` placeholders. Name the plugin and its main file, then
+  add the loader ([releasing.md](releasing.md), "Setting up a release repo").
+- **Add the loader to UCF-Degree-Search-Plugin's `ucf-degree-search.php`.**
+- **Give the release token access** to UCF-Degree-Search-Plugin and ucf-content-blocks-plugin,
+  or their distribute jobs fail.
+
 - **Run the release once against UCF-Events-Plugin.** Create the token, add the loader to the
   plugin's `ucf-events.php` and push a pre-release tag ([releasing.md](releasing.md)).
 - **Settle UCF-Events-Plugin's requirements** before its first release with the blocks: add

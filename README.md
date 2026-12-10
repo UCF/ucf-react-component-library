@@ -99,6 +99,7 @@ docs/              first-component.md (a walkthrough), architecture.md (how it w
 | Develop                 | Does                                                           |
 | ----------------------- | -------------------------------------------------------------- |
 | `npm run storybook`     | The catalog at http://localhost:6006                           |
+| `npm run setup`         | Install the plugins' release repos and the theme (below)       |
 | `npm run deploy:watch`  | Rebuild on every change and copy into your local sites (below) |
 | `npm run deploy`        | Build once and copy into your local sites (below)              |
 | `npm start`             | Rebuild the plugins on every change, without copying them      |
@@ -264,14 +265,23 @@ To see changes in a local WordPress or React site while you work, tell this repo
 are once:
 
 ```sh
-cp .env.example .env   # then set WP_PLUGINS_DIR, PACKAGE_DIR, or both
+cp .env.example .env   # then set WP_CONTENT_DIR, PACKAGE_DIR, or both
+npm run setup          # once: the plugins' release repos and the theme, into WordPress
 npm run deploy:watch   # leave running; Ctrl-C stops it
 ```
 
 | Setting          | Points at                                              | Gets                                      |
 | ---------------- | ------------------------------------------------------ | ----------------------------------------- |
-| `WP_PLUGINS_DIR` | A WordPress install's `wp-content/plugins`             | The plugins, replaced in place            |
+| `WP_CONTENT_DIR` | A WordPress install's `wp-content`                     | Each plugin, in its release repo (below)  |
 | `PACKAGE_DIR`    | A folder in a React site, e.g. `vendor/ucf-components` | The npm package (`package.json`, `dist/`) |
+
+**WordPress tests the blocks in the plugins they ship in.** Every plugin ships through a release
+repo (`plugin.json` `release`). `npm run setup` clones each of those repos into
+`wp-content/plugins/`, and the block theme (UCF/ucf-wordpress-block-theme) into
+`wp-content/themes/`; one already there is checked, not replaced. Activate them in WordPress.
+Deploy then writes each plugin's build into its repo's folder (`UCF-Events-Plugin/blocks/`),
+and reports an error, without writing anything, for a repo that isn't installed. Don't commit
+what it writes there: a release does that, from a clean build.
 
 `npm run deploy:watch` rebuilds on every change to `components/` and copies the result to each,
 usually a couple of seconds after you save. A Next dev server picks up the package without a
@@ -289,9 +299,9 @@ WHY a copy inside the site, not a link to this repo: a link would load React fro
 `node_modules`, and two copies of React break every hook. The copied `package.json` also leaves
 out `devDependencies`, which npm would otherwise install for a local folder.
 
-**It refuses a wrong path** rather than delete something: `WP_PLUGINS_DIR` must be named `plugins`
-with a `themes` folder beside it, and `PACKAGE_DIR` must be new or hold an earlier copy of this
-package. In WordPress it replaces only this repo's plugins, and skips one that is symlinked in.
+**It refuses a wrong path** rather than delete something: `WP_CONTENT_DIR` must hold `plugins/`
+and `themes/`, and `PACKAGE_DIR` must be new or hold an earlier copy of this package. In
+WordPress it replaces only each release repo's blocks folder, and skips one that is symlinked in.
 `.env` is never committed, so each person sets their own paths.
 
 ## Anatomy of a component

@@ -1,3 +1,7 @@
 {
-	"blocks": [ "degree-finder", "degree-list" ]
+	"blocks": [ "degree-finder", "degree-list" ],
+	"release": {
+		"repo": "UCF/UCF-Degree-Search-Plugin",
+		"folder": "blocks"
+	}
 }
