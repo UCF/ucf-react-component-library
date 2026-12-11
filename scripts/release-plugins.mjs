@@ -251,7 +251,7 @@ function linkSafe( subject, repo ) {
  * @param {string} name   The plugin, for the message.
  * @return {string} The folder, unchanged.
  */
-function checkFolder( folder, name ) {
+export function checkFolder( folder, name ) {
 	if (
 		typeof folder !== 'string' ||
 		! /^[A-Za-z0-9_-]+$/.test( folder ) ||

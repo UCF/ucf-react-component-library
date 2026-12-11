@@ -14,6 +14,7 @@
  * plugins/{plugin}/build/editor.css     from plugins/shared/: our blocks' text fields, editor only
  *   plugins/{plugin}/build/base.css       from dist/tokens/base-wp.css (run build:tokens first):
  *                                         tokens pointing at the theme, and the component layer
+ *   plugins/{plugin}/build/library.json   this library's name and version, from package.json
  */
 const path = require( 'node:path' );
 const { readFileSync } = require( 'node:fs' );
@@ -111,6 +112,18 @@ module.exports = plugins.map( ( plugin ) => ( {
 				{
 					from: path.join( root, 'dist/tokens/base-wp.css' ),
 					to: 'base.css',
+				},
+				// Shown under each block's description. SYNC: release.yml ignores this file when
+				// it decides whether a plugin changed, or every release would change every plugin.
+				{
+					from: path.join( root, 'package.json' ),
+					to: 'library.json',
+					transform: ( content ) => {
+						const { name, version } = JSON.parse(
+							content.toString()
+						);
+						return JSON.stringify( { name, version } ) + '\n';
+					},
 				},
 			],
 		} ),

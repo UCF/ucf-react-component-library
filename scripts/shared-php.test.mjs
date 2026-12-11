@@ -15,6 +15,7 @@ import {
 	copyFileSync,
 	mkdirSync,
 	mkdtempSync,
+	realpathSync,
 	rmSync,
 	writeFileSync,
 } from 'node:fs';
@@ -82,8 +83,149 @@ echo json_encode( array( 'actions' => $GLOBALS['actions'] ) );
 			encoding: 'utf8',
 		} );
 
-		// Each plugin registered its own blocks and stylesheet: two actions apiece.
-		expect( JSON.parse( output ) ).toEqual( { actions: 4 } );
+		// Each plugin registered its own blocks, block card style and stylesheet: three apiece.
+		expect( JSON.parse( output ) ).toEqual( { actions: 6 } );
+	}
+);
+
+// WHY: a standalone zip and the release repo's copy of the same plugin can both be active. The
+// second must skip itself and warn admins, not fail with "Cannot redeclare".
+test.skipIf( ! hasPhp )(
+	'a plugin active twice loads once and warns about the second copy',
+	() => {
+		const copies = [ 'ucf-events', 'UCF-Events-Plugin/blocks' ].map(
+			( folder ) => {
+				const dir = path.join( tmp, folder );
+				mkdirSync( path.join( dir, 'build' ), { recursive: true } );
+				copyFileSync(
+					path.join( repo, 'plugins/shared/shared.php' ),
+					path.join( dir, 'build/shared.php' )
+				);
+				copyFileSync(
+					path.join( repo, 'plugins/ucf-events/ucf-events.php' ),
+					path.join( dir, 'ucf-events.php' )
+				);
+				return path.join( dir, 'ucf-events.php' );
+			}
+		);
+
+		const script = path.join( tmp, 'twice.php' );
+		writeFileSync(
+			script,
+			`<?php
+error_reporting( E_ALL );
+ini_set( 'display_errors', '1' );
+define( 'ABSPATH', __DIR__ );
+$GLOBALS['hooks'] = array();
+function add_action( $hook, $callback ) { $GLOBALS['hooks'][ $hook ][] = $callback; }
+function add_filter( $hook, $callback ) { add_action( $hook, $callback ); }
+function has_filter() { return false; }
+function plugins_url( $path, $file ) { return ''; }
+function current_user_can( $capability ) { return true; }
+function esc_html( $text ) { return htmlspecialchars( $text ); }
+function __( $text ) { return $text; }
+function plugin_basename( $file ) { return substr( $file, strlen( ${ JSON.stringify(
+				realpathSync( tmp ) + '/'
+			) } ) ); }
+
+foreach ( ${ JSON.stringify( copies ) } as $copy ) {
+	require $copy;
+}
+
+ob_start();
+foreach ( $GLOBALS['hooks']['admin_notices'] ?? array() as $notice ) {
+	$notice();
+}
+echo json_encode( array(
+	'init'    => count( $GLOBALS['hooks']['init'] ),
+	'notices' => trim( strip_tags( ob_get_clean() ) ),
+) );
+`
+		);
+
+		const output = execFileSync( 'php', [ script ], {
+			encoding: 'utf8',
+		} );
+
+		// One copy's init actions: its blocks, and the editor settings.
+		expect( JSON.parse( output ) ).toEqual( {
+			init: 2,
+			notices:
+				'ucf-events is active twice. Running ucf-events/ucf-events.php; skipped UCF-Events-Plugin/blocks/ucf-events.php. Deactivate one of them.',
+		} );
+	}
+);
+
+// WHY: the description is where the inserter and the block sidebar show which plugin a block
+// came from; a released build must name the plugin it sits in, not its own entry file.
+test.skipIf( ! hasPhp )(
+	'ends a block’s description with its plugin and library versions, and only its own blocks',
+	() => {
+		const plugins = path.join( tmp, 'plugins' );
+		const build = path.join( plugins, 'UCF-Events-Plugin/blocks/build' );
+		mkdirSync( path.join( build, 'event-list' ), { recursive: true } );
+		writeFileSync(
+			path.join( build, 'library.json' ),
+			'{"name":"@ucf/components","version":"1.2.0"}'
+		);
+		writeFileSync(
+			path.join( plugins, 'UCF-Events-Plugin/ucf-events.php' ),
+			'<?php\n/*\nPlugin Name: UCF Events\nVersion: 2.1.6\n*/'
+		);
+		writeFileSync(
+			path.join( plugins, 'UCF-Events-Plugin/blocks/ucf-events.php' ),
+			'<?php\n/**\n * Plugin Name: UCF Event Blocks\n */'
+		);
+
+		const script = path.join( tmp, 'description.php' );
+		writeFileSync(
+			script,
+			`<?php
+define( 'ABSPATH', __DIR__ );
+define( 'WP_PLUGIN_DIR', ${ JSON.stringify( plugins ) } );
+$GLOBALS['filters'] = array();
+function add_action() {}
+function add_filter( $hook, $callback ) { $GLOBALS['filters'][ $hook ][] = $callback; }
+function has_filter() { return false; }
+function __( $text ) { return $text; }
+function wp_normalize_path( $path ) { return $path; }
+function wp_json_file_decode( $file, $options ) { return is_readable( $file ) ? json_decode( file_get_contents( $file ), true ) : null; }
+function plugin_basename( $file ) { return substr( $file, strlen( WP_PLUGIN_DIR . '/' ) ); }
+function get_file_data( $file, $headers ) {
+	$data = array();
+	foreach ( $headers as $key => $header ) {
+		preg_match( '/' . $header . ':\\s*(.+)/', file_get_contents( $file ), $match );
+		$data[ $key ] = isset( $match[1] ) ? trim( $match[1] ) : '';
+	}
+	return $data;
+}
+require_once ${ JSON.stringify(
+				path.join( repo, 'plugins/shared/shared.php' )
+			) };
+
+ucf_components_register_plugin( ${ JSON.stringify( build ) }, 'https://example.test' );
+$filter = $GLOBALS['filters']['block_type_metadata_settings'][0];
+echo json_encode( array(
+	'ours'   => $filter(
+		array( 'description' => 'Upcoming events.' ),
+		array( 'file' => ${ JSON.stringify( build ) } . '/event-list/block.json' )
+	)['description'],
+	'theirs' => $filter(
+		array( 'description' => 'A paragraph.' ),
+		array( 'file' => WP_PLUGIN_DIR . '/gutenberg/build/paragraph/block.json' )
+	)['description'],
+) );
+`
+		);
+
+		expect(
+			JSON.parse(
+				execFileSync( 'php', [ script ], { encoding: 'utf8' } )
+			)
+		).toEqual( {
+			ours: 'Upcoming events.\n\nUCF Events 2.1.6\n@ucf/components 1.2.0',
+			theirs: 'A paragraph.',
+		} );
 	}
 );
 

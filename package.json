@@ -216,6 +216,7 @@
 		"build:plugins": "npm run build:tokens && wp-scripts build",
 		"start": "npm run build:tokens && wp-scripts start",
 		"release:temp": "npm run build && node scripts/release-temp.mjs",
+		"setup": "node --env-file-if-exists=.env scripts/setup.mjs",
 		"deploy": "npm run build && node --env-file-if-exists=.env scripts/deploy.mjs",
 		"deploy:watch": "node --env-file-if-exists=.env scripts/deploy.mjs --watch",
 		"new:component": "node scripts/new-component.mjs",

@@ -359,7 +359,7 @@ describe.runIf( hasPhp )( 'the Degree List’s settings in PHP', () => {
 	mkdirSync( path.join( plugin, 'build' ) );
 	writeFileSync(
 		path.join( plugin, 'build/shared.php' ),
-		'<?php function ucf_components_register_plugin( $dir, $url ) {}'
+		'<?php function ucf_components_claim( $plugin, $file ) { return true; } function ucf_components_register_plugin( $dir, $url ) {}'
 	);
 	copyFileSync(
 		path.join( here, '../../../../plugins/ucf-degrees/ucf-degrees.php' ),

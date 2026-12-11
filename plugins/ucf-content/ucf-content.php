@@ -18,4 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/build/shared.php';
 
-ucf_components_register_plugin( __DIR__ . '/build', plugins_url( 'build', __FILE__ ) );
+// WHY: a second active copy registers nothing; see ucf_components_claim() in build/shared.php.
+if ( ucf_components_claim( 'ucf-content', __FILE__ ) ) {
+	ucf_components_register_plugin( __DIR__ . '/build', plugins_url( 'build', __FILE__ ) );
+}
