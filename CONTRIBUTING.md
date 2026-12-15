@@ -71,7 +71,8 @@ Generated output is **never committed** and never edited by hand: `dist/`, `plug
 Other useful scripts:
 
 - `npm run new:component` — start a component. [`docs/first-component.md`](docs/first-component.md) walks you through it.
-- `npm run deploy:watch` — rebuild on every change and copy into your local WordPress and React sites. Copy `.env.example` to `.env` and set your paths first.
+- `npm run setup` — once: clone the plugins' release repos and the block theme into your local WordPress. Copy `.env.example` to `.env` and set your paths first.
+- `npm run deploy:watch` — rebuild on every change and copy into your local WordPress (each plugin into its release repo) and React sites.
 - `npm run build` — tokens, then the npm package, then the plugins.
 - `npm run release:temp` — build, then collect every output into `temp-release/`.
 - `npm test` — the unit suite, in Node (a few seconds).

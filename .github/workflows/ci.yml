@@ -1,6 +1,6 @@
 # Fast checks: every commit, every branch. Modeled on the UCF block themes' ci.yml.
 #
-# `branches: ['**']` is every branch but no tags; a tag push re-tests a commit that has
+# `branches: ['**']` is every branch but no tags; a release's tag re-tests a commit that has
 # already been tested.
 #
 # The jobs split along the themes' line: does a check prove the library still **works**, or

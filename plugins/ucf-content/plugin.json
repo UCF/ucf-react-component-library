@@ -6,5 +6,9 @@
 		"card",
 		"section-nav",
 		"quick-links"
-	]
+	],
+	"release": {
+		"repo": "UCF/ucf-content-blocks-plugin",
+		"folder": "blocks"
+	}
 }

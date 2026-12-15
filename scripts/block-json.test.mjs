@@ -54,7 +54,6 @@ const makeCompiler = () =>
 			new BlockJsonPlugin( {
 				blocks: [ 'demo' ],
 				blockJsonOf: () => path.join( dir, 'block.json' ),
-				packageVersion: '1.0.0',
 			} ),
 		],
 		stats: 'none',
@@ -101,8 +100,9 @@ describe( 'the built block.json', () => {
 			);
 		} );
 
-		expect( versions[ 0 ] ).toMatch( /^1\.0\.0-[0-9a-f]{10}$/ );
-		expect( versions[ 1 ] ).toMatch( /^1\.0\.0-[0-9a-f]{10}$/ );
+		// WHY no package version in it: scripts/block-json.cjs says why.
+		expect( versions[ 0 ] ).toMatch( /^[0-9a-f]{10}$/ );
+		expect( versions[ 1 ] ).toMatch( /^[0-9a-f]{10}$/ );
 		expect( versions[ 1 ] ).not.toBe( versions[ 0 ] );
 	}, 60_000 );
 } );
@@ -111,11 +111,7 @@ describe( 'styleVersion', () => {
 	test( 'is the same for the same CSS, in any order, and differs for different CSS', () => {
 		const a = [ 'a/style-index.css', Buffer.from( '.a{}' ) ];
 		const b = [ 'a/index.css', Buffer.from( '.b{}' ) ];
-		expect( styleVersion( '1.0.0', [ a, b ] ) ).toBe(
-			styleVersion( '1.0.0', [ b, a ] )
-		);
-		expect( styleVersion( '1.0.0', [ a ] ) ).not.toBe(
-			styleVersion( '1.0.0', [ b ] )
-		);
+		expect( styleVersion( [ a, b ] ) ).toBe( styleVersion( [ b, a ] ) );
+		expect( styleVersion( [ a ] ) ).not.toBe( styleVersion( [ b ] ) );
 	} );
 } );

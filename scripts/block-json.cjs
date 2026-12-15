@@ -2,7 +2,7 @@
  * Writes each block's block.json into the build, on every compilation.
  *
  * The shipped block.json points at the built `.js`, not the `.tsx` source, and carries a
- * `version` made from the block's built CSS.
+ * `version`: a hash of the block's built CSS.
  *
  * FIX: WordPress versions a block's stylesheet URL with block.json's `version`, or its own
  * version when there is none, so without one the URL never changed between builds and the
@@ -13,6 +13,8 @@
  * caches a copy by its source file and so never re-emitted it for a CSS-only change.
  * WHY a hash of the CSS, not the time: an unchanged build keeps its URL, so browsers keep their
  * copy.
+ * WHY not the package version: a release would change every block.json, and release.yml would
+ * open a pull request for every plugin, changed or not.
  */
 const { createHash } = require( 'node:crypto' );
 const { readFileSync } = require( 'node:fs' );
@@ -49,33 +51,30 @@ function toBuiltBlockJson( content, version ) {
 }
 
 /**
- * A block's style version: the package's version and a hash of the CSS built for it.
+ * A block's style version: a hash of the CSS built for it.
  *
- * @param {string}                  packageVersion package.json's version.
- * @param {Array<[string, Buffer]>} css            Each built CSS file's name and contents.
+ * @param {Array<[string, Buffer]>} css Each built CSS file's name and contents.
  * @return {string} The version.
  */
-function styleVersion( packageVersion, css ) {
+function styleVersion( css ) {
 	const hash = createHash( 'sha256' );
 	for ( const [ file, contents ] of [ ...css ].sort( ( [ a ], [ b ] ) =>
 		a.localeCompare( b )
 	) ) {
 		hash.update( file ).update( contents );
 	}
-	return `${ packageVersion }-${ hash.digest( 'hex' ).slice( 0, 10 ) }`;
+	return hash.digest( 'hex' ).slice( 0, 10 );
 }
 
 class BlockJsonPlugin {
 	/**
 	 * @param {Object}                   options
-	 * @param {string[]}                 options.blocks         The plugin's block names; each builds to `{name}/`.
-	 * @param {(name: string) => string} options.blockJsonOf    A block's name → its source block.json path.
-	 * @param {string}                   options.packageVersion package.json's version.
+	 * @param {string[]}                 options.blocks      The plugin's block names; each builds to `{name}/`.
+	 * @param {(name: string) => string} options.blockJsonOf A block's name → its source block.json path.
 	 */
-	constructor( { blocks, blockJsonOf, packageVersion } ) {
+	constructor( { blocks, blockJsonOf } ) {
 		this.blocks = blocks;
 		this.blockJsonOf = blockJsonOf;
-		this.packageVersion = packageVersion;
 	}
 
 	apply( compiler ) {
@@ -108,7 +107,7 @@ class BlockJsonPlugin {
 							new sources.RawSource(
 								toBuiltBlockJson(
 									readFileSync( source ),
-									styleVersion( this.packageVersion, css )
+									styleVersion( css )
 								)
 							)
 						);

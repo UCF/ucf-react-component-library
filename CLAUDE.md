@@ -4,7 +4,8 @@
 single source for this repo's conventions and the reasoning behind them; this file does not
 restate them. Read `README.md` first for what the repo is and where each file lives.
 [`docs/first-component.md`](docs/first-component.md) walks a new developer through the Card and
-then their own component. [`docs/todo.md`](docs/todo.md) lists open work.
+then their own component. [`docs/releasing.md`](docs/releasing.md) covers cutting a release and
+the plugin release repos. [`docs/todo.md`](docs/todo.md) lists open work.
 
 ## What is in the architecture doc
 

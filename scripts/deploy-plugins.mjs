@@ -1,64 +1,82 @@
 /**
- * CONTEXT: copies each built plugin into a WordPress install's plugins folder. Run through
- * deploy.mjs (`npm run deploy`, `npm run deploy:watch`). The plugins arrive installed but not
- * activated.
+ * CONTEXT: writes each built plugin into its release repo's folder in the development WordPress
+ * (UCF-Events-Plugin/blocks/), as a release does. Run through deploy.mjs (`npm run deploy`,
+ * `npm run deploy:watch`). `npm run setup` installs the release repos first.
  *
- * The folder is WP_PLUGINS_DIR, set in .env (copy .env.example) or in the shell. There is no
- * default: every machine and site keeps WordPress somewhere different.
- *
- * WHY the checks before copying: this deletes and replaces folders, so it refuses anything that
- * isn't plainly a WordPress plugins folder (named `plugins`, beside a `themes` folder) and
- * touches only the folders named for this repo's plugins.
- * WHY a symlinked plugin is skipped: it already points at this repo's live build, and replacing
+ * WHY only into release repos: testing happens in the plugin the blocks ship in, so there is no
+ * standalone copy to test instead, or to collide with it.
+ * WHY a symlinked folder is skipped: it already points at this repo's live build, and replacing
  * it would break that link.
  */
-import { cpSync, existsSync, lstatSync, statSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync } from 'node:fs';
 import path from 'node:path';
 
 import { replaceFolder } from './deploy-shared.mjs';
+import { checkFolder } from './release-plugins.mjs';
+import { findInstalled, repoName, requiresEntry } from './wp-content.mjs';
 
 // Left out of the installed plugin: plugin.json only tells the build what goes in.
 const SKIP = new Set( [ 'plugin.json', '.DS_Store' ] );
 
 /**
- * Check that a folder is safe to deploy plugins into. Throws with a message saying what to fix.
+ * Where a plugin deploys to, and what to tell the developer about it.
  *
- * @param {string|undefined} dir The configured WP_PLUGINS_DIR.
- * @return {string} The folder, resolved.
+ * @param {string}                                                       contentDir A folder checkContentDir() accepted.
+ * @param {{ name: string, release?: { repo: string, folder: string } }} plugin     From getPlugins().
+ * @return {{ dest: string|null, errors: string[], warnings: string[] }} The folder to write, or
+ * null when there is nowhere to write it.
  */
-export function checkPluginsTarget( dir ) {
-	if ( ! dir ) {
-		throw new Error(
-			'WP_PLUGINS_DIR is not set. Copy .env.example to .env and set it to a WordPress install’s wp-content/plugins folder.'
-		);
+export function destinationOf( contentDir, plugin ) {
+	if ( ! plugin.release ) {
+		return {
+			dest: null,
+			errors: [
+				`plugins/${ plugin.name }/plugin.json has no release repo, so it has nowhere to go. Add a \`release\` (docs/releasing.md, "Setting up a release repo").`,
+			],
+			warnings: [],
+		};
 	}
-	if ( ! path.isAbsolute( dir ) ) {
-		throw new Error(
-			`WP_PLUGINS_DIR must be an absolute path, not "${ dir }".`
-		);
+
+	const installed = findInstalled(
+		path.join( contentDir, 'plugins' ),
+		plugin.release.repo
+	);
+	if ( ! installed ) {
+		return {
+			dest: null,
+			errors: [
+				`${ plugin.release.repo } isn’t installed (no plugins/${ repoName(
+					plugin.release.repo
+				) }/), so ${ plugin.name } wasn’t deployed. Run \`npm run setup\`.`,
+			],
+			warnings: [],
+		};
 	}
-	if ( ! existsSync( dir ) || ! statSync( dir ).isDirectory() ) {
-		throw new Error( `WP_PLUGINS_DIR "${ dir }" is not a folder.` );
-	}
-	if (
-		path.basename( dir ) !== 'plugins' ||
-		! existsSync( path.join( dir, '..', 'themes' ) )
-	) {
-		throw new Error(
-			`WP_PLUGINS_DIR "${ dir }" doesn’t look like a WordPress plugins folder: expected a folder named "plugins" beside a "themes" folder, as in wp-content/.`
-		);
-	}
-	return path.resolve( dir );
+
+	const folder = checkFolder( plugin.release.folder, plugin.name );
+	const entry = `${ folder }/${ plugin.name }.php`;
+	return {
+		dest: path.join( installed, folder ),
+		errors: [],
+		warnings: requiresEntry( installed, entry )
+			? []
+			: [
+					`${ path.basename(
+						installed
+					) } doesn’t require ${ entry }, so its blocks won’t load. Add the loader from docs/releasing.md, "Setting up a release repo".`,
+				],
+	};
 }
 
 /**
- * Copy each plugin into the target, replacing what is there.
+ * Copy each plugin into its release repo's folder, replacing what is there.
  *
- * @param {string}                          target  A folder checkPluginsTarget() accepted.
- * @param {{ name: string, dir: string }[]} plugins From getPlugins().
- * @return {{ name: string, result: 'copied' | 'skipped' }[]} What happened to each.
+ * @param {string}                                                                      contentDir A folder checkContentDir() accepted.
+ * @param {{ name: string, dir: string, release?: { repo: string, folder: string } }[]} plugins    From getPlugins().
+ * @return {{ name: string, dest: string|null, result: 'copied' | 'skipped' | 'missing', errors: string[], warnings: string[] }[]}
+ * What happened to each, with what the developer must fix.
  */
-export function deployPlugins( target, plugins ) {
+export function deployPlugins( contentDir, plugins ) {
 	for ( const plugin of plugins ) {
 		if ( ! existsSync( path.join( plugin.dir, 'build' ) ) ) {
 			throw new Error(
@@ -68,10 +86,14 @@ export function deployPlugins( target, plugins ) {
 	}
 
 	return plugins.map( ( plugin ) => {
-		const dest = path.join( target, plugin.name );
+		const { dest, errors, warnings } = destinationOf( contentDir, plugin );
+		const report = { name: plugin.name, dest, errors, warnings };
 
+		if ( ! dest ) {
+			return { ...report, result: 'missing' };
+		}
 		if ( existsSync( dest ) && lstatSync( dest ).isSymbolicLink() ) {
-			return { name: plugin.name, result: 'skipped' };
+			return { ...report, result: 'skipped' };
 		}
 
 		replaceFolder( dest, ( staging ) =>
@@ -80,7 +102,6 @@ export function deployPlugins( target, plugins ) {
 				filter: ( src ) => ! SKIP.has( path.basename( src ) ),
 			} )
 		);
-
-		return { name: plugin.name, result: 'copied' };
+		return { ...report, result: 'copied' };
 	} );
 }

@@ -2,7 +2,8 @@
  * CONTEXT: `npm run deploy` and `npm run deploy:watch`. Copies this repo's outputs to wherever
  * .env says they go, so a local WordPress and a local React site run the current code:
  *
- *   WP_PLUGINS_DIR   the plugins, into a WordPress install (deploy-plugins.mjs)
+ *   WP_CONTENT_DIR   the plugins, into their release repos in a WordPress install
+ *                    (deploy-plugins.mjs; `npm run setup` installs the repos)
  *   PACKAGE_DIR      the npm package, into a folder a React site installs from (deploy-package.mjs)
  *
  * Set either or both. `npm run deploy` builds everything first, then copies once.
@@ -17,17 +18,28 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 import { checkPackageTarget, deployPackage } from './deploy-package.mjs';
-import { checkPluginsTarget, deployPlugins } from './deploy-plugins.mjs';
+import { deployPlugins } from './deploy-plugins.mjs';
 import { watchFolders } from './deploy-shared.mjs';
+import { checkContentDir } from './wp-content.mjs';
 
 const require = createRequire( import.meta.url );
 const { root, getPlugins } = require( './plugins.cjs' );
 
-const { WP_PLUGINS_DIR, PACKAGE_DIR } = process.env;
+const { WP_CONTENT_DIR, WP_PLUGINS_DIR, PACKAGE_DIR } = process.env;
 
-if ( ! WP_PLUGINS_DIR && ! PACKAGE_DIR ) {
+// WHY: with PACKAGE_DIR set, the old setting alone would deploy the package and skip the plugins.
+try {
+	if ( WP_PLUGINS_DIR && ! WP_CONTENT_DIR ) {
+		checkContentDir( WP_CONTENT_DIR, WP_PLUGINS_DIR );
+	}
+} catch ( error ) {
+	console.error( error.message );
+	process.exit( 1 );
+}
+
+if ( ! WP_CONTENT_DIR && ! PACKAGE_DIR ) {
 	console.error(
-		'Nothing to deploy to. Copy .env.example to .env and set WP_PLUGINS_DIR, PACKAGE_DIR, or both.'
+		'Nothing to deploy to. Copy .env.example to .env and set WP_CONTENT_DIR, PACKAGE_DIR, or both.'
 	);
 	process.exit( 1 );
 }
@@ -35,7 +47,7 @@ if ( ! WP_PLUGINS_DIR && ! PACKAGE_DIR ) {
 let pluginsTarget;
 let packageTarget;
 try {
-	pluginsTarget = WP_PLUGINS_DIR && checkPluginsTarget( WP_PLUGINS_DIR );
+	pluginsTarget = WP_CONTENT_DIR && checkContentDir( WP_CONTENT_DIR );
 	packageTarget = PACKAGE_DIR && checkPackageTarget( PACKAGE_DIR, root );
 } catch ( error ) {
 	console.error( error.message );
@@ -44,17 +56,34 @@ try {
 
 const time = () => new Date().toLocaleTimeString();
 
+// WHY: a watch deploys on every save; each problem is printed the first time only.
+const reported = new Set();
+let failed = false;
+
 function plugins() {
-	for ( const { name, result } of deployPlugins(
+	for ( const { name, dest, result, errors, warnings } of deployPlugins(
 		pluginsTarget,
 		getPlugins()
 	) ) {
-		const dest = path.join( pluginsTarget, name );
-		console.log(
-			result === 'copied'
-				? `${ time() } Copied ${ name } to ${ dest }`
-				: `${ time() } Skipped ${ name }: ${ dest } is a symlink, already live`
-		);
+		if ( result === 'copied' ) {
+			console.log( `${ time() } Copied ${ name } to ${ dest }` );
+		} else if ( result === 'skipped' ) {
+			console.log(
+				`${ time() } Skipped ${ name }: ${ dest } is a symlink, already live`
+			);
+		}
+		failed ||= errors.length > 0;
+		for ( const [ log, label, messages ] of [
+			[ console.error, 'Error', errors ],
+			[ console.warn, 'Warning', warnings ],
+		] ) {
+			for ( const message of messages ) {
+				if ( ! reported.has( message ) ) {
+					reported.add( message );
+					log( `${ time() } ${ label }: ${ message }` );
+				}
+			}
+		}
 	}
 }
 
@@ -95,6 +124,10 @@ if ( ! process.argv.includes( '--watch' ) ) {
 		}
 	} catch ( error ) {
 		console.error( error.message );
+		process.exit( 1 );
+	}
+	// WHY: a release step requires a deploy with no errors; the exit code says so.
+	if ( failed ) {
 		process.exit( 1 );
 	}
 } else {
