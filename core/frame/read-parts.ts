@@ -7,9 +7,12 @@
  */
 
 import type {
+	AnyNodeOf,
+	NodeOf,
 	PartDefinition,
 	PartDefinitions,
 	PartOf,
+	ResolvedNode,
 	ResolvedPart,
 } from './types.ts';
 
@@ -39,25 +42,60 @@ export function findPreset< SomePreset extends { name: string } >(
 // ── Parts ──────────────────────────────────────────────────────────────────────────────────────
 
 /**
- * Parts with their kind and class looked up, for each host's parts-to-* file.
+ * A tree with each part's kind and class looked up, for each host's parts-to-* file.
  *
  * @param partDefinitions A component's PARTS.
- * @param parts           A preset's parts.
+ * @param nodes           A preset's parts, and the Columns around them.
  */
 export function resolveParts< Parts extends PartDefinitions >(
 	partDefinitions: Parts,
-	parts: readonly PartOf< Parts >[]
-): ResolvedPart[] {
-	return parts.map( ( { part, ...content } ) => {
-		const definition = partDefinitions[ part ] as PartDefinition;
-		// UPSTREAM: TypeScript can't follow a look's kind to its content through the table.
+	nodes: readonly NodeOf< PartOf< Parts > >[]
+): ResolvedNode[] {
+	return nodes.map( ( node ) => resolveNode( partDefinitions, node ) );
+}
+
+/**
+ * One node of a tree, resolved: a part, or a Columns or Column with its children.
+ *
+ * @param partDefinitions A component's PARTS.
+ * @param node            A node.
+ */
+function resolveNode(
+	partDefinitions: PartDefinitions,
+	node: AnyNodeOf< { part: string } >
+): ResolvedNode {
+	if ( 'block' in node ) {
 		return {
-			part,
-			kind: definition.kind,
-			className: definition.className ?? '',
-			...content,
-		} as unknown as ResolvedPart;
-	} );
+			...node,
+			children: node.children.map( ( child ) =>
+				resolveNode( partDefinitions, child )
+			),
+		} as unknown as ResolvedNode;
+	}
+	const { part, ...content } = node;
+	const definition = partDefinitions[ part ] as PartDefinition;
+	// UPSTREAM: TypeScript can't follow a look's kind to its content through the table.
+	return {
+		part,
+		kind: definition.kind,
+		className: definition.className ?? '',
+		...content,
+	} as unknown as ResolvedPart;
+}
+
+/**
+ * Every part in a tree, in order, at any depth.
+ *
+ * @param nodes A tree.
+ */
+export function partsIn< Leaf extends { part: string } >(
+	nodes: readonly AnyNodeOf< Leaf >[]
+): Leaf[] {
+	return nodes.flatMap( ( node ): Leaf[] =>
+		'block' in node
+			? partsIn< Leaf >( node.children as readonly AnyNodeOf< Leaf >[] )
+			: [ node ]
+	);
 }
 
 /**

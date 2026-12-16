@@ -28,6 +28,7 @@ import type { PropDefinitions } from '../hosts/prop-definitions.ts';
 import { resolveParts, findPreset } from './read-parts.ts';
 import { renderParts } from './render-parts.tsx';
 import type {
+	AnyNodeOf,
 	Area,
 	Areas,
 	ComponentDefinition,
@@ -105,7 +106,6 @@ export function frame<
 		const preset = findPreset( definition.presets, name );
 		const parts = fill(
 			resolveParts( definition.parts, preset.parts ),
-			preset.parts.map( ( part ) => part.part ),
 			content as Record< string, unknown >,
 			sample
 		);
@@ -133,22 +133,28 @@ export function frame<
 // ── Filling a preset ───────────────────────────────────────────────────────────────────────────
 
 /**
- * A preset's parts, filled: each part's content from `content`, or its sample (with `sample`), or
- * left out.
+ * A preset's tree, filled: each part's content from `content`, or its sample (with `sample`), or
+ * left out. Columns stay, with their parts filled.
  *
- * @param resolved Its parts, from resolveParts().
- * @param names    Each part's name, in the same order.
- * @param content  The site's content, by part name.
- * @param sample   Whether a part with no content shows the preset's.
+ * @param nodes   Its tree, from resolveParts().
+ * @param content The site's content, by part name.
+ * @param sample  Whether a part with no content shows the preset's.
  */
 function fill(
-	resolved: ResolvedPart[],
-	names: string[],
+	nodes: readonly AnyNodeOf< ResolvedPart >[],
 	content: Record< string, unknown >,
 	sample: boolean
-): ResolvedPart[] {
-	return resolved.flatMap( ( part, index ): ResolvedPart[] => {
-		const given = content[ names[ index ] ?? '' ];
+): AnyNodeOf< ResolvedPart >[] {
+	return nodes.flatMap( ( part ): AnyNodeOf< ResolvedPart >[] => {
+		if ( 'block' in part ) {
+			return [
+				{
+					...part,
+					children: fill( part.children, content, sample ),
+				} as AnyNodeOf< ResolvedPart >,
+			];
+		}
+		const given = content[ part.part ];
 		if ( given === undefined ) {
 			if ( ! sample ) {
 				return [];

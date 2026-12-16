@@ -297,15 +297,27 @@ export function blockSettings<
 			),
 		} as unknown as BlockConfiguration< Attributes >[ 'example' ],
 		// WHY a default: inserting the block gives the common one.
-		variations: presets.map( ( preset ) => ( {
-			name: preset.name,
-			title: preset.title,
-			description: preset.description,
-			icon: ICONS[ preset.wpIcon ],
-			attributes: preset.props,
-			innerBlocks: toBlocks( resolveParts( parts, preset.parts ) ),
-			isDefault: preset === defaultPreset,
-			scope: [ 'inserter' ],
-		} ) ) as unknown as BlockVariation< Attributes >[],
+		variations: presets.map( ( preset ) => {
+			// FIX: a Puck-only prop (the Section's `anchor`) would replace WordPress's own.
+			const attributes = ownProps( preset.props as Attributes, props );
+			const tree = resolveParts( parts, preset.parts );
+			return {
+				name: preset.name,
+				title: preset.title,
+				description: preset.description,
+				icon: ICONS[ preset.wpIcon ],
+				attributes,
+				innerBlocks: toBlocks( tree ),
+				// The inserter's preview of the variation, with its sample text; never saved.
+				example: {
+					attributes,
+					innerBlocks: toExampleBlocks(
+						toBlocks( tree, { sample: true } )
+					),
+				},
+				isDefault: preset === defaultPreset,
+				scope: [ 'inserter' ],
+			};
+		} ) as unknown as BlockVariation< Attributes >[],
 	};
 }

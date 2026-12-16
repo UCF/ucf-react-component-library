@@ -1,18 +1,11 @@
 /**
- * CONTEXT: the Call to Action in Puck: a Section starting with the layout's blocks inside it.
- * SYNC: the blocks are registered under the keys the README gives (Columns, Column, Heading…).
+ * The Call to Action in Puck, from its port (core/hosts/puck/config.tsx): its props and a slot.
+ * `withTemplate()` starts the slot with its Columns, text and buttons.
  */
-import { withTemplate } from '@/components/page-structure/section/hosts/puck/config';
-import { toPuckSlot } from '../../../to-puck.ts';
-import { LAYOUT } from '../../layout.ts';
+import { puckConfig } from '@/core/hosts/puck/config';
+import CallToAction from '../../CallToAction.tsx';
 
-const section = withTemplate( toPuckSlot( LAYOUT.tree.children ) );
-
-// WHY typed as the Section: `as const` on the layout narrows its props to the layout's values.
-const config: typeof section = {
-	...section,
-	label: LAYOUT.title,
-	defaultProps: { ...section.defaultProps, ...LAYOUT.tree.props },
-};
+const { config, TEMPLATE, withTemplate } = puckConfig( CallToAction );
 
 export default config;
+export { TEMPLATE, withTemplate };

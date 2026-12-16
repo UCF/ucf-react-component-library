@@ -11,7 +11,7 @@ import { VIEWPORTS, type Viewport } from './viewports.mts';
 
 afterEach( () => {
 	const composition = import.meta.env.VITE_UCF_COMPOSITION;
-	// WHY: a band with its own colors (the Hero, a layout) ignores the composition, so only
+	// WHY: a band with its own colors (the Hero) ignores the composition, so only
 	// its component is checked (preview.ts, `parameters.section: 'own'`).
 	const own = document.querySelector( '[data-own-composition]' );
 	const section =

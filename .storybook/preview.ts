@@ -120,9 +120,9 @@ const preview: Preview = {
 		// Each group says where its components render (docs/architecture.md, "Three kinds of
 		// component"): Content (SSR) and Live (SSR) work without JavaScript; Interactive
 		// (CSR) needs it. Each component's meta also carries an `ssr` or `csr` tag, so the sidebar's
-		// tag filter can show one kind. Layouts (layouts/), arrangements of primitives, follow
-		// them; then Page Structure (page-structure/), the content components a page is built
-		// from; and last Primitives (primitives/), the pieces components are built from.
+		// tag filter can show one kind. Layouts (layouts/), ready-made bands, follow them; then
+		// Page Structure (page-structure/), the content components a page is built from; and last
+		// Primitives (primitives/), the pieces components are built from.
 		// Primitives carry `ssr`: they render without JavaScript.
 		// SYNC: .storybook/manager.ts collapses each of these groups.
 		options: {

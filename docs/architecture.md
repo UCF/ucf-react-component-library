@@ -201,14 +201,16 @@ components/{bucket}/{name}/
 
 **Components sit in a bucket by role:** `components/primitives/` (the pieces: no block of their
 own), `components/content/` (placed by editors, saved as HTML), `components/page-structure/`
-(the Section, the Hero and the Section Nav), `components/live/` (placed by editors, fetched and
-written by the server) and `components/interactive/` (placed by editors, built in the browser).
-The bucket is the kind, so the folder says which rules apply (save.tsx or render.php, presets or
-a client); `page-structure/` holds content components, grouped apart because a page is built
-from them rather than filled with them. core/testing/suites/parity.test.tsx fails when a
-component sits in the wrong one. WHY the bucket is left out of
-every name (block names, `@ucf/components/{name}`, plugin.json): a component that changes kind
-moves folder without breaking a site. Names are unique across buckets; scripts/plugins.cjs
+(the Section, the Hero and the Section Nav), `components/layouts/` (the Call to Action),
+`components/live/` (placed by editors, fetched and written by the server) and
+`components/interactive/` (placed by editors, built in the browser). The bucket is the kind, so
+the folder says which rules apply (save.tsx or render.php, presets or a client);
+`page-structure/` holds content components, grouped apart because a page is built from them
+rather than filled with them; `layouts/` holds content components too, ready-made bands: the
+Section's band with a designed arrangement inside to start from. core/testing/suites/parity.test.tsx
+fails when a component sits in the wrong one. WHY the bucket is left out of every name (block
+names, `@ucf/components/{name}`, plugin.json): a component that changes kind moves folder
+without breaking a site. Names are unique across buckets; scripts/plugins.cjs
 (`componentDirs()`) finds a component by name and fails on a duplicate.
 
 WHY one `hosts/` folder: the top level then holds what the component _is_ (markup,
@@ -299,7 +301,8 @@ The core defines the shape of each beside the code that reads it:
 `core/hosts/prop-definitions.ts` what prop definitions look like (the functions above are in
 `core/hosts/read-props.ts`); `core/frame/types.ts` the part kinds and the `Preset` type;
 `core/frame/read-parts.ts` `resolveParts()`, which gives the mappers each part's kind and class
-from the component's PARTS, and `findPreset()`. A component's three files hold only its own data.
+from the component's PARTS, at any depth of a tree, and `findPreset()`. Each mapper also maps
+the Columns and Column around parts. A component's three files hold only its own data.
 
 **A list prop holds any number of values from a list** (the Degree List's colleges). Its
 options are fixed, or a function that loads them, for options an API owns and that change
@@ -514,10 +517,10 @@ content, so in WordPress it holds core blocks (see "Frames").
 
 A content component is one of two shapes:
 
-| Shape     | What it owns                                  | Its content                                  | Examples                                               |
-| --------- | --------------------------------------------- | -------------------------------------------- | ------------------------------------------------------ |
-| **Fixed** | Its markup, its parts as fields, how they fit | Fields (attributes in WordPress, Puck props) | examples/fixed-card                                    |
-| **Frame** | The box: layout, band, image, rule, spacing   | Open: inner blocks in WordPress, a Puck slot | Section, Hero, Highlight, Card; examples/flexible-card |
+| Shape     | What it owns                                  | Its content                                  | Examples                                                               |
+| --------- | --------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------- |
+| **Fixed** | Its markup, its parts as fields, how they fit | Fields (attributes in WordPress, Puck props) | examples/fixed-card                                                    |
+| **Frame** | The box: layout, band, image, rule, spacing   | Open: inner blocks in WordPress, a Puck slot | Section, Hero, Highlight, Card, Call to Action; examples/flexible-card |
 
 - **A frame renders its content in one element,** its `content` area (`area()`, "Built with
   frame()"). WordPress passes its inner-blocks
@@ -530,12 +533,14 @@ A content component is one of two shapes:
   under other names. Editors may change, move or remove anything in it.
 - **Presets are data.** Where a frame has several named designs (the Card's story, next step,
   audience, pathway and media cards; the Highlight's statement, key figure, bracket, side rule
-  and centered), they are presets, in one list, `presets.ts`: each is the frame's props plus its parts by kind, and `DEFAULT_PRESET` is
-  the one a new frame starts with. WordPress registers each as a block variation
-  (core/hosts/wordpress/parts-to-blocks.ts maps parts to core blocks), Puck builds each with
-  `withPreset( name )` (core/hosts/puck/parts-to-primitives.ts maps them to primitives), and the stories render them. A new preset
-  is a new entry; tests check each reaches both hosts, names an icon WordPress has, and uses
-  only the frame's own props.
+  and centered), they are presets, in one list, `presets.ts`: each is the frame's props plus its parts, and `DEFAULT_PRESET` is
+  the one a new frame starts with. A preset's parts are a tree: a design that sets parts side by
+  side puts them in Columns and Column (`NodeOf` in core/frame/types.ts), and `content` still
+  takes each part by name, at any depth. WordPress registers each as a block variation, with a
+  preview (core/hosts/wordpress/parts-to-blocks.ts maps parts to core blocks), Puck builds each
+  with `withPreset( name )` (core/hosts/puck/parts-to-primitives.ts maps them to primitives),
+  and the stories render them. A new preset is a new entry; tests check each reaches both hosts,
+  names an icon WordPress has, and uses only the frame's own props.
 - **Parts are named by class.** Where a part has its own look (the Hero's title, the Highlight's
   statement), the template sets a class on it (`PARTS`, in `parts.ts`) in both hosts: core's
   "Additional CSS class(es)" in WordPress, the primitive's CSS class field in Puck. The frame's
@@ -587,9 +592,10 @@ An area may name its element on a React site with `as` (the Hero's image area is
 `<Image>`), and `area.hosted( name )` says whether a host fills it (the Hero shows its image
 frame while WordPress's picker is in it). A block's own edit.tsx passes its extra areas:
 `blockEdit( Hero, { areas: { media: ImagePicker } } )`, and the picker reads the block with
-`useBlock()`. A component with no designs (the Section, the Hero) has an empty `PRESETS`
-and a `DEFAULT_PRESET` outside it: what a new one starts with, and no variations or Design
-picker.
+`useBlock()`. A component with no designs (the Section, the Hero, the Call to Action) has an
+empty `PRESETS` and a `DEFAULT_PRESET` outside it: what a new one starts with, and no variations
+or Design picker. The Call to Action's is a tree: its text in one Column, its buttons beside it,
+which WordPress inserts as core Columns and Puck's `withTemplate()` as the Columns primitive.
 
 The rules that keep frame() small: an area is a name, a class and its children, nothing more; the
 port is plain data plus `Frame`; frame() takes no per-component options (a need one component

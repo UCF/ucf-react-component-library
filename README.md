@@ -77,6 +77,7 @@ components/        one self-contained folder per component, in a bucket by role:
                    Card, Quick Links
   page-structure/  the page's frame, content components like those above: Section,
                    Hero, Section Nav
+  layouts/         ready-made bands, content components too: Call to Action
   live/            what editors place, fetched and written by the server, works without
                    JavaScript: Event List, Degree List
   interactive/     what editors place, built in the browser: Degree Finder
@@ -86,7 +87,8 @@ examples/          reference code, not shipped: typechecked, linted and tested, 
   flexible-card/   the same Card as a frame (a copy of the shipped Card), to compare with
 plugins/           one WordPress plugin per content type
   shared/          PHP every plugin carries, copied into each at build time
-  ucf-content/     plugin.json lists its blocks: section, highlight, hero, card
+  ucf-content/     plugin.json lists its blocks: section, highlight, hero, card,
+                   call-to-action
   ucf-degrees/     degree-finder, degree-list
   ucf-events/      event-list
 tokens/tokens.json every value, role and composition (W3C Design Tokens format)

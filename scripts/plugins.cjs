@@ -26,6 +26,7 @@ const BUCKETS = [
 	'primitives',
 	'content',
 	'page-structure',
+	'layouts',
 	'live',
 	'interactive',
 ];

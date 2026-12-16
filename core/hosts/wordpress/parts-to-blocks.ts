@@ -9,9 +9,11 @@
  * text.
  */
 
+import type { ColumnEditableProps } from '@/components/primitives/column/props';
+import type { ColumnsEditableProps } from '@/components/primitives/columns/props';
 import { SAMPLE as IMAGE_SAMPLE } from '@/components/primitives/image/props';
 import { unhandledPart } from '../../frame/read-parts.ts';
-import type { ResolvedPart } from '../../frame/types.ts';
+import type { AnyNodeOf, ResolvedPart } from '../../frame/types.ts';
 
 // ── Parts → blocks ─────────────────────────────────────────────────────────────────────────────
 
@@ -23,16 +25,32 @@ export type BlockTemplate = [
 ][];
 
 /**
- * Parts as core blocks.
+ * A tree as core blocks: each part, and core Columns around them. Buttons side by side share one
+ * core Buttons.
  *
- * @param parts          Parts, from resolveParts().
- * @param options        How to fill them.
+ * @param nodes          A tree, from resolveParts().
+ * @param options        How to fill it.
  * @param options.sample Real text and a sample image instead of placeholders, for a preview that is
  *                       never saved.
  */
 export function toBlocks(
-	parts: ResolvedPart[],
-	{ sample = false }: { sample?: boolean } = {}
+	nodes: readonly AnyNodeOf< ResolvedPart >[],
+	options: { sample?: boolean } = {}
+): BlockTemplate {
+	return groupButtons( blocksOf( nodes, options ) );
+}
+
+/**
+ * A tree as core blocks, each button in a core Buttons of its own.
+ *
+ * @param nodes          A tree.
+ * @param options        How to fill it.
+ * @param options.sample Real text instead of placeholders.
+ * @param options.width  This Column's width, from the Columns it is in.
+ */
+function blocksOf(
+	nodes: readonly AnyNodeOf< ResolvedPart >[],
+	{ sample = false, width }: { sample?: boolean; width?: string } = {}
 ): BlockTemplate {
 	// Placeholder text, or the text itself in a sample.
 	const text = ( value: string ) =>
@@ -40,7 +58,16 @@ export function toBlocks(
 	// The part's class, when its look has one.
 	const classOf = ( className: string ) => ( className ? { className } : {} );
 
-	const blocks = parts.map( ( part ): BlockTemplate[ number ] => {
+	return nodes.map( ( part ): BlockTemplate[ number ] => {
+		if ( 'block' in part ) {
+			return part.block === 'Columns'
+				? toColumns( part, sample )
+				: toColumn(
+						blocksOf( part.children, { sample } ),
+						part,
+						width
+					);
+		}
 		switch ( part.kind ) {
 			case 'image':
 				return [
@@ -113,7 +140,141 @@ export function toBlocks(
 				return unhandledPart( part );
 		}
 	} );
-	return groupButtons( blocks );
+}
+
+// ── Columns → core Columns ─────────────────────────────────────────────────────────────────────
+
+/**
+ * Each column's width in core Columns, for a distribution; none shares the rest equally.
+ * WHY 1:auto as two-thirds: core has no size-to-content column; its text column gets the 8 of 12.
+ */
+const WIDTHS: Record<
+	ColumnsEditableProps[ 'distribution' ],
+	readonly ( string | undefined )[]
+> = {
+	'1:1': [],
+	'2:1': [ '66.66%', '33.33%' ],
+	'1:2': [ '33.33%', '66.66%' ],
+	'1:1:1': [],
+	'1:1:1:1': [],
+	'1:auto': [ '66.66%' ],
+};
+
+/** The gaps as the theme's spacing presets. SYNC: columns/style.css. */
+const GAPS: Record< ColumnsEditableProps[ 'gap' ], string > = {
+	tight: 'var:preset|spacing|40',
+	regular: 'var:preset|spacing|60',
+	wide: 'var:preset|spacing|80',
+};
+
+/** The Column's gaps as the theme's spacing presets. SYNC: column/style.css. */
+const COLUMN_GAPS: Record< ColumnEditableProps[ 'gap' ], string > = {
+	tight: 'var:preset|spacing|20',
+	regular: 'var:preset|spacing|40',
+	wide: 'var:preset|spacing|60',
+};
+
+/**
+ * A Columns as core Columns, each Column with its width. Only the props it sets are written; the
+ * rest are core's own defaults.
+ *
+ * @param node   A Columns.
+ * @param sample Real text instead of placeholders.
+ */
+function toColumns(
+	node: Extract< AnyNodeOf< ResolvedPart >, { block: 'Columns' } >,
+	sample: boolean
+): BlockTemplate[ number ] {
+	const { distribution = '1:1', gap, valign, order } = node.props ?? {};
+	// FIX: core Columns can't swap sides; dropping it would insert a different design.
+	if ( order === 'reverse' ) {
+		throw new Error(
+			'Reversed Columns have no WordPress block yet (docs/todo.md).'
+		);
+	}
+	const widths = WIDTHS[ distribution ];
+	return [
+		'core/columns',
+		{
+			// WHY no stretch: core Columns stretch unless aligned.
+			...( valign &&
+				valign !== 'stretch' && { verticalAlignment: valign } ),
+			...( gap && { style: { spacing: { blockGap: GAPS[ gap ] } } } ),
+		},
+		node.children.map(
+			( column, index ) =>
+				blocksOf( [ column ], { sample, width: widths[ index ] } )[ 0 ]!
+		),
+	];
+}
+
+/**
+ * A Column as core Column, its blocks laid out as its props say. A Row's buttons share one core
+ * Buttons; anything else in a Row, or a justified Stack, goes in a core Group set to Row or Stack,
+ * which justifies as the Column does. Stacked, each button keeps a core Buttons of its own.
+ *
+ * @param blocks     The Column's blocks.
+ * @param node       The Column.
+ * @param node.props Its props: direction, justify, gap.
+ * @param width      Its width, from the Columns it is in.
+ */
+function toColumn(
+	blocks: BlockTemplate,
+	{
+		props: { direction, justify, gap } = {},
+	}: { props?: Partial< ColumnEditableProps > },
+	width?: string
+): BlockTemplate[ number ] {
+	const column = (
+		attributes: Record< string, unknown >,
+		inner: BlockTemplate
+	): BlockTemplate[ number ] => [
+		'core/column',
+		{ ...( width && { width } ), ...attributes },
+		inner,
+	];
+	const spacing = gap
+		? { style: { spacing: { blockGap: COLUMN_GAPS[ gap ] } } }
+		: {};
+	const justified = justify && { justifyContent: justify };
+
+	if ( direction !== 'row' ) {
+		// SPEC: a Stack treats Space between as Left (column/props.ts).
+		if ( ! justify || justify === 'left' || justify === 'space-between' ) {
+			return column( spacing, blocks );
+		}
+		const layout = { type: 'flex', orientation: 'vertical', ...justified };
+		return column( {}, [
+			[ 'core/group', { layout, ...spacing }, blocks ],
+		] );
+	}
+
+	if (
+		blocks.length > 0 &&
+		blocks.every( ( [ name ] ) => name === 'core/buttons' )
+	) {
+		const [ name, attributes, inner ] = groupButtons( blocks )[ 0 ]!;
+		return column( {}, [
+			[
+				name,
+				{
+					...attributes,
+					...( justified && {
+						layout: { type: 'flex', ...justified },
+					} ),
+					...spacing,
+				},
+				inner,
+			],
+		] );
+	}
+	const layout = {
+		type: 'flex',
+		flexWrap: 'wrap',
+		verticalAlignment: 'center',
+		...justified,
+	};
+	return column( {}, [ [ 'core/group', { layout, ...spacing }, blocks ] ] );
 }
 
 /**
@@ -127,7 +288,7 @@ export function groupButtons( blocks: BlockTemplate ): BlockTemplate {
 		const last = merged.at( -1 );
 		if ( block[ 0 ] === 'core/buttons' && last?.[ 0 ] === 'core/buttons' ) {
 			// FIX: a new group, not the given one changed: a caller still holding `blocks` got
-			// its buttons twice (layouts/to-blocks.ts, a Row that isn't only buttons).
+			// its buttons twice (toColumn(), a Row that isn't only buttons).
 			const [ name, attributes, inner = [] ] = last;
 			return [
 				...merged.slice( 0, -1 ),

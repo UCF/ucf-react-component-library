@@ -1,5 +1,11 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`ucf-content/call-to-action > defaults > matches the stored markup snapshot 1`] = `
+"<!-- wp:ucf-content/call-to-action -->
+<section class="wp-block-ucf-content-call-to-action alignfull ucf-c-call-to-action ucf-section ucf-composition-gold"><div class="ucf-section__inner ucf-section__inner--default"><div class="ucf-c-call-to-action__content"></div></div></section>
+<!-- /wp:ucf-content/call-to-action -->"
+`;
+
 exports[`ucf-content/card > defaults > matches the stored markup snapshot 1`] = `
 "<!-- wp:ucf-content/card -->
 <div class="wp-block-ucf-content-card ucf-c ucf-c-card" data-variant="plain"><div class="ucf-c-card__content"></div></div>
