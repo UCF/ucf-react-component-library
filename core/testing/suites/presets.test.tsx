@@ -17,6 +17,7 @@ import {
 } from '../../hosts/wordpress/parts-to-blocks.ts';
 import { resolveParts } from '../../frame/read-parts.ts';
 import type { PropDefinitions } from '../../hosts/prop-definitions.ts';
+import { inHost } from '../../hosts/read-props.ts';
 
 type Preset = PresetOf< Record< string, unknown >, unknown >;
 
@@ -160,6 +161,24 @@ describe.each( Object.keys( presetFiles ).sort() )( '%s', ( component ) => {
 			expect(
 				inWordPress()?.title.startsWith( `${ json?.title }: ` )
 			).toBe( true );
+		} );
+
+		// FIX: a Puck-only prop (the Section's `anchor`) would replace WordPress's own.
+		it( 'sets only props WordPress has', () => {
+			const own = definitions[ component ] ?? {};
+			const puckOnly = Object.keys(
+				inWordPress()?.attributes ?? {}
+			).filter( ( key ) => ! own[ key ] || ! inHost( own[ key ], 'wp' ) );
+			expect( puckOnly ).toEqual( [] );
+		} );
+
+		it( 'previews its parts in the inserter, with its props', () => {
+			const example = inWordPress()?.example as
+				{ attributes: object; innerBlocks: Block[] } | undefined;
+			expect( example?.attributes ).toEqual( inWordPress()?.attributes );
+			expect( example?.innerBlocks ).toHaveLength(
+				inWordPress()?.innerBlocks?.length ?? 0
+			);
 		} );
 
 		// WHY: a value that isn't a choice saves, but no rule matches it and the sidebar shows

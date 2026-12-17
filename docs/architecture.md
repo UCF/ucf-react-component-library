@@ -529,8 +529,8 @@ A content component is one of two shapes:
 - **Presets are data.** Where a frame has several named designs (the Card's story, next step,
   audience, pathway and media cards; the Highlight's statement, key figure, bracket, side rule
   and centered), they are presets, in one list, `presets.ts`: each is the frame's props plus its parts by kind, and `DEFAULT_PRESET` is
-  the one a new frame starts with. WordPress registers each as a block variation
-  (core/hosts/wordpress/parts-to-blocks.ts maps parts to core blocks), Puck builds each with
+  the one a new frame starts with. WordPress registers each as a block variation, with a
+  preview (core/hosts/wordpress/parts-to-blocks.ts maps parts to core blocks), Puck builds each with
   `withPreset( name )` (core/hosts/puck/parts-to-primitives.ts maps them to primitives), and the stories render them. A new preset
   is a new entry; tests check each reaches both hosts, names an icon WordPress has, and uses
   only the frame's own props.
