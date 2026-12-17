@@ -52,6 +52,7 @@ addons.setConfig( {
 			'content-ssr',
 			'live-ssr',
 			'interactive-csr',
+			'layouts',
 			'page-structure',
 			'primitives',
 		],

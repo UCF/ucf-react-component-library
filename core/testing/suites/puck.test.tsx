@@ -16,6 +16,7 @@ import type { ComponentConfig } from '@puckeditor/core';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import callToAction from '@/components/layouts/call-to-action/hosts/puck/config';
 import quickLinks from '@/components/content/quick-links/hosts/puck/config';
 import sectionNav from '@/components/page-structure/section-nav/hosts/puck/config';
 import degreeList from '@/components/live/degree-list/hosts/puck/config';
@@ -84,6 +85,7 @@ const CONFIGS = {
 	Accordion: accordion,
 	'Accordion Item': accordionItem,
 	'Quick Links': quickLinks,
+	'Call to Action': callToAction,
 };
 
 // The type check. WHY one line per config: each is its own Props, and a mismatch then names
@@ -111,6 +113,7 @@ sectionNav satisfies ComponentConfig< PropsOf< typeof sectionNav > >;
 accordion satisfies ComponentConfig< PropsOf< typeof accordion > >;
 accordionItem satisfies ComponentConfig< PropsOf< typeof accordionItem > >;
 quickLinks satisfies ComponentConfig< PropsOf< typeof quickLinks > >;
+callToAction satisfies ComponentConfig< PropsOf< typeof callToAction > >;
 
 // What Puck adds to every render call (PuckComponent in @puckeditor/core).
 const puckProps = {

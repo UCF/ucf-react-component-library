@@ -30,6 +30,7 @@ const GROUPS = [
 		'Interactive (CSR)',
 		'Tools visitors interact with, keeping their state in the browser.',
 	],
+	[ 'Layouts', 'Ready-made sections to start a page from.' ],
 	[
 		'Page Structure',
 		'The structure that creates a page’s content areas and helps visitors move between them.',

@@ -198,6 +198,14 @@
 		"./quick-links/puck": {
 			"types": "./dist/components/content/quick-links/hosts/puck/config.d.ts",
 			"default": "./dist/components/content/quick-links/hosts/puck/config.js"
+		},
+		"./call-to-action": {
+			"types": "./dist/components/layouts/call-to-action/index.d.ts",
+			"default": "./dist/components/layouts/call-to-action/index.js"
+		},
+		"./call-to-action/puck": {
+			"types": "./dist/components/layouts/call-to-action/hosts/puck/config.d.ts",
+			"default": "./dist/components/layouts/call-to-action/hosts/puck/config.js"
 		}
 	},
 	"files": [

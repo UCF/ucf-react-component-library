@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ucf-content/call-to-action",
+	"title": "Call to Action",
+	"category": "ucf-content",
+	"description": "The one gold band on a page, asking for the action the page exists for. Its text beside its buttons.",
+	"keywords": [ "call to action", "cta", "band", "apply" ],
+	"textdomain": "ucf-content",
+	"attributes": {
+		"composition": {
+			"type": "string",
+			"default": "gold"
+		},
+		"width": {
+			"type": "string",
+			"default": "default"
+		},
+		"spacing": {
+			"type": "string",
+			"default": "default"
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "full" ]
+	},
+	"editorScript": "file:./index.tsx",
+	"style": "file:./style-index.css"
+}

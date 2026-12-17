@@ -201,11 +201,13 @@ components/{bucket}/{name}/
 
 **Components sit in a bucket by role:** `components/primitives/` (the pieces: no block of their
 own), `components/content/` (placed by editors, saved as HTML), `components/page-structure/`
-(the Section, the Hero and the Section Nav), `components/live/` (placed by editors, fetched and
-written by the server) and `components/interactive/` (placed by editors, built in the browser).
-The bucket is the kind, so the folder says which rules apply (save.tsx or render.php, presets or
-a client); `page-structure/` holds content components, grouped apart because a page is built
-from them rather than filled with them. core/testing/suites/parity.test.tsx
+(the Section, the Hero and the Section Nav), `components/layouts/` (the Call to Action),
+`components/live/` (placed by editors, fetched and written by the server) and
+`components/interactive/` (placed by editors, built in the browser). The bucket is the kind, so
+the folder says which rules apply (save.tsx or render.php, presets or a client);
+`page-structure/` holds content components, grouped apart because a page is built from them
+rather than filled with them; `layouts/` holds content components too, ready-made bands: the
+Section's band with a designed arrangement inside to start from. core/testing/suites/parity.test.tsx
 fails when a component sits in the wrong one. WHY the bucket is left out of every name (block
 names, `@ucf/components/{name}`, plugin.json): a component that changes kind moves folder
 without breaking a site. Names are unique across buckets; scripts/plugins.cjs
@@ -516,10 +518,10 @@ content, so in WordPress it holds core blocks (see "Frames").
 
 A content component is one of two shapes:
 
-| Shape     | What it owns                                  | Its content                                  | Examples                                               |
-| --------- | --------------------------------------------- | -------------------------------------------- | ------------------------------------------------------ |
-| **Fixed** | Its markup, its parts as fields, how they fit | Fields (attributes in WordPress, Puck props) | examples/fixed-card                                    |
-| **Frame** | The box: layout, band, image, rule, spacing   | Open: inner blocks in WordPress, a Puck slot | Section, Hero, Highlight, Card; examples/flexible-card |
+| Shape     | What it owns                                  | Its content                                  | Examples                                                               |
+| --------- | --------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------- |
+| **Fixed** | Its markup, its parts as fields, how they fit | Fields (attributes in WordPress, Puck props) | examples/fixed-card                                                    |
+| **Frame** | The box: layout, band, image, rule, spacing   | Open: inner blocks in WordPress, a Puck slot | Section, Hero, Highlight, Card, Call to Action; examples/flexible-card |
 
 - **A frame renders its content in one element,** its `content` area (`area()`, "Built with
   frame()"). WordPress passes its inner-blocks
@@ -591,9 +593,10 @@ An area may name its element on a React site with `as` (the Hero's image area is
 `<Image>`), and `area.hosted( name )` says whether a host fills it (the Hero shows its image
 frame while WordPress's picker is in it). A block's own edit.tsx passes its extra areas:
 `blockEdit( Hero, { areas: { media: ImagePicker } } )`, and the picker reads the block with
-`useBlock()`. A component with no designs (the Section, the Hero) has an empty `PRESETS`
-and a `DEFAULT_PRESET` outside it: what a new one starts with, and no variations or Design
-picker.
+`useBlock()`. A component with no designs (the Section, the Hero, the Call to Action) has an
+empty `PRESETS` and a `DEFAULT_PRESET` outside it: what a new one starts with, and no variations
+or Design picker. The Call to Action's is a tree: its text in one Column, its buttons beside it,
+which WordPress inserts as core Columns and Puck's `withTemplate()` as the Columns primitive.
 
 The rules that keep frame() small: an area is a name, a class and its children, nothing more; the
 port is plain data plus `Frame`; frame() takes no per-component options (a need one component
