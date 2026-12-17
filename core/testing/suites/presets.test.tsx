@@ -10,6 +10,7 @@ import { getBlockVariations } from '@wordpress/blocks';
 import { describe, expect, it } from 'vitest';
 
 import type { Preset as PresetOf, PartDefinitions } from '../../frame/types.ts';
+import { SAMPLE as IMAGE_SAMPLE } from '@/components/primitives/image/props';
 import { ICONS } from '../../hosts/wordpress/icons.ts';
 import {
 	toBlocks,
@@ -172,12 +173,37 @@ describe.each( Object.keys( presetFiles ).sort() )( '%s', ( component ) => {
 			expect( puckOnly ).toEqual( [] );
 		} );
 
-		it( 'previews its parts in the inserter, with its props', () => {
+		it( 'previews its parts in the inserter, with its props and sample text', () => {
 			const example = inWordPress()?.example as
-				{ attributes: object; innerBlocks: Block[] } | undefined;
-			expect( example?.attributes ).toEqual( inWordPress()?.attributes );
+				| {
+						attributes: Record< string, unknown >;
+						innerBlocks: Block[];
+				  }
+				| undefined;
+			expect( example?.attributes ).toMatchObject(
+				inWordPress()?.attributes ?? {}
+			);
 			expect( example?.innerBlocks ).toHaveLength(
 				inWordPress()?.innerBlocks?.length ?? 0
+			);
+			expect( JSON.stringify( example?.innerBlocks ) ).not.toContain(
+				'"placeholder"'
+			);
+		} );
+
+		// WHY: a design with a background shows one in the preview, as the block's own does.
+		it( 'previews a background design with a sample image it never saves', () => {
+			const saved = ( inWordPress()?.attributes ?? {} ) as Record<
+				string,
+				unknown
+			>;
+			const example = inWordPress()?.example as
+				{ attributes: Record< string, unknown > } | undefined;
+			const added = Object.entries( example?.attributes ?? {} )
+				.filter( ( [ key, value ] ) => saved[ key ] !== value )
+				.map( ( [ , value ] ) => value );
+			expect( added ).toEqual(
+				preset.background ? [ IMAGE_SAMPLE.url ] : []
 			);
 		} );
 
