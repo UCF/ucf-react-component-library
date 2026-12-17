@@ -1,3 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Column > renders the same in WordPress and React 1`] = `"<div class="ucf-c-column"><div class="ucf-c-column__content"><h3>Heading</h3><p>Body copy.</p></div></div>"`;
+
+exports[`Column > renders the same in WordPress and React: row 1`] = `"<div class="ucf-c-column" data-direction="row"><div class="ucf-c-column__content"><p>One</p><p>Two</p></div></div>"`;
+
+exports[`Column > renders the same in WordPress and React: row, centered, tight 1`] = `"<div class="ucf-c-column" data-direction="row" data-justify="center" data-gap="tight"><div class="ucf-c-column__content"><p>One</p></div></div>"`;
