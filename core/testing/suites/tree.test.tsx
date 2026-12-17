@@ -168,6 +168,184 @@ describe( 'a preset with Columns', () => {
 	} );
 } );
 
+// ── Columns inside a Column: two levels deep ───────────────────────────────────────────────────
+
+const NESTED = {
+	...SPLIT,
+	name: 'nested',
+	title: 'Nested: Title beside an eyebrow and action',
+	description: 'A title beside Columns of its own.',
+	parts: [
+		{
+			block: 'Columns',
+			props: { distribution: '1:1' },
+			children: [
+				{
+					block: 'Column',
+					children: [ { part: 'title', text: 'Title', level: 2 } ],
+				},
+				{
+					block: 'Column',
+					children: [
+						{
+							block: 'Columns',
+							props: { distribution: '2:1' },
+							children: [
+								{
+									block: 'Column',
+									children: [
+										{ part: 'eyebrow', text: 'Eyebrow' },
+									],
+								},
+								{
+									block: 'Column',
+									children: [
+										{
+											part: 'action',
+											text: 'Go',
+											url: '/go',
+										},
+									],
+								},
+							],
+						},
+					],
+				},
+			],
+		},
+	],
+} as const;
+
+const Nested = frame(
+	( { area, children } ) => (
+		<div className="test-c-nested">{ area( 'content', {}, children ) }</div>
+	),
+	{
+		slug: 'nested',
+		title: 'Nested',
+		kind: 'content',
+		props: {},
+		parts: PARTS,
+		presets: [ NESTED ],
+		defaultPreset: NESTED,
+		wpIcon: 'columns',
+	}
+);
+
+type Tree = { type: string; children: Tree[] };
+
+/**
+ * A WordPress template as block names only, nested as they are.
+ *
+ * @param template A block template.
+ */
+const blockNames = ( template: BlockTemplate ): Tree[] =>
+	template.map( ( [ name, , inner ] ) => ( {
+		type: name,
+		children: blockNames( inner ?? [] ),
+	} ) );
+
+/**
+ * Puck primitives as types only, nested as they are in `blocks`.
+ *
+ * @param items Puck items.
+ */
+const primitiveTypes = ( items: ReturnType< typeof toPrimitives > ): Tree[] =>
+	items.map( ( item ) => ( {
+		type: item.type,
+		children: primitiveTypes(
+			( item.props.blocks ?? [] ) as ReturnType< typeof toPrimitives >
+		),
+	} ) );
+
+const leaf = ( type: string ): Tree => ( { type, children: [] } );
+const node = ( type: string, ...children: Tree[] ): Tree => ( {
+	type,
+	children,
+} );
+
+describe( 'a preset with Columns inside a Column', () => {
+	it( 'fills a part two levels deep on a React site, inside both Columns', () => {
+		const html = renderToStaticMarkup(
+			<Nested
+				preset="nested"
+				content={ {
+					title: 'Hello',
+					eyebrow: 'Deep',
+					action: { text: 'Go', url: '/go' },
+				} }
+			/>
+		);
+		expect( html ).toMatch(
+			/ucf-c-columns.*>Hello<.*ucf-c-columns.*ucf-c-column.*>Deep<.*ucf-c-column.*>Go</
+		);
+		expect( html.match( /class="ucf-c-columns"/g ) ).toHaveLength( 2 );
+	} );
+
+	it( 'starts WordPress with core Columns inside a core Column', () => {
+		const tree = toBlocks( resolveParts( PARTS, NESTED.parts ) );
+		expect( blockNames( tree ) ).toEqual( [
+			node(
+				'core/columns',
+				node( 'core/column', leaf( 'core/heading' ) ),
+				node(
+					'core/column',
+					node(
+						'core/columns',
+						node( 'core/column', leaf( 'core/paragraph' ) ),
+						node(
+							'core/column',
+							node( 'core/buttons', leaf( 'core/button' ) )
+						)
+					)
+				)
+			),
+		] );
+		const inner = tree[ 0 ]?.[ 2 ]?.[ 1 ]?.[ 2 ]?.[ 0 ];
+		expect(
+			inner?.[ 2 ]?.map( ( [ , attributes ] ) => attributes )
+		).toEqual( [ { width: '66.66%' }, { width: '33.33%' } ] );
+	} );
+
+	it( 'starts Puck with the Columns primitive inside a Column', () => {
+		expect(
+			primitiveTypes(
+				toPrimitives( resolveParts( PARTS, NESTED.parts ) )
+			)
+		).toEqual( [
+			node(
+				'Columns',
+				node( 'Column', leaf( 'Heading' ) ),
+				node(
+					'Column',
+					node(
+						'Columns',
+						node( 'Column', leaf( 'Paragraph' ) ),
+						node( 'Column', leaf( 'Button' ) )
+					)
+				)
+			),
+		] );
+	} );
+
+	it( 'gives Puck a field for each part, and partsIn() lists them, in order', () => {
+		const fields = presetFieldsFor(
+			[ NESTED ],
+			presetFields( PARTS, [ NESTED ] )
+		)( { props: { preset: 'nested' } } );
+		expect( Object.keys( fields.content.objectFields ) ).toEqual( [
+			'title',
+			'eyebrow',
+			'action',
+		] );
+		expect(
+			partsIn< { part: string } >( NESTED.parts ).map(
+				( { part } ) => part
+			)
+		).toEqual( [ 'title', 'eyebrow', 'action' ] );
+	} );
+} );
+
 // ── Columns in WordPress ───────────────────────────────────────────────────────────────────────
 
 const COLUMN_PARTS = {
