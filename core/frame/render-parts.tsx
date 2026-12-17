@@ -9,11 +9,20 @@
 import type { ReactElement } from 'react';
 
 import Button from '@/components/primitives/button/Button';
+// WHY safe in a cycle (Columns and Column are built with frame()): both are read only on render.
+import Column from '@/components/primitives/column/Column';
+import Columns from '@/components/primitives/columns/Columns';
 import Heading from '@/components/primitives/heading/Heading';
 import Image from '@/components/primitives/image/Image';
 import Paragraph from '@/components/primitives/paragraph/Paragraph';
 import { resolveParts, unhandledPart } from './read-parts.ts';
-import type { PartDefinitions, PartOf, ResolvedPart } from './types.ts';
+import type {
+	AnyNodeOf,
+	NodeOf,
+	PartDefinitions,
+	PartOf,
+	ResolvedPart,
+} from './types.ts';
 
 export { findPreset } from './read-parts.ts';
 
@@ -26,17 +35,26 @@ export type PartOptions = {
 };
 
 /**
- * Parts as primitives.
+ * A tree as primitives: each part, and the Columns around them.
  *
- * @param parts            Parts, from resolveParts().
- * @param options          How to fill them.
+ * @param nodes            A tree, from resolveParts().
+ * @param options          How to fill its parts.
  * @param options.imageUrl The image an image part shows.
  */
 export function renderParts(
-	parts: ResolvedPart[],
-	{ imageUrl = '' }: PartOptions = {}
+	nodes: readonly AnyNodeOf< ResolvedPart >[],
+	options: PartOptions = {}
 ): ReactElement[] {
-	return parts.map( ( part, index ) => {
+	const { imageUrl = '' } = options;
+	return nodes.map( ( part, index ) => {
+		if ( 'block' in part ) {
+			const Container = part.block === 'Columns' ? Columns : Column;
+			return (
+				<Container key={ index } { ...part.props }>
+					{ renderParts( part.children, options ) }
+				</Container>
+			);
+		}
 		// The part's class, when its look has one.
 		const className = part.className || undefined;
 		switch ( part.kind ) {
@@ -105,7 +123,7 @@ export function renderParts(
  */
 export function presetContent< Parts extends PartDefinitions >(
 	partDefinitions: Parts,
-	preset: { parts: readonly PartOf< Parts >[] },
+	preset: { parts: readonly NodeOf< PartOf< Parts > >[] },
 	options?: PartOptions
 ): ReactElement[] {
 	return renderParts(

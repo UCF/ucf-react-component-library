@@ -299,7 +299,8 @@ The core defines the shape of each beside the code that reads it:
 `core/hosts/prop-definitions.ts` what prop definitions look like (the functions above are in
 `core/hosts/read-props.ts`); `core/frame/types.ts` the part kinds and the `Preset` type;
 `core/frame/read-parts.ts` `resolveParts()`, which gives the mappers each part's kind and class
-from the component's PARTS, and `findPreset()`. A component's three files hold only its own data.
+from the component's PARTS, at any depth of a tree, and `findPreset()`. Each mapper also maps
+the Columns and Column around parts. A component's three files hold only its own data.
 
 **A list prop holds any number of values from a list** (the Degree List's colleges). Its
 options are fixed, or a function that loads them, for options an API owns and that change
@@ -531,12 +532,14 @@ A content component is one of two shapes:
   under other names. Editors may change, move or remove anything in it.
 - **Presets are data.** Where a frame has several named designs (the Card's story, next step,
   audience, pathway and media cards; the Highlight's statement, key figure, bracket, side rule
-  and centered), they are presets, in one list, `presets.ts`: each is the frame's props plus its parts by kind, and `DEFAULT_PRESET` is
-  the one a new frame starts with. WordPress registers each as a block variation
-  (core/hosts/wordpress/parts-to-blocks.ts maps parts to core blocks), Puck builds each with
-  `withPreset( name )` (core/hosts/puck/parts-to-primitives.ts maps them to primitives), and the stories render them. A new preset
-  is a new entry; tests check each reaches both hosts, names an icon WordPress has, and uses
-  only the frame's own props.
+  and centered), they are presets, in one list, `presets.ts`: each is the frame's props plus its parts, and `DEFAULT_PRESET` is
+  the one a new frame starts with. A preset's parts are a tree: a design that sets parts side by
+  side puts them in Columns and Column (`NodeOf` in core/frame/types.ts), and `content` still
+  takes each part by name, at any depth. WordPress registers each as a block variation
+  (core/hosts/wordpress/parts-to-blocks.ts maps parts to core blocks), Puck builds each
+  with `withPreset( name )` (core/hosts/puck/parts-to-primitives.ts maps them to primitives),
+  and the stories render them. A new preset is a new entry; tests check each reaches both hosts,
+  names an icon WordPress has, and uses only the frame's own props.
 - **Parts are named by class.** Where a part has its own look (the Hero's title, the Highlight's
   statement), the template sets a class on it (`PARTS`, in `parts.ts`) in both hosts: core's
   "Additional CSS class(es)" in WordPress, the primitive's CSS class field in Puck. The frame's
