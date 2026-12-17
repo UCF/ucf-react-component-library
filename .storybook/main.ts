@@ -1,5 +1,6 @@
 /**
- * Storybook: the component catalog. Every `*.stories.tsx` under components/ is a page.
+ * Storybook: the component catalog. Every `*.stories.tsx` under components/ is a page, after
+ * the Welcome page.
  *
  * WHY React from the React-Vite framework rather than wp-scripts: stories render the core
  * component the way any React host does. The WordPress block is checked in WordPress itself.
@@ -15,7 +16,11 @@ const root = path.resolve(
 );
 
 const config: StorybookConfig = {
-	stories: [ '../components/**/*.stories.@(ts|tsx)' ],
+	// WHY Welcome first: the page Storybook opens on (Welcome.stories.tsx says why).
+	stories: [
+		'./Welcome.stories.tsx',
+		'../components/**/*.stories.@(ts|tsx)',
+	],
 	addons: [ '@storybook/addon-a11y', '@storybook/addon-vitest' ],
 	// WHY: serves .storybook/public/ at the root, so the logo and favicon load by name.
 	staticDirs: [ './public' ],

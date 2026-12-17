@@ -10,7 +10,7 @@ This guide has three parts:
    same files, and get it into WordPress.
 
 Before you start, follow "Quick start" in the [README](../README.md) and run
-`npm run storybook`. Open **Content (Server) → Card** to see what you're about to read.
+`npm run storybook`. Open **Content (SSR) → Card** to see what you're about to read.
 
 ---
 
@@ -223,16 +223,14 @@ The rules every component follows:
 Each host gets a short adapter. They're one line each, because the shared code in
 `core/hosts/` reads everything from the Card itself.
 
-| File                                 | What it does                                                                                   |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `wp/block.json`                      | The block's name, title, category and attributes                                               |
-| `wp/index.tsx`                       | Registers the block, with its presets as variations                                            |
-| `wp/edit.tsx`                        | `blockEdit( Card )`: the editor view and sidebar                                               |
-| `wp/save.tsx`                        | `blockSave( Card )`: the HTML WordPress stores                                                 |
-| `puck/config.tsx`                    | `puckConfig( Card )`: the Puck config, plus `withPreset()`                                     |
-| `storybook/Card.stories.tsx`         | **Card/Props:** every setting as a control                                                     |
-| `storybook/Card.presets.stories.tsx` | **Card/Presets:** each design                                                                  |
-| `storybook/Card.checks.stories.tsx`  | **Card/Checks:** what the accessibility checker can't measure, like text contrast over a photo |
+| File                         | What it does                                                                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `wp/block.json`              | The block's name, title, category and attributes                                                                                     |
+| `wp/index.tsx`               | Registers the block, with its presets as variations                                                                                  |
+| `wp/edit.tsx`                | `blockEdit( Card )`: the editor view and sidebar                                                                                     |
+| `wp/save.tsx`                | `blockSave( Card )`: the HTML WordPress stores                                                                                       |
+| `puck/config.tsx`            | `puckConfig( Card )`: the Puck config, plus `withPreset()`                                                                           |
+| `storybook/Card.stories.tsx` | **Card:** every setting as a control, each design, and what the accessibility checker can't measure, like text contrast over a photo |
 
 ### 8. How it's tested: `tests/Card.test.tsx`
 
@@ -284,9 +282,9 @@ ucf.edu and shows them. That can only happen in the browser, so the rules flip:
 | Its React code may  | Turn props into markup, nothing else     | Hold state, run effects, fetch data                      |
 | WordPress block     | `save.tsx` stores the HTML               | `render.php` writes a container; `view.tsx` mounts React |
 | Changing its markup | Breaks saved posts without a deprecation | Free: nothing is saved                                   |
-| Storybook group     | Content (Server)                         | Interactive (Client)                                     |
+| Storybook group     | Content (SSR)                            | Interactive (CSR)                                        |
 
-Open **Interactive (Client) → Degree Finder** in Storybook and try it: choose Bachelors, then
+Open **Interactive (CSR) → Degree Finder** in Storybook and try it: choose Bachelors, then
 type "computer" or "psych".
 
 ```
@@ -504,7 +502,7 @@ Added it to:
 
 You now have the Card's files with placeholders in them: one setting (alignment), two parts (a
 title and a sentence) and one preset. It already passes every check. Find it in Storybook under
-**Content (Server)**.
+**Content (SSR)**.
 
 ### 3. Fill it in, as the Card does
 
