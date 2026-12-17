@@ -99,6 +99,39 @@ export const RowTight: Story = {
 	},
 };
 
+/** A wide Stack: its blocks the wide gap (spacing-60) apart. */
+export const StackWide: Story = {
+	args: { gap: 'wide' },
+	render: twoButtons,
+	play: async ( { canvasElement } ) => {
+		const [ first, second ] = [
+			...canvasElement.querySelectorAll( '.ucf-c-button' ),
+		].map( ( button ) => button.getBoundingClientRect() );
+		const rem = parseFloat(
+			getComputedStyle( document.documentElement ).fontSize
+		);
+		await expect( second!.top - first!.bottom ).toBeCloseTo( 2 * rem, 0 );
+	},
+};
+
+/** A right-aligned Stack: each block as wide as its content, against the right edge. */
+export const StackRight: Story = {
+	args: { justify: 'right' },
+	render: twoButtons,
+	play: async ( { canvasElement } ) => {
+		const content = canvasElement
+			.querySelector( '.ucf-c-column__content' )!
+			.getBoundingClientRect();
+		for ( const button of canvasElement.querySelectorAll(
+			'.ucf-c-button'
+		) ) {
+			const box = button.getBoundingClientRect();
+			await expect( box.right ).toBeCloseTo( content.right, 0 );
+			await expect( box.width ).toBeLessThan( content.width );
+		}
+	},
+};
+
 /** A centered Stack: each block as wide as its content, in the middle of the column. */
 export const StackCentered: Story = {
 	args: { justify: 'center' },

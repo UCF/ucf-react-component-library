@@ -5,8 +5,8 @@
  * Beyond P1: `1:auto` and `bottom`, for a main side with an aside (a call to action's buttons),
  * and `order`.
  * WHY not core Columns' names (a width per column, verticalAlignment): a Columns is laid out on a
- * 12-column grid with five named distributions, not free widths, so every page lines up. In
- * WordPress, editors place core Columns, which the theme styles (docs/architecture.md,
+ * 12-column grid with five named distributions and `1:auto`, not free widths, so every page lines
+ * up. In WordPress, editors place core Columns, which the theme styles (docs/architecture.md,
  * "Primitives").
  */
 import type { PropDefinitions, PropsOf } from '@/core/hosts/prop-definitions';

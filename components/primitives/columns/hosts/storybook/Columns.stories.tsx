@@ -292,3 +292,40 @@ export const Reversed: Story = {
 		);
 	},
 };
+
+/** Bottom: side by side, a shorter column sits at the foot of the taller one. */
+export const Bottom: Story = {
+	args: { valign: 'bottom' },
+	render: ( args ) => (
+		<Columns { ...args }>
+			<Column>
+				<h3>A taller column</h3>
+				<p>
+					Body copy in a column, long enough to wrap onto a second
+					line at most widths, and a third at narrow ones.
+				</p>
+				<p>A second paragraph.</p>
+			</Column>
+			<Column>
+				<Button text="Apply" />
+			</Column>
+		</Columns>
+	),
+	play: async ( { canvasElement } ) => {
+		const rem = parseFloat(
+			getComputedStyle( document.documentElement ).fontSize
+		);
+		const grid = canvasElement.querySelector< HTMLElement >(
+			'.ucf-c-columns__grid'
+		)!;
+		const [ tall, short ] = [ ...grid.children ].map( ( cell ) =>
+			cell.getBoundingClientRect()
+		);
+		if ( grid.getBoundingClientRect().width < 36 * rem ) {
+			await expect( short!.top ).toBeGreaterThanOrEqual( tall!.bottom );
+			return;
+		}
+		await expect( short!.bottom ).toBeCloseTo( tall!.bottom, 0 );
+		await expect( short!.top ).toBeGreaterThan( tall!.top );
+	},
+};
