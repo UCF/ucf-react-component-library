@@ -1,6 +1,6 @@
 /**
  * CONTEXT: the markup contract: WordPress and React render the same HTML, matching the
- * snapshot. Why: components/content/highlight/tests/Highlight.test.tsx.
+ * snapshot. Why: components/content-units/highlight/tests/Highlight.test.tsx.
  */
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';

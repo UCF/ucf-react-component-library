@@ -37,7 +37,7 @@ import { CATEGORY_OF, kindOf } from '../../hosts/wordpress/kind.ts';
 
 // Registers every block, as each plugin's editor script does.
 import.meta.glob(
-	'../../../components/{content,page-structure,live,interactive}/*/hosts/wp/index.tsx',
+	'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/hosts/wp/index.tsx',
 	{
 		eager: true,
 	}
@@ -52,7 +52,7 @@ type BlockJson = {
 };
 
 const blockJsons = import.meta.glob< BlockJson >(
-	'../../../components/{content,page-structure,live,interactive}/*/hosts/wp/block.json',
+	'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/hosts/wp/block.json',
 	{
 		eager: true,
 		import: 'default',
@@ -68,7 +68,7 @@ const examples: Record<
 > = Object.fromEntries(
 	Object.entries(
 		import.meta.glob< Record< string, unknown > >(
-			'../../../components/{content,page-structure,live,interactive}/*/example.json',
+			'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/example.json',
 			{
 				eager: true,
 				import: 'default',
@@ -82,7 +82,7 @@ type Preset = { name: string; props: Record< string, unknown > };
 const presets: Record< string, Preset[] > = Object.fromEntries(
 	Object.entries(
 		import.meta.glob< Preset[] >(
-			'../../../components/{content,page-structure,live,interactive}/*/frame/presets.ts',
+			'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/frame/presets.ts',
 			{
 				eager: true,
 				import: 'PRESETS',
@@ -118,6 +118,7 @@ const blocks = Object.entries( blockJsons ).map( ( [ file, json ] ) => {
 
 test( 'finds every block', () => {
 	expect( blocks.map( ( block ) => block.component ).sort() ).toEqual( [
+		'call-to-action',
 		'card',
 		'degree-finder',
 		'degree-list',

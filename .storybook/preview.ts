@@ -93,9 +93,12 @@ const preview: Preview = {
 		},
 	},
 	// WHY from the environment: the story tests run once per composition (vitest.config.mts).
-	// In Storybook itself it is unset, so stories open on Light.
+	// In Storybook itself it is unset, so stories open on Light, and a story with colors of its
+	// own (the Columns' gold Section) opens on those until the menu picks one.
 	initialGlobals: {
-		composition: import.meta.env.VITE_UCF_COMPOSITION ?? 'light',
+		...( import.meta.env.VITE_UCF_COMPOSITION && {
+			composition: import.meta.env.VITE_UCF_COMPOSITION,
+		} ),
 		width: 'default',
 		// FIX: the story tests' width (.storybook/viewports.mts says why). Unset in Storybook.
 		...( import.meta.env.VITE_UCF_VIEWPORT
@@ -115,18 +118,20 @@ const preview: Preview = {
 		layout: 'fullscreen',
 		// WHY: content, live, interactive, the order the architecture doc explains them in.
 		// Each group says where its components render (docs/architecture.md, "Three kinds of
-		// component"): Content (SSR) and Live (SSR) work without JavaScript; Interactive
-		// (CSR) needs it. Each component's meta also carries an `ssr` or `csr` tag, so the sidebar's
-		// tag filter can show one kind. Page Structure (page-structure/), the content components a
-		// page is built from, follows them; and last Primitives (primitives/), the pieces
-		// components are built from.
+		// component"): Content Units (SSR), Content Layouts (SSR) and Live (SSR) work without
+		// JavaScript; Interactive (CSR) needs it. Each group is named for its bucket
+		// (content-units/, content-layouts/). Each component's meta also carries an `ssr` or `csr`
+		// tag, so the sidebar's tag filter can show one kind. Then Page Structure
+		// (page-structure/), the content components a page is built from; and last Primitives
+		// (primitives/), the pieces components are built from.
 		// Primitives carry `ssr`: they render without JavaScript.
 		// SYNC: .storybook/manager.ts collapses each of these groups.
 		options: {
 			storySort: {
 				order: [
 					'Welcome',
-					'Content (SSR)',
+					'Content Units (SSR)',
+					'Content Layouts (SSR)',
 					'Live (SSR)',
 					'Interactive (CSR)',
 					'Page Structure',

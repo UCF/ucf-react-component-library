@@ -222,7 +222,7 @@ describe( 'component layer', () => {
 	// FIX: `--ucf-c-*` is set only on an element with `ucf-c` or `ucf-c-panel`. A component that
 	// reads it without carrying either class gets unset values and loses its colors silently.
 	// Every component (primitives included) and example folder, as
-	// `components/primitives/button`, `components/content/highlight`, `examples/fixed-card`.
+	// `components/primitives/button`, `components/content-units/highlight`, `examples/fixed-card`.
 	const folders = [
 		...[ ...componentDirs().values() ].map( ( { dir } ) =>
 			path.relative( root, dir )

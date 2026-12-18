@@ -12,7 +12,7 @@ import metadata from './block.json';
 import Edit, { type Attributes } from './edit.tsx';
 import save from './save.tsx';
 
-// UPSTREAM: see the same casts in components/content/highlight/hosts/wp/index.tsx.
+// UPSTREAM: see the same casts in components/content-units/highlight/hosts/wp/index.tsx.
 const blockMetadata = metadata as unknown as BlockConfiguration< Attributes >;
 
 registerBlockType< Attributes >( blockMetadata, {

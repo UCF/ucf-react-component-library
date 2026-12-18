@@ -39,14 +39,18 @@ export const KINDS = [ 'content', 'live', 'interactive', 'primitive' ];
 
 // Each kind's bucket under components/. SYNC: BUCKETS in scripts/plugins.cjs.
 const BUCKET_OF = {
-	content: 'content',
+	content: 'content-units',
 	live: 'live',
 	interactive: 'interactive',
 	primitive: 'primitives',
 };
-// WHY page-structure too: it holds content components (the Section, Hero, Section Nav) by
-// role, not kind; a new name must not repeat one there either.
-const BUCKETS = [ ...Object.values( BUCKET_OF ), 'page-structure' ];
+// WHY content-layouts and page-structure too: they hold content components by role (the Call
+// to Action, the Section); a new name must not repeat one there either.
+const BUCKETS = [
+	...Object.values( BUCKET_OF ),
+	'content-layouts',
+	'page-structure',
+];
 
 // WHY: `ucf-c-panel` is the component layer's panel class (docs/architecture.md).
 const RESERVED = new Set( [ 'panel' ] );
@@ -288,7 +292,7 @@ function addPuckConfig( source, file, n ) {
 }
 
 // ── Templates ────────────────────────────────────────────────────────────────────────────
-// SYNC: modeled on components/content/card (content), components/live/event-list (live),
+// SYNC: modeled on components/content-units/card (content), components/live/event-list (live),
 // components/interactive/degree-finder (interactive) and components/primitives/button
 // (primitive). When a convention changes there,
 // change it here too.
@@ -527,7 +531,7 @@ import '../../style.css';
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Content (SSR)/${ n.title }',
+	title: 'Content Units (SSR)/${ n.title }',
 	tags: [ 'ssr' ],
 	component: ${ n.Name },
 	// WHY the defaults: what a new ${ n.title } starts with in WordPress and Puck.
@@ -544,8 +548,7 @@ export const Standard: Story = { args: { preset: 'standard', sample: true } };
 `,
 		[ `tests/${ n.Name }.test.tsx` ]: `/**
  * The markup contract: WordPress's serializer and React DOM's produce the same HTML, and it
- * matches the committed snapshot. See components/content/highlight/tests/Highlight.test.tsx for
- * why.
+ * matches the committed snapshot. Why: components/content-units/highlight/tests/Highlight.test.tsx.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -806,7 +809,7 @@ import { registerBlockType, type BlockConfiguration } from '@wordpress/blocks';
 import metadata from './block.json';
 import Edit, { type Attributes } from './edit.tsx';
 
-// UPSTREAM: see the same cast in components/content/highlight/hosts/wp/index.tsx.
+// UPSTREAM: see the same cast in components/content-units/highlight/hosts/wp/index.tsx.
 const blockMetadata = metadata as unknown as BlockConfiguration< Attributes >;
 
 registerBlockType< Attributes >( blockMetadata, {

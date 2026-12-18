@@ -19,7 +19,7 @@ it( 'finds the frames’ parts and presets', () => {
 	expect( files.length ).toBeGreaterThan( 0 );
 } );
 
-// `../../../components/content/card/index.ts` → `card`.
+// `../../../components/content-units/card/index.ts` → `card`.
 const componentOf = ( file: string ) => file.split( '/' )[ 5 ] ?? file;
 
 // `degree-finder` → `DegreeFinder` and `DEGREE_FINDER`.

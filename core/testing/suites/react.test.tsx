@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { SAMPLE as IMAGE_SAMPLE } from '@/components/primitives/image/props';
-import { Card as CardWithPresets } from '@/components/content/card/index';
+import { Card as CardWithPresets } from '@/components/content-units/card/index';
 import Button from '@/components/primitives/button/Button';
 import { presetContent, renderParts } from '../../frame/index.ts';
 import { partsIn } from '../../frame/read-parts.ts';
@@ -27,7 +27,7 @@ const entries = import.meta.glob< Entry >( '../../../components/*/*/index.ts', {
 	eager: true,
 } );
 
-// `../../../components/content/card/index.ts` → `card`.
+// `../../../components/content-units/card/index.ts` → `card`.
 const componentOf = ( file: string ) => file.split( '/' )[ 5 ] ?? file;
 const pascal = ( name: string ) =>
 	name.replace( /(^|-)(\w)/g, ( _, __, letter: string ) =>

@@ -10,7 +10,7 @@ This guide has three parts:
    same files, and get it into WordPress.
 
 Before you start, follow "Quick start" in the [README](../README.md) and run
-`npm run storybook`. Open **Content (SSR) → Card** to see what you're about to read.
+`npm run storybook`. Open **Content Units (SSR) → Card** to see what you're about to read.
 
 ---
 
@@ -22,7 +22,7 @@ a pathway card. One component covers all of them, as five **presets** (starting 
 Everything about it is in one folder:
 
 ```
-components/content/card/
+components/content-units/card/
   props.ts                 the settings an editor can change
   frame/parts.ts           the pieces of content that go inside
   frame/presets.ts         its five designs
@@ -282,7 +282,7 @@ ucf.edu and shows them. That can only happen in the browser, so the rules flip:
 | Its React code may  | Turn props into markup, nothing else     | Hold state, run effects, fetch data                      |
 | WordPress block     | `save.tsx` stores the HTML               | `render.php` writes a container; `view.tsx` mounts React |
 | Changing its markup | Breaks saved posts without a deprecation | Free: nothing is saved                                   |
-| Storybook group     | Content (SSR)                            | Interactive (CSR)                                        |
+| Storybook group     | Content Units (SSR)                      | Interactive (CSR)                                        |
 
 Open **Interactive (CSR) → Degree Finder** in Storybook and try it: choose Bachelors, then
 type "computer" or "psych".
@@ -491,7 +491,7 @@ npm run new:component -- my-component --kind content --plugin ucf-content
 `ucf-degrees` for degree blocks. You'll see:
 
 ```
-Created components/content/my-component/ (13 files).
+Created components/content-units/my-component/ (13 files).
 Added it to:
   package.json
   core/testing/suites/parity.test.tsx
@@ -502,7 +502,7 @@ Added it to:
 
 You now have the Card's files with placeholders in them: one setting (alignment), two parts (a
 title and a sentence) and one preset. It already passes every check. Find it in Storybook under
-**Content (SSR)**.
+**Content Units (SSR)**.
 
 ### 3. Fill it in, as the Card does
 

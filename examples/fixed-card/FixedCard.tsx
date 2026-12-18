@@ -1,9 +1,8 @@
 /**
  * CONTEXT: an example, not shipped: the Card as a *fixed* component, kept to show that shape
  * beside the frames (docs/architecture.md, "Frames"). The shipped Card is a frame
- * (components/content/card). This one owns its parts as fields: one linked card with an image, a
- * meta
- * line, a title and a sentence. Every host renders this one file.
+ * (components/content-units/card). This one owns its parts as fields: one linked card with an
+ * image, a meta line, a title and a sentence. Every host renders this one file.
  *
  * Not in Storybook, the npm package, a plugin or the Puck demo; its tests keep it working.
  * Its block.json and adapters show a fixed component's, though nothing registers them.

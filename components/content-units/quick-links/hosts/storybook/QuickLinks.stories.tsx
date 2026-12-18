@@ -35,7 +35,7 @@ const TILES: Tile[] = [
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Content (SSR)/Quick Links',
+	title: 'Content Units (SSR)/Quick Links',
 	tags: [ 'ssr' ],
 	component: QuickLinks,
 	args: { ...defaultsIn( PROPS, 'puck' ), tiles: TILES },

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ucf-content/call-to-action",
+	"title": "Call to Action",
+	"category": "ucf-content",
+	"description": "Asks for the action the page exists for, its text beside its buttons. Place it in a Section, usually the page's one Bold Gold Section.",
+	"keywords": [ "call to action", "cta", "apply" ],
+	"textdomain": "ucf-content",
+	"attributes": {},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.tsx",
+	"style": "file:./style-index.css"
+}

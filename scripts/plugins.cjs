@@ -24,7 +24,8 @@ const root = path.dirname( __dirname );
  */
 const BUCKETS = [
 	'primitives',
-	'content',
+	'content-units',
+	'content-layouts',
 	'page-structure',
 	'live',
 	'interactive',

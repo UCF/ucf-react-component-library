@@ -19,8 +19,12 @@ import '../components/primitives/paragraph/style.css';
 
 const GROUPS = [
 	[
-		'Content (SSR)',
+		'Content Units (SSR)',
 		'Blocks editors fill in. Saved as HTML; no JavaScript.',
+	],
+	[
+		'Content Layouts (SSR)',
+		'Ready-made sections to start a page from, placed in a Section.',
 	],
 	[
 		'Live (SSR)',

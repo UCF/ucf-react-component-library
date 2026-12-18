@@ -5,7 +5,8 @@
 		"hero",
 		"card",
 		"section-nav",
-		"quick-links"
+		"quick-links",
+		"call-to-action"
 	],
 	"release": {
 		"repo": "UCF/ucf-content-blocks-plugin",

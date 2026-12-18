@@ -55,7 +55,7 @@ shows is something an author typed or chose.
   block deprecation.
 - **When something fails:** nothing can, since there is nothing to fetch.
 
-How we build them is already settled: in this library, under `components/content/`, built with
+How we build them is already settled: in this library, under `components/content-units/`, built with
 `frame()`, shipped to WordPress as static blocks and to React sites as the npm package (see
 [architecture.md](architecture.md)). The static blocks on degree pages are this bucket, built in
 their own process. On a React site, a content component only keeps its promise if the site sends

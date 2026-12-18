@@ -23,7 +23,7 @@ const COPIED = [
 	'core/testing/suites/parity.test.tsx',
 	'core/testing/suites/blocks.test.tsx',
 	'core/testing/suites/puck.test.tsx',
-	'components/content/highlight/index.ts',
+	'components/content-units/highlight/index.ts',
 ];
 
 let root;
@@ -101,17 +101,17 @@ describe( 'planComponent', () => {
 		const files = [ ...plan().keys() ];
 		expect( files ).toEqual(
 			expect.arrayContaining( [
-				'components/content/pull-quote/PullQuote.tsx',
-				'components/content/pull-quote/tests/PullQuote.test.tsx',
-				'components/content/pull-quote/hosts/storybook/PullQuote.stories.tsx',
-				'components/content/pull-quote/props.ts',
-				'components/content/pull-quote/frame/parts.ts',
-				'components/content/pull-quote/frame/presets.ts',
-				'components/content/pull-quote/hosts/wp/save.tsx',
+				'components/content-units/pull-quote/PullQuote.tsx',
+				'components/content-units/pull-quote/tests/PullQuote.test.tsx',
+				'components/content-units/pull-quote/hosts/storybook/PullQuote.stories.tsx',
+				'components/content-units/pull-quote/props.ts',
+				'components/content-units/pull-quote/frame/parts.ts',
+				'components/content-units/pull-quote/frame/presets.ts',
+				'components/content-units/pull-quote/hosts/wp/save.tsx',
 			] )
 		);
 		expect( files ).not.toContain(
-			'components/content/pull-quote/hosts/wp/render.php'
+			'components/content-units/pull-quote/hosts/wp/render.php'
 		);
 	} );
 
@@ -169,7 +169,9 @@ describe( 'planComponent', () => {
 
 	test( 'names the block after its plugin', () => {
 		const block = JSON.parse(
-			plan().get( 'components/content/pull-quote/hosts/wp/block.json' )
+			plan().get(
+				'components/content-units/pull-quote/hosts/wp/block.json'
+			)
 		);
 		expect( block.name ).toBe( 'ucf-content/pull-quote' );
 		expect( block.textdomain ).toBe( 'ucf-content' );
@@ -269,10 +271,10 @@ describe( 'planComponent', () => {
 
 		const exports = JSON.parse( read( 'package.json' ) ).exports;
 		expect( exports[ './pull-quote' ].default ).toBe(
-			'./dist/components/content/pull-quote/index.js'
+			'./dist/components/content-units/pull-quote/index.js'
 		);
 		expect( exports[ './pull-quote/puck' ].default ).toBe(
-			'./dist/components/content/pull-quote/hosts/puck/config.js'
+			'./dist/components/content-units/pull-quote/hosts/puck/config.js'
 		);
 		// A content component's sample is its presets.
 		expect( exports[ './pull-quote/example.json' ] ).toBeUndefined();
@@ -304,7 +306,7 @@ describe( 'planComponent', () => {
 
 		const puck = read( 'core/testing/suites/puck.test.tsx' );
 		expect( puck ).toContain(
-			"import pullQuote from '@/components/content/pull-quote/hosts/puck/config';"
+			"import pullQuote from '@/components/content-units/pull-quote/hosts/puck/config';"
 		);
 		expect( puck ).toContain( "'Pull Quote': pullQuote," );
 		expect( puck ).toContain(

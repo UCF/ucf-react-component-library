@@ -28,7 +28,7 @@ import { blockAttributes } from '../../hosts/wordpress/props-to-attributes.ts';
 import { kindOf } from '../../hosts/wordpress/kind.ts';
 
 import.meta.glob(
-	'../../../components/{content,page-structure,live,interactive}/*/hosts/wp/index.tsx',
+	'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/hosts/wp/index.tsx',
 	{
 		eager: true,
 	}
@@ -43,7 +43,7 @@ type BlockJson = {
 };
 
 const blockJsons = import.meta.glob< BlockJson >(
-	'../../../components/{content,page-structure,live,interactive}/*/hosts/wp/block.json',
+	'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/hosts/wp/block.json',
 	{
 		eager: true,
 		import: 'default',
@@ -56,13 +56,13 @@ type AnyPuckConfig = Omit<
 > & { fields: Record< string, PuckField > };
 
 const puckConfigs = import.meta.glob< AnyPuckConfig >(
-	'../../../components/{content,page-structure,live,interactive}/*/hosts/puck/config.tsx',
+	'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/hosts/puck/config.tsx',
 	{
 		eager: true,
 		import: 'default',
 	}
 );
-// `../../../components/content/highlight/hosts/wp/block.json` → `highlight`.
+// `../../../components/content-units/highlight/hosts/wp/block.json` → `highlight`.
 const componentOf = ( file: string ) => file.split( '/' )[ 5 ] ?? file;
 
 /**
@@ -82,7 +82,7 @@ const fileOf = < T, >( glob: Record< string, T >, component: string ) =>
 const examples: Record< string, Record< string, string > > = Object.fromEntries(
 	Object.entries(
 		import.meta.glob< Record< string, string > >(
-			'../../../components/{content,page-structure,live,interactive}/*/example.json',
+			'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/example.json',
 			{
 				eager: true,
 				import: 'default',
@@ -97,7 +97,7 @@ const examples: Record< string, Record< string, string > > = Object.fromEntries(
 const propsByComponent: Record< string, PropDefinitions > = Object.fromEntries(
 	Object.entries(
 		import.meta.glob< PropDefinitions >(
-			'../../../components/{content,page-structure,live,interactive}/*/props.ts',
+			'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/props.ts',
 			{
 				eager: true,
 				import: 'PROPS',
@@ -111,7 +111,7 @@ const defaultPresets: Record< string, { props: Record< string, unknown > } > =
 	Object.fromEntries(
 		Object.entries(
 			import.meta.glob< { props: Record< string, unknown > } >(
-				'../../../components/{content,page-structure,live,interactive}/*/frame/presets.ts',
+				'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/frame/presets.ts',
 				{ eager: true, import: 'DEFAULT_PRESET' }
 			)
 		).map( ( [ file, preset ] ) => [ componentOf( file ), preset ] )
@@ -161,7 +161,7 @@ const puckOnly = ( component: string ) =>
 // Every component: each folder with a core the package exports.
 const components = Object.keys(
 	import.meta.glob(
-		'../../../components/{content,page-structure,live,interactive}/*/index.ts'
+		'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/index.ts'
 	)
 )
 	.map( componentOf )
@@ -174,7 +174,7 @@ const withStories = [
 	...new Set(
 		Object.keys(
 			import.meta.glob(
-				'../../../components/{content,page-structure,live,interactive}/*/hosts/storybook/*.stories.tsx'
+				'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/hosts/storybook/*.stories.tsx'
 			)
 		).map( componentOf )
 	),
@@ -182,6 +182,7 @@ const withStories = [
 
 test( 'finds every component', () => {
 	expect( components ).toEqual( [
+		'call-to-action',
 		'card',
 		'degree-finder',
 		'degree-list',
@@ -265,18 +266,18 @@ test( 'every component has a WordPress block', () => {
 	expect( withBlock ).toEqual( components );
 } );
 
-// WHY: the bucket is the kind, except `page-structure`, content components grouped by role
+// WHY: the bucket is the kind, except the three that hold content components, each a role
 // (docs/architecture.md, "A component's folder"). A content block
 // saves its markup; a live one is written whole by render.php; an interactive one is a
 // render.php container the browser builds (core/hosts/wordpress/kind.ts). A component in the wrong
 // bucket would be built, documented and scaffolded as another kind.
 // Each component's core and block entry, as text, to read their imports.
 const coreSources = import.meta.glob< string >(
-	'../../../components/{content,page-structure,live,interactive}/*/*.tsx',
+	'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/*.tsx',
 	{ eager: true, query: '?raw', import: 'default' }
 );
 const blockEntrySources = import.meta.glob< string >(
-	'../../../components/{content,page-structure,live,interactive}/*/hosts/wp/index.tsx',
+	'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/hosts/wp/index.tsx',
 	{ eager: true, query: '?raw', import: 'default' }
 );
 
@@ -304,6 +305,13 @@ test( 'every block imports the styles of the primitives its core uses', () => {
 	expect( [ ...missing ] ).toEqual( [] );
 } );
 
+/** The buckets that hold content components, each a role. SYNC: scripts/plugins.cjs. */
+const CONTENT_BUCKETS = new Set( [
+	'content-units',
+	'content-layouts',
+	'page-structure',
+] );
+
 test( 'every component sits in the bucket for its kind', () => {
 	const misplaced = Object.entries( blockJsons )
 		.map( ( [ file, json ] ) => ( {
@@ -313,7 +321,8 @@ test( 'every component sits in the bucket for its kind', () => {
 		} ) )
 		.filter(
 			( { bucket, kind } ) =>
-				( bucket === 'page-structure' ? 'content' : bucket ) !== kind
+				( CONTENT_BUCKETS.has( bucket ?? '' ) ? 'content' : bucket ) !==
+				kind
 		);
 	expect( misplaced ).toEqual( [] );
 } );

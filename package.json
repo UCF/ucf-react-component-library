@@ -16,12 +16,12 @@
 			"default": "./dist/core/frame/index.js"
 		},
 		"./highlight": {
-			"types": "./dist/components/content/highlight/index.d.ts",
-			"default": "./dist/components/content/highlight/index.js"
+			"types": "./dist/components/content-units/highlight/index.d.ts",
+			"default": "./dist/components/content-units/highlight/index.js"
 		},
 		"./highlight/puck": {
-			"types": "./dist/components/content/highlight/hosts/puck/config.d.ts",
-			"default": "./dist/components/content/highlight/hosts/puck/config.js"
+			"types": "./dist/components/content-units/highlight/hosts/puck/config.d.ts",
+			"default": "./dist/components/content-units/highlight/hosts/puck/config.js"
 		},
 		"./section": {
 			"types": "./dist/components/page-structure/section/index.d.ts",
@@ -64,12 +64,12 @@
 			"default": "./dist/components/primitives/image/hosts/puck/config.js"
 		},
 		"./card": {
-			"types": "./dist/components/content/card/index.d.ts",
-			"default": "./dist/components/content/card/index.js"
+			"types": "./dist/components/content-units/card/index.d.ts",
+			"default": "./dist/components/content-units/card/index.js"
 		},
 		"./card/puck": {
-			"types": "./dist/components/content/card/hosts/puck/config.d.ts",
-			"default": "./dist/components/content/card/hosts/puck/config.js"
+			"types": "./dist/components/content-units/card/hosts/puck/config.d.ts",
+			"default": "./dist/components/content-units/card/hosts/puck/config.js"
 		},
 		"./primitives/heading": {
 			"types": "./dist/components/primitives/heading/index.d.ts",
@@ -192,12 +192,20 @@
 			"default": "./dist/components/primitives/accordion-item/hosts/puck/config.js"
 		},
 		"./quick-links": {
-			"types": "./dist/components/content/quick-links/index.d.ts",
-			"default": "./dist/components/content/quick-links/index.js"
+			"types": "./dist/components/content-units/quick-links/index.d.ts",
+			"default": "./dist/components/content-units/quick-links/index.js"
 		},
 		"./quick-links/puck": {
-			"types": "./dist/components/content/quick-links/hosts/puck/config.d.ts",
-			"default": "./dist/components/content/quick-links/hosts/puck/config.js"
+			"types": "./dist/components/content-units/quick-links/hosts/puck/config.d.ts",
+			"default": "./dist/components/content-units/quick-links/hosts/puck/config.js"
+		},
+		"./call-to-action": {
+			"types": "./dist/components/content-layouts/call-to-action/index.d.ts",
+			"default": "./dist/components/content-layouts/call-to-action/index.js"
+		},
+		"./call-to-action/puck": {
+			"types": "./dist/components/content-layouts/call-to-action/hosts/puck/config.d.ts",
+			"default": "./dist/components/content-layouts/call-to-action/hosts/puck/config.js"
 		}
 	},
 	"files": [
