@@ -10,7 +10,8 @@ import { describe, expect, it } from 'vitest';
 
 import { SAMPLE as IMAGE_SAMPLE } from '@/components/primitives/image/props';
 import { Card as CardWithPresets } from '@/components/content/card/index';
-import { presetContent } from '../../frame/index.ts';
+import Button from '@/components/primitives/button/Button';
+import { presetContent, renderParts } from '../../frame/index.ts';
 import type { PartDefinitions } from '../../frame/types.ts';
 
 type Entry = Record< string, unknown >;
@@ -261,6 +262,31 @@ describe.each( wrapped )( '%s with a preset', ( _, Component ) => {
 			'<p>Plain</p>'
 		);
 	} );
+} );
+
+// WHY: WordPress and Puck draw an outline button as the Outline style; React must too.
+it( 'renders an outline button part as the Button’s outline variant', () => {
+	const button = ( outline: boolean ) =>
+		renderToStaticMarkup(
+			<>
+				{ renderParts( [
+					{
+						part: 'action',
+						kind: 'button',
+						className: '',
+						text: 'Go',
+						url: '/',
+						outline,
+					},
+				] ) }
+			</>
+		);
+	expect( button( true ) ).toBe(
+		renderToStaticMarkup( <Button text="Go" url="/" variant="outline" /> )
+	);
+	expect( button( false ) ).toBe(
+		renderToStaticMarkup( <Button text="Go" url="/" /> )
+	);
 } );
 
 // The props' types follow the presets (checked by `npm run typecheck`, not at run time).

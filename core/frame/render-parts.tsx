@@ -83,6 +83,7 @@ export function renderParts(
 						key={ index }
 						text={ part.text }
 						url={ part.url }
+						variant={ part.outline ? 'outline' : undefined }
 						className={ className }
 					/>
 				);
