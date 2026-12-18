@@ -7,7 +7,7 @@ import { registerBlockType, type BlockConfiguration } from '@wordpress/blocks';
 import metadata from './block.json';
 import Edit, { type Attributes } from './edit.tsx';
 
-// UPSTREAM: see the same cast in components/content/highlight/hosts/wp/index.tsx.
+// UPSTREAM: see the same cast in components/content-units/highlight/hosts/wp/index.tsx.
 const blockMetadata = metadata as unknown as BlockConfiguration< Attributes >;
 
 // WHY icons here, not in block.json: block.json takes only a Dashicon name, and WordPress's own

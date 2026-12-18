@@ -20,7 +20,7 @@ import type { PropDefinitions } from '../../hosts/prop-definitions.ts';
 
 type Preset = PresetOf< Record< string, unknown >, unknown >;
 
-// `../../../components/content/card/frame/presets.ts` → `card`.
+// `../../../components/content-units/card/frame/presets.ts` → `card`.
 const componentOf = ( file: string ) => file.split( '/' )[ 5 ] ?? file;
 
 const byComponent = < T, >( modules: Record< string, T > ) =>
@@ -33,24 +33,24 @@ const byComponent = < T, >( modules: Record< string, T > ) =>
 
 const presetFiles = byComponent(
 	import.meta.glob< { PRESETS: Preset[]; DEFAULT_PRESET: Preset } >(
-		'../../../components/{content,page-structure,layouts,live,interactive}/*/frame/presets.ts',
+		'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/frame/presets.ts',
 		{ eager: true }
 	)
 );
 // WHY eager: importing each block's index.tsx registers it, with its presets as variations.
 import.meta.glob(
-	'../../../components/{content,page-structure,layouts,live,interactive}/*/hosts/wp/index.tsx',
+	'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/hosts/wp/index.tsx',
 	{ eager: true }
 );
 const blockJsons = byComponent(
 	import.meta.glob< { name: string; title: string } >(
-		'../../../components/{content,page-structure,layouts,live,interactive}/*/hosts/wp/block.json',
+		'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/hosts/wp/block.json',
 		{ eager: true, import: 'default' }
 	)
 );
 const partFiles = byComponent(
 	import.meta.glob< PartDefinitions >(
-		'../../../components/{content,page-structure,layouts,live,interactive}/*/frame/parts.ts',
+		'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/frame/parts.ts',
 		{ eager: true, import: 'PARTS' }
 	)
 );
@@ -84,7 +84,7 @@ const asBlocks = ( template: BlockTemplate ): Block[] =>
 
 const definitions = byComponent(
 	import.meta.glob< PropDefinitions >(
-		'../../../components/{content,page-structure,layouts,live,interactive}/*/props.ts',
+		'../../../components/{content-units,content-layouts,page-structure,live,interactive}/*/props.ts',
 		{
 			eager: true,
 			import: 'PROPS',

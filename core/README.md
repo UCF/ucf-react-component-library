@@ -144,7 +144,7 @@ suites are the exception; they find every component by searching `components/`.
 The Card's **Look** prop (`variant`: plain, boxed or ruled), from where you write it to every place
 it shows up.
 
-**Step 2. You describe it** in `components/content/card/props.ts`:
+**Step 2. You describe it** in `components/content-units/card/props.ts`:
 
 ```ts
 variant: {
@@ -174,7 +174,7 @@ returns the `Card` a React site imports, with `Card.port` attached. Every builde
 the port, which is why the Card's own WordPress files are one line each:
 
 ```ts
-// components/content/card/hosts/wp/edit.tsx
+// components/content-units/card/hosts/wp/edit.tsx
 export default blockEdit( Card );
 ```
 

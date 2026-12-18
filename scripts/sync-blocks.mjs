@@ -60,9 +60,9 @@ export function syncAttributes( json, attributes ) {
  */
 function components( root ) {
 	return [
-		'content',
+		'content-units',
+		'content-layouts',
 		'page-structure',
-		'layouts',
 		'live',
 		'interactive',
 	].flatMap( ( bucket ) => {

@@ -1,7 +1,6 @@
 /**
  * The markup contract: WordPress's serializer and React DOM's produce the same HTML, and it
- * matches the committed snapshot. See components/content/highlight/tests/Highlight.test.tsx for
- * why.
+ * matches the committed snapshot. Why: components/content-units/highlight/tests/Highlight.test.tsx.
  */
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';

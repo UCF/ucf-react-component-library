@@ -3,11 +3,9 @@
  */
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import '@/components/page-structure/section/style.css';
 import '@/components/primitives/column/style.css';
 import '@/components/primitives/columns/style.css';
 import { resolveParts } from '@/core/frame/read-parts';
-import type { Composition } from '@/core/design/compositions';
 import { defaultsIn } from '@/core/hosts/read-props';
 import { argTypesOf } from '@/core/hosts/storybook/props-to-controls';
 import { renderParts } from '@/core/hosts/storybook/parts-to-samples';
@@ -25,16 +23,8 @@ const meta = {
 	// WHY the defaults: what a new Call to Action starts with in WordPress and Puck.
 	args: defaultsIn( PROPS, 'puck' ),
 	argTypes: argTypesOf( PROPS ),
-	// WHY section: false: the Call to Action is a band, so the preview doesn't wrap it in one.
-	parameters: { section: false },
-	// WHY gold unless the toolbar picks another: gold is its own composition.
-	render: ( args, { globals } ) => (
-		<CallToAction
-			{ ...args }
-			{ ...( globals.composition && {
-				composition: globals.composition as Composition,
-			} ) }
-		>
+	render: ( args ) => (
+		<CallToAction { ...args }>
 			{ renderParts( resolveParts( PARTS, DEFAULT_PRESET.parts ) ) }
 		</CallToAction>
 	),

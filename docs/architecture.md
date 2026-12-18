@@ -147,7 +147,7 @@ One name per component, spelled the same way in every layer:
 
 | Layer   | Form                         | Example                                 |
 | ------- | ---------------------------- | --------------------------------------- |
-| Folder  | kebab-case, in its bucket    | `components/content/highlight`          |
+| Folder  | kebab-case, in its bucket    | `components/content-units/highlight`    |
 | React   | PascalCase                   | `Highlight`                             |
 | CSS     | `ucf-c-{name}`, BEM below it | `ucf-c-highlight__detail`               |
 | Block   | `{plugin}/{name}`            | `ucf-content/highlight`                 |
@@ -200,17 +200,18 @@ components/{bucket}/{name}/
 ```
 
 **Components sit in a bucket by role:** `components/primitives/` (the pieces: no block of their
-own), `components/content/` (placed by editors, saved as HTML), `components/page-structure/`
-(the Section, the Hero and the Section Nav), `components/layouts/` (the Call to Action),
-`components/live/` (placed by editors, fetched and written by the server) and
-`components/interactive/` (placed by editors, built in the browser). The bucket is the kind, so
-the folder says which rules apply (save.tsx or render.php, presets or a client);
-`page-structure/` holds content components, grouped apart because a page is built from them
-rather than filled with them; `layouts/` holds content components too, ready-made bands: the
-Section's band with a designed arrangement inside to start from. core/testing/suites/parity.test.tsx
-fails when a component sits in the wrong one. WHY the bucket is left out of every name (block
-names, `@ucf/components/{name}`, plugin.json): a component that changes kind moves folder
-without breaking a site. Names are unique across buckets; scripts/plugins.cjs
+own), `components/content-units/` (placed by editors, saved as HTML),
+`components/content-layouts/` (the Call to Action), `components/page-structure/` (the Section,
+the Hero and the Section Nav), `components/live/` (placed by editors, fetched and written by the
+server) and `components/interactive/` (placed by editors, built in the browser). The bucket is
+the kind, so the folder says which rules apply (save.tsx or render.php, presets or a client);
+three buckets hold content components, each a role: `content-units/` are placed among other
+content, `content-layouts/` are ready-made sections, a designed arrangement an editor places in
+a Section to start from (the band is the Section's), and `page-structure/` is what a page is
+built from rather than filled with. core/testing/suites/parity.test.tsx fails when a component
+sits in the wrong one. WHY the bucket is left out of every name (block names,
+`@ucf/components/{name}`, plugin.json): a component that changes kind moves folder without
+breaking a site. Names are unique across buckets; scripts/plugins.cjs
 (`componentDirs()`) finds a component by name and fails on a duplicate.
 
 WHY one `hosts/` folder: the top level then holds what the component _is_ (markup,
@@ -222,7 +223,7 @@ file named `style.css` the block's front-end stylesheet; any other name becomes 
 **A component's `hosts/` mirrors `core/hosts/`.** Each of its folders holds the
 component's own half (its block, its Puck config, its stories); the matching folder in
 `core/hosts/` holds the half every component shares. Something about WordPress is in one of the
-two: `components/content/card/hosts/wp/` for the Card, `core/hosts/wordpress/` for every
+two: `components/content-units/card/hosts/wp/` for the Card, `core/hosts/wordpress/` for every
 component.
 
 **Imports that leave a component's folder start from the repo root, `@/`.** So
@@ -449,7 +450,7 @@ Interactivity API in WordPress), per "Three kinds of component".
 ## Primitives
 
 **Core blocks are for content editors. The markup a component owns is built from our own
-primitives**, in `components/primitives/`, the bucket beside `content/` and `interactive/`. A frame's open content area is editor
+primitives**, in `components/primitives/`, the bucket beside `content-units/` and `interactive/`. A frame's open content area is editor
 content, so in WordPress it holds core blocks (see "Frames").
 
 | Who                                 | In WordPress                    | In Puck and Next |
@@ -597,6 +598,7 @@ frame while WordPress's picker is in it). A block's own edit.tsx passes its extr
 empty `PRESETS` and a `DEFAULT_PRESET` outside it: what a new one starts with, and no variations
 or Design picker. The Call to Action's is a tree: its text in one Column, its buttons beside it,
 which WordPress inserts as core Columns and Puck's `withTemplate()` as the Columns primitive.
+It draws no band: an editor places it in a Section, usually the page's one gold band.
 
 The rules that keep frame() small: an area is a name, a class and its children, nothing more; the
 port is plain data plus `Frame`; frame() takes no per-component options (a need one component

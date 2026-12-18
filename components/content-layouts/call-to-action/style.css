@@ -1,0 +1,9 @@
+/*
+ * The Call to Action's styles, for every host. The band is the Section it is placed in; the
+ * columns and buttons are the primitives'.
+ * The root carries `ucf-c`: it sits on the section, so its colors are the section's roles.
+ * UPSTREAM: wp-scripts only emits a front-end stylesheet for a file named `style.css`.
+ */
+.ucf-c-call-to-action .ucf-c-call-to-action__content > * {
+	margin-block: 0;
+}

@@ -22,7 +22,7 @@ a pathway card. One component covers all of them, as five **presets** (starting 
 Everything about it is in one folder:
 
 ```
-components/content/card/
+components/content-units/card/
   props.ts                 the settings an editor can change
   frame/parts.ts           the pieces of content that go inside
   frame/presets.ts         its five designs
@@ -491,7 +491,7 @@ npm run new:component -- my-component --kind content --plugin ucf-content
 `ucf-degrees` for degree blocks. You'll see:
 
 ```
-Created components/content/my-component/ (13 files).
+Created components/content-units/my-component/ (13 files).
 Added it to:
   package.json
   core/testing/suites/parity.test.tsx

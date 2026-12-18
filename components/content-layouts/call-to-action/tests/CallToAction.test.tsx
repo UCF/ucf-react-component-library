@@ -28,13 +28,6 @@ const WP_WRAPPER = { className: 'wp-block-ucf-content-call-to-action' };
 
 const cases: Record< string, CallToActionProps > = {
 	defaults: {},
-	'dark, constrained, cozy': {
-		composition: 'dark',
-		width: 'constrained',
-		spacing: 'cozy',
-	},
-	// Puck's HTML anchor field.
-	'with an anchor': { anchor: 'apply' },
 };
 
 /**
@@ -65,12 +58,12 @@ describe( 'CallToAction', () => {
 		} );
 	}
 
-	// SPEC: the one gold band on a page.
-	it( 'is a gold Section band, marked as a Call to Action', () => {
+	// WHY: it is placed in a Section, so it draws no band and takes the Section's roles.
+	it( 'sits on the section it is placed in, with no band of its own', () => {
 		const html = renderToStaticMarkup( <CallToAction /> );
-		expect( html ).toMatch(
-			/^<section class="ucf-c-call-to-action ucf-section ucf-composition-gold"/
-		);
+		expect( html ).toMatch( /^<div class="ucf-c ucf-c-call-to-action">/ );
+		expect( html ).not.toContain( 'ucf-section' );
+		expect( html ).not.toContain( 'ucf-composition-' );
 	} );
 
 	// WHY: WordPress and Puck each edit the content through their own element. If the markup
@@ -165,7 +158,7 @@ describe( 'what a new Call to Action starts with', () => {
 		).toEqual( [] );
 	} );
 
-	it( 'in WordPress’s inserter: a preview with its text, on gold', () => {
+	it( 'in WordPress’s inserter: a preview with its text', () => {
 		const example = blockSettings( CallToAction ).example as {
 			attributes: object;
 		};

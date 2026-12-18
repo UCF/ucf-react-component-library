@@ -1,8 +1,7 @@
 /**
  * The Card's markup contract: WordPress's serializer and React DOM's give the same HTML, and it
- * matches the snapshot. See components/content/highlight/tests/Highlight.test.tsx for why. Then
- * the rules that
- * make the card accessible, which a snapshot alone wouldn't explain if one broke.
+ * matches the snapshot. Why: components/content-units/highlight/tests/Highlight.test.tsx. Then
+ * the rules that make the card accessible, which a snapshot alone wouldn't explain if one broke.
  */
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';

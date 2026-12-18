@@ -16,8 +16,8 @@ import type { ComponentConfig } from '@puckeditor/core';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import callToAction from '@/components/layouts/call-to-action/hosts/puck/config';
-import quickLinks from '@/components/content/quick-links/hosts/puck/config';
+import callToAction from '@/components/content-layouts/call-to-action/hosts/puck/config';
+import quickLinks from '@/components/content-units/quick-links/hosts/puck/config';
 import sectionNav from '@/components/page-structure/section-nav/hosts/puck/config';
 import degreeList from '@/components/live/degree-list/hosts/puck/config';
 import accordionItem from '@/components/primitives/accordion-item/hosts/puck/config';
@@ -32,11 +32,11 @@ import paragraph from '@/components/primitives/paragraph/hosts/puck/config';
 import card, {
 	withTemplate as cardWithTemplate,
 	withPreset as cardWithPreset,
-} from '@/components/content/card/hosts/puck/config';
+} from '@/components/content-units/card/hosts/puck/config';
 import {
 	DEFAULT_PRESET as DEFAULT_CARD_PRESET,
 	PRESETS as CARD_PRESETS,
-} from '@/components/content/card/frame/presets';
+} from '@/components/content-units/card/frame/presets';
 import degreeFinder from '@/components/interactive/degree-finder/hosts/puck/config';
 import eventList from '@/components/live/event-list/hosts/puck/config';
 import pullquote from '@/components/primitives/pullquote/hosts/puck/config';
@@ -53,8 +53,8 @@ import section, {
 import highlight, {
 	withTemplate as highlightWithTemplate,
 	withPreset as highlightWithPreset,
-} from '@/components/content/highlight/hosts/puck/config';
-import { PRESETS as HIGHLIGHT_PRESETS } from '@/components/content/highlight/frame/presets';
+} from '@/components/content-units/highlight/hosts/puck/config';
+import { PRESETS as HIGHLIGHT_PRESETS } from '@/components/content-units/highlight/frame/presets';
 import { SAMPLE as IMAGE_SAMPLE } from '@/components/primitives/image/props';
 import type { PuckComponentConfig } from '../../hosts/puck/types.ts';
 

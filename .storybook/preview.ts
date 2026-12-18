@@ -94,7 +94,7 @@ const preview: Preview = {
 	},
 	// WHY from the environment: the story tests run once per composition (vitest.config.mts).
 	// In Storybook itself it is unset, so stories open on Light, and a story with colors of its
-	// own (the Call to Action's gold) opens on those until the menu picks one.
+	// own (the Columns' gold Section) opens on those until the menu picks one.
 	initialGlobals: {
 		...( import.meta.env.VITE_UCF_COMPOSITION && {
 			composition: import.meta.env.VITE_UCF_COMPOSITION,
@@ -120,7 +120,7 @@ const preview: Preview = {
 		// Each group says where its components render (docs/architecture.md, "Three kinds of
 		// component"): Content (SSR) and Live (SSR) work without JavaScript; Interactive
 		// (CSR) needs it. Each component's meta also carries an `ssr` or `csr` tag, so the sidebar's
-		// tag filter can show one kind. Layouts (layouts/), ready-made bands, follow them; then
+		// tag filter can show one kind. Layouts (layouts/), ready-made sections, follow them; then
 		// Page Structure (page-structure/), the content components a page is built from; and last
 		// Primitives (primitives/), the pieces components are built from.
 		// Primitives carry `ssr`: they render without JavaScript.

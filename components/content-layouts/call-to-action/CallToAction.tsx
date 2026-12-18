@@ -1,11 +1,10 @@
 /**
- * The Call to Action: the one gold band on a page, asking for the action the page exists for.
+ * The Call to Action: asks for the action the page exists for, its text beside its buttons.
  * Why it's built this way: docs/architecture.md, "Built with frame()".
- * WHY the Section's markup: it is a band, with the Section's composition, width and spacing; its
- * own class marks which band it is.
+ * WHY no band of its own: it is placed in a Section, usually the page's one gold band, and
+ * takes its colors from the Section's roles like any content component.
  * SYNC: WordPress stores this markup in every post that uses the block.
  */
-import Section from '@/components/page-structure/section/Section';
 import { frame } from '@/core/frame/frame';
 import type { FrameProps, OwnProps, PresetProps } from '@/core/frame/types';
 import { PARTS } from './frame/parts.ts';
@@ -17,17 +16,15 @@ export type CallToActionProps = OwnProps< typeof PROPS > &
 	PresetProps< typeof PARTS, typeof PRESETS >;
 
 function CallToActionMarkup( {
-	composition = PROPS.composition.default,
 	children,
 	className,
 	area,
 	...props
 }: FrameProps< typeof PROPS > ) {
 	return (
-		<Section
+		<div
 			{ ...props }
-			composition={ composition }
-			className={ [ className, 'ucf-c-call-to-action' ]
+			className={ [ className, 'ucf-c', 'ucf-c-call-to-action' ]
 				.filter( Boolean )
 				.join( ' ' ) }
 		>
@@ -36,12 +33,12 @@ function CallToActionMarkup( {
 				{ className: 'ucf-c-call-to-action__content' },
 				children
 			) }
-		</Section>
+		</div>
 	);
 }
 
 /**
- * A gold band asking for one action, its text beside its buttons:
+ * One action asked for, its text beside its buttons, placed in a Section:
  *
  *   <CallToAction>…</CallToAction>
  *

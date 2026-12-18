@@ -1,7 +1,0 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
-
-exports[`CallToAction > renders the same in WordPress and React: dark, constrained, cozy 1`] = `"<section class="wp-block-ucf-content-call-to-action ucf-c-call-to-action ucf-section ucf-composition-dark ucf-section--cozy"><div class="ucf-section__inner ucf-section__inner--constrained"><div class="ucf-c-call-to-action__content"><p>Content</p></div></div></section>"`;
-
-exports[`CallToAction > renders the same in WordPress and React: defaults 1`] = `"<section class="wp-block-ucf-content-call-to-action ucf-c-call-to-action ucf-section ucf-composition-gold"><div class="ucf-section__inner ucf-section__inner--default"><div class="ucf-c-call-to-action__content"><p>Content</p></div></div></section>"`;
-
-exports[`CallToAction > renders the same in WordPress and React: with an anchor 1`] = `"<section id="apply" class="wp-block-ucf-content-call-to-action ucf-c-call-to-action ucf-section ucf-composition-gold"><div class="ucf-section__inner ucf-section__inner--default"><div class="ucf-c-call-to-action__content"><p>Content</p></div></div></section>"`;

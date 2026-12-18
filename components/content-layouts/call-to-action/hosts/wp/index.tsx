@@ -1,7 +1,5 @@
 /** Registers the Call to Action's block: its settings from its port, and its edit and save. */
 // WHY imported here: webpack builds the block's stylesheet from what its script imports.
-// WHY the Section's too: a Call to Action is a Section's band, on a page that may have no Section.
-import '@/components/page-structure/section/style.css';
 import '../../style.css';
 import { registerBlockType, type BlockConfiguration } from '@wordpress/blocks';
 
