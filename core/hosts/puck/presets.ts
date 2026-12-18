@@ -5,8 +5,13 @@
  * them. The "Open" design is a slot instead.
  */
 
-import type { Kind, PartDefinitions, ContentOf } from '../../frame/types.ts';
-import { findPreset } from '../../frame/read-parts.ts';
+import type {
+	ContentOf,
+	Kind,
+	NodeOf,
+	PartDefinitions,
+} from '../../frame/types.ts';
+import { findPreset, partsIn } from '../../frame/read-parts.ts';
 import type {
 	PuckObjectField,
 	PuckScalarField,
@@ -156,7 +161,10 @@ export function presetFieldsFor<
 	StoredProps extends { preset: string },
 	Fields extends { content: { objectFields: object } },
 >(
-	presets: readonly { name: string; parts: readonly { part: string }[] }[],
+	presets: readonly {
+		name: string;
+		parts: readonly NodeOf< { part: string } >[];
+	}[],
 	fields: Fields
 ) {
 	return ( data: { props: StoredProps } ): Fields => {
@@ -169,7 +177,7 @@ export function presetFieldsFor<
 		// The preset's parts, in its order: the panel reads as the card does, top to bottom.
 		const used = [
 			...new Set(
-				findPreset( presets, data.props.preset ).parts.map(
+				partsIn( findPreset( presets, data.props.preset ).parts ).map(
 					( { part } ) => part
 				)
 			),

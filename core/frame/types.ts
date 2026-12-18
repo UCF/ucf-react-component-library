@@ -16,6 +16,8 @@ import type {
 	ReactNode,
 } from 'react';
 
+import type { ColumnEditableProps } from '@/components/primitives/column/props';
+import type { ColumnsEditableProps } from '@/components/primitives/columns/props';
 import type { PropDefinitions, PropsOf } from '../hosts/prop-definitions.ts';
 
 // ── §1 Parts: the content a component holds ──────────────────────────────────────────────────────
@@ -69,6 +71,34 @@ export type ResolvedPart = {
 	} & KindContent[ KindName ];
 }[ Kind ];
 
+// ── §1b The tree: parts laid out in Columns ──────────────────────────────────────────────────────
+//
+// What a preset holds: parts, and Columns around them, to any depth. `Leaf` is the part as it is
+// written there (PartOf in a preset, ResolvedPart in a host).
+
+/** One Column of a Columns, and what is inside it. */
+export type ColumnNode< Leaf > = {
+	block: 'Column';
+	props?: Partial< ColumnEditableProps >;
+	children: readonly NodeOf< Leaf >[];
+};
+
+/** A Columns: only Columns go in, as in core Columns. */
+export type ColumnsNode< Leaf > = {
+	block: 'Columns';
+	props?: Partial< ColumnsEditableProps >;
+	children: readonly ColumnNode< Leaf >[];
+};
+
+/** One node of a tree: a part, or Columns around parts. A Column goes only in a Columns. */
+export type NodeOf< Leaf > = Leaf | ColumnsNode< Leaf >;
+
+/** Any node, a Column included: what each host's parts-to-* file walks. */
+export type AnyNodeOf< Leaf > = NodeOf< Leaf > | ColumnNode< Leaf >;
+
+/** A tree as each host reads it: from resolveParts(). */
+export type ResolvedNode = NodeOf< ResolvedPart >;
+
 // ── §2 Presets: named designs ────────────────────────────────────────────────────────────────────
 //
 // A named mix of a component's props and parts ("Card: Pathway"). presets.ts.
@@ -90,8 +120,8 @@ export type Preset< Props, Part > = {
 	props: Partial< Props >;
 	/** Whether it has a background image. WHY a flag: WordPress must not save a sample one. */
 	background?: boolean;
-	/** What it starts with inside, in order. */
-	parts: readonly Part[];
+	/** What it starts with inside, in order: parts, and Columns around them. */
+	parts: readonly NodeOf< Part >[];
 };
 
 // ── §3 Your markup: the props it gets, its areas, and what a site passes ─────────────────────────
@@ -149,14 +179,19 @@ export type PresetsOf<
 	Parts extends PartDefinitions,
 > = readonly Preset< PropsOf< Props >, PartOf< Parts > >[];
 
+/** The names of the parts in a tree, at any depth. */
+type NamesIn< Node > = Node extends { part: infer PartName }
+	? PartName
+	: Node extends { children: readonly ( infer Child )[] }
+		? NamesIn< Child >
+		: never;
+
 /** The names of the parts a preset holds: `pathway` → `'eyebrow' | 'display' | …`. */
 type PartsIn< Presets extends readonly { name: string }[], Name > =
 	Extract< Presets[ number ], { name: Name } > extends {
-		parts: readonly ( infer Part )[];
+		parts: readonly ( infer Node )[];
 	}
-		? Part extends { part: infer PartName }
-			? PartName
-			: never
+		? NamesIn< Node >
 		: never;
 
 /**

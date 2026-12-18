@@ -9,9 +9,15 @@
  * no `#` address, for the same reason.
  */
 
+import { PROPS as COLUMN } from '@/components/primitives/column/props';
+import { PROPS as COLUMNS } from '@/components/primitives/columns/props';
 import { unhandledPart } from '../../frame/read-parts.ts';
-import type { ResolvedPart } from '../../frame/types.ts';
+import type { AnyNodeOf, ResolvedPart } from '../../frame/types.ts';
+import { defaultsIn } from '../read-props.ts';
 import type { PuckSlot } from './types.ts';
+
+/** The Columns' and Column's props, for their defaults. */
+const CONTAINERS = { Columns: COLUMNS, Column: COLUMN } as const;
 
 /**
  * The Button primitive's variant for a link or button part.
@@ -36,12 +42,26 @@ const labelOf = ( part: ResolvedPart ) => {
 };
 
 /**
- * Parts as the library's primitives.
+ * A tree as the library's primitives: each part, and the Columns around them, their children in
+ * `blocks`, the slot each names.
+ * WHY no ids: Puck gives each inserted item its own; one here would be shared by every copy.
  *
- * @param parts Parts, from resolveParts().
+ * @param nodes A tree, from resolveParts().
  */
-export function toPrimitives( parts: ResolvedPart[] ): PuckSlot {
-	return parts.map( ( part ) => {
+export function toPrimitives(
+	nodes: readonly AnyNodeOf< ResolvedPart >[]
+): PuckSlot {
+	return nodes.map( ( part ) => {
+		if ( 'block' in part ) {
+			return {
+				type: part.block,
+				props: {
+					...defaultsIn( CONTAINERS[ part.block ], 'puck' ),
+					...part.props,
+					blocks: toPrimitives( part.children ),
+				},
+			};
+		}
 		switch ( part.kind ) {
 			case 'image':
 				return {

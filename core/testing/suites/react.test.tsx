@@ -12,14 +12,15 @@ import { SAMPLE as IMAGE_SAMPLE } from '@/components/primitives/image/props';
 import { Card as CardWithPresets } from '@/components/content/card/index';
 import Button from '@/components/primitives/button/Button';
 import { presetContent, renderParts } from '../../frame/index.ts';
-import type { PartDefinitions } from '../../frame/types.ts';
+import { partsIn } from '../../frame/read-parts.ts';
+import type { NodeOf, PartDefinitions } from '../../frame/types.ts';
 
 type Entry = Record< string, unknown >;
 type Preset = {
 	name: string;
 	props: Record< string, unknown >;
 	background?: boolean;
-	parts: { part: string }[];
+	parts: NodeOf< { part: string } >[];
 };
 
 const entries = import.meta.glob< Entry >( '../../../components/*/*/index.ts', {
@@ -73,7 +74,7 @@ describe.each( withPresets.map( ( item ) => [ item.component, item ] ) )(
 			);
 
 			it( 'renders each of its parts, with the class that styles it', () => {
-				const missing = preset.parts
+				const missing = partsIn( preset.parts )
 					.map( ( { part } ) => partDefinitions[ part ]?.className )
 					.filter(
 						( className ): className is string =>
@@ -84,7 +85,7 @@ describe.each( withPresets.map( ( item ) => [ item.component, item ] ) )(
 			} );
 
 			it( 'shows the site’s image in an image part', () => {
-				const images = preset.parts.filter(
+				const images = partsIn( preset.parts ).filter(
 					( { part } ) => partDefinitions[ part ]?.kind === 'image'
 				);
 				expect( html.includes( 'src="/photo.jpg"' ) ).toBe(
@@ -135,7 +136,7 @@ const contentFor = ( part: string, kind: string | undefined ) =>
  * @param preset The preset.
  */
 const sampleTextIn = ( html: string, preset: Preset ) =>
-	( preset.parts as unknown as { text?: string }[] )
+	( partsIn( preset.parts ) as unknown as { text?: string }[] )
 		.flatMap( ( part ) => ( part.text ? [ part.text ] : [] ) )
 		.filter( ( text ) => html.includes( text ) );
 
@@ -146,7 +147,7 @@ describe.each( wrapped )( '%s with a preset', ( _, Component ) => {
 
 	describe.each( presets )( 'the $name preset', ( preset ) => {
 		const content = Object.fromEntries(
-			preset.parts.map( ( { part } ) => [
+			partsIn( preset.parts ).map( ( { part } ) => [
 				part,
 				contentFor( part, partDefinitions[ part ]?.kind ),
 			] )
@@ -176,7 +177,7 @@ describe.each( wrapped )( '%s with a preset', ( _, Component ) => {
 
 		it( 'fills each part from `content`, in the preset’s order and looks', () => {
 			const html = render( { preset: preset.name, content } );
-			const expected = preset.parts.map( ( { part } ) => {
+			const expected = partsIn( preset.parts ).map( ( { part } ) => {
 				const value = content[ part ];
 				return typeof value === 'string'
 					? value
@@ -189,7 +190,7 @@ describe.each( wrapped )( '%s with a preset', ( _, Component ) => {
 			expect( [ ...positions ].sort( ( a, b ) => a - b ) ).toEqual(
 				positions
 			);
-			const unstyled = preset.parts
+			const unstyled = partsIn( preset.parts )
 				.map( ( { part } ) => partDefinitions[ part ]?.className )
 				.filter(
 					( className ): className is string =>

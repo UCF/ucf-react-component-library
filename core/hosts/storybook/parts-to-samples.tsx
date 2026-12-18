@@ -9,12 +9,12 @@ import '@/components/primitives/image/style.css';
 import '@/components/primitives/paragraph/style.css';
 import { PLACEHOLDER_IMAGE } from '../../../.storybook/placeholder.ts';
 import { renderParts as renderPartsWith } from '../../frame/render-parts.tsx';
-import type { ResolvedPart } from '../../frame/types.ts';
+import type { AnyNodeOf, ResolvedPart } from '../../frame/types.ts';
 
 /**
- * Parts as primitives, with the sample photo.
+ * A tree as primitives, with the sample photo.
  *
- * @param parts Parts, from resolveParts().
+ * @param nodes A tree, from resolveParts().
  */
-export const renderParts = ( parts: ResolvedPart[] ) =>
-	renderPartsWith( parts, { imageUrl: PLACEHOLDER_IMAGE } );
+export const renderParts = ( nodes: readonly AnyNodeOf< ResolvedPart >[] ) =>
+	renderPartsWith( nodes, { imageUrl: PLACEHOLDER_IMAGE } );

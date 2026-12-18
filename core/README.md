@@ -76,11 +76,11 @@ design/                      a layer over the design tokens (tokens/ at the repo
   compositions.ts         2  ★ the section color schemes (Light, Dark, Bold Gold…) for a Colors prop
 
 frame/                       CONTENT components                       (shipped as @ucf/components/react)
-  types.ts              3–5  ★ §1 parts · §2 presets · §3 your markup's props and areas · §4 the
+  types.ts              3–5  ★ §1 parts and the tree · §2 presets · §3 your markup's props and areas · §4 the
                                definition · §5 the port
   frame.tsx               5  ★ frame(): your markup + its definition → the component and its port
   read-parts.ts           5  ★ findPreset(), resolveParts()
-  render-parts.tsx        5    parts → React elements; presetContent()
+  render-parts.tsx        5    parts and Columns → React elements; presetContent()
   index.ts                     a React site's entry
 
 hosts/                       each environment, and EVERY component's props
@@ -97,13 +97,13 @@ hosts/                       each environment, and EVERY component's props
       links-control.tsx   6    EVERY: a links prop as a text field and a Section picker per link
       tiles-control.tsx   6    EVERY: a tiles prop as text, description and address per tile
     icons.ts              6    every icon a block or preset names
-    parts-to-blocks.ts    6    CONTENT: parts → core blocks
+    parts-to-blocks.ts    6    CONTENT: parts and Columns → core blocks
     block.tsx             6  ★ CONTENT: the whole block: §1 sidebar · §2 edit · §3 save · §4 settings
   puck/                                                               (shipped with the Puck configs)
     types.ts              6  ★ Puck's own config shape, without importing Puck
     props-to-fields.ts    6  ★ EVERY: props → Puck fields (puckFields)
     list-field.tsx        6    EVERY: a list prop as checkboxes
-    parts-to-primitives.ts 6   CONTENT: parts → primitives in Puck's slot
+    parts-to-primitives.ts 6   CONTENT: parts and Columns → primitives in Puck's slot
     presets.ts            6    CONTENT: the Design picker and a field per part
     config.tsx            6  ★ CONTENT: the whole Puck config (puckConfig)
   storybook/                                                          (never shipped)
@@ -131,7 +131,7 @@ suites are the exception; they find every component by searching `components/`.
 | **attribute**          | how WordPress saves a prop in a post; named in block.json                                                 |
 | **part**               | one piece of content inside a content component: its title, an image, a button                            |
 | **part kind**          | what a part is: heading, text, image, link or button. Not the same as a component kind                    |
-| **preset**             | a named design: some props and a list of parts ("Card: Pathway")                                          |
+| **preset**             | a named design: some props and its parts, in Columns where it sets them side by side ("Card: Pathway")    |
 | **area**               | a space in your markup where content goes; each host fills it its own way (inner blocks, a Puck slot)     |
 | **definition**         | everything that describes a content component (slug, title, props, parts, presets), as `frame()` takes it |
 | **frame()**            | the function that joins your markup to its definition and gives back the component                        |
@@ -222,8 +222,8 @@ opens an **area** called `content`, and whatever the host provides goes there:
 ```
 
 **Steps 5 and 6. Each host fills that area its own way.** `frame/read-parts.ts` is the shared
-step: `resolveParts()` turns a preset's list of parts into plain descriptions (part kind, class,
-text). Each host's `parts-to-*` file then renders them:
+step: `resolveParts()` turns a preset's parts, and the Columns around them, into plain
+descriptions (part kind, class, text). Each host's `parts-to-*` file then renders them:
 
 | Where      | What the `title` part becomes                                                   | The code                                                                    |
 | ---------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |

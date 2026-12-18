@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { PLACEHOLDER_ALT } from '../../../../../.storybook/placeholder.ts';
 import { resolveParts } from '@/core/frame/read-parts';
+import type { NodeOf } from '@/core/frame/types';
 import { defaultsIn } from '@/core/hosts/read-props';
 import { argTypesOf } from '@/core/hosts/storybook/props-to-controls';
 import { renderParts } from '@/core/hosts/storybook/parts-to-samples';
@@ -17,7 +18,10 @@ import '../../style.css';
  * @param name    A preset's name in presets.ts.
  * @param content Parts in place of the preset's own, for a row of different ones.
  */
-function preset( name: string, content?: ( readonly Part[] )[] ): Story {
+function preset(
+	name: string,
+	content?: ( readonly NodeOf< Part >[] )[]
+): Story {
 	const { props, parts } = presetNamed( name );
 	const all = content ?? [ parts ];
 	return {

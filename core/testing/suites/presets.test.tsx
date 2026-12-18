@@ -15,7 +15,7 @@ import {
 	toBlocks,
 	type BlockTemplate,
 } from '../../hosts/wordpress/parts-to-blocks.ts';
-import { resolveParts } from '../../frame/read-parts.ts';
+import { partsIn, resolveParts } from '../../frame/read-parts.ts';
 import type { PropDefinitions } from '../../hosts/prop-definitions.ts';
 
 type Preset = PresetOf< Record< string, unknown >, unknown >;
@@ -92,6 +92,24 @@ const definitions = byComponent(
 	)
 );
 
+/** The blocks that only hold others: core Columns and Buttons, and the Group a Column uses. */
+const CONTAINERS = new Set( [
+	'core/columns',
+	'core/column',
+	'core/buttons',
+	'core/group',
+] );
+
+/**
+ * A template's blocks that hold content, at any depth: one for each part.
+ *
+ * @param template A block template.
+ */
+const leaves = ( template: BlockTemplate ): BlockTemplate =>
+	template.flatMap( ( block ) =>
+		CONTAINERS.has( block[ 0 ] ) ? leaves( block[ 2 ] ?? [] ) : [ block ]
+	);
+
 describe.each( Object.keys( presetFiles ).sort() )( '%s', ( component ) => {
 	const { PRESETS = [], DEFAULT_PRESET } = presetFiles[ component ] ?? {};
 	const icons = ICONS;
@@ -103,10 +121,14 @@ describe.each( Object.keys( presetFiles ).sort() )( '%s', ( component ) => {
 		expect( registered().map( ( variation ) => variation.name ) ).toEqual(
 			PRESETS.map( ( preset ) => preset.name )
 		);
-		// A component with no presets (the Section) has no variations, so no default one.
+		// WHY: a default that is no preset (the Section's plain band) is the block itself.
 		expect(
 			registered().find( ( variation ) => variation.isDefault )?.name
-		).toBe( PRESETS.length ? DEFAULT_PRESET?.name : undefined );
+		).toBe(
+			PRESETS.some( ( preset ) => preset.name === DEFAULT_PRESET?.name )
+				? DEFAULT_PRESET?.name
+				: undefined
+		);
 	} );
 
 	// WHY: whatever a new block starts with is published if an editor misses it. Placeholders
@@ -142,10 +164,13 @@ describe.each( Object.keys( presetFiles ).sort() )( '%s', ( component ) => {
 			).toEqual( [] );
 		} );
 
-		it( 'starts with a block for each of its parts', () => {
-			expect( inWordPress()?.innerBlocks ).toHaveLength(
-				preset.parts.length
-			);
+		it( 'starts with a block for each of its parts, at any depth', () => {
+			expect(
+				leaves(
+					( inWordPress()?.innerBlocks ??
+						[] ) as unknown as BlockTemplate
+				)
+			).toHaveLength( partsIn( preset.parts as never ).length );
 		} );
 
 		// WHY: in the inserter, a preset's icon and the block's name in its title say which

@@ -244,9 +244,9 @@ Components are built from primitives in `components/primitives/` (architecture.m
 
     - The theme's core Columns styles to match the primitive's: its gaps (spacing 40, 60, 80)
       and its stacking (one column below 36rem of Columns), so a layout looks the same in both.
-    - A `columns` part kind for frames' templates, written to core Columns in WordPress:
-      `distribution` as each Column's width (`2:1` is 66.66% and 33.33%), `gap` as
-      `style.spacing.blockGap`, `valign` as `verticalAlignment`.
+    - Reversed Columns (`order`): core Columns can't swap sides, so a layout with them has no
+      WordPress block (`core/hosts/wordpress/parts-to-blocks.ts` refuses it). A class on core Columns
+      that the theme styles is one way.
 
 1. **Cover / Hero frame:** media, scrim, height, split, patterns inside.
 1. **Lock core down** in the plugin: the allowed block list, and core's design controls off.
