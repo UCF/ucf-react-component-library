@@ -278,18 +278,28 @@ export function blockSettings<
 ): Pick< BlockConfiguration< Attributes >, 'icon' | 'example' | 'variations' > {
 	const { props, parts, presets, defaultPreset, wpIcon } = component.port;
 	const [ backgroundProp ] = mediaProps( props );
+	/**
+	 * A preview's attributes: the preset's, and a sample background it never saves.
+	 *
+	 * @param preset     The preset previewed.
+	 * @param attributes Its attributes.
+	 */
+	const previewOf = (
+		preset: typeof defaultPreset,
+		attributes: object
+	) => ( {
+		...attributes,
+		// A sample background, never saved: the preview shows what the design is for.
+		...( preset.background &&
+			backgroundProp && {
+				[ backgroundProp ]: IMAGE_SAMPLE.url,
+			} ),
+	} );
 	// UPSTREAM: @wordpress/blocks types `example` and variations' inner blocks loosely.
 	return {
 		icon: ICONS[ wpIcon ],
 		example: {
-			attributes: {
-				...defaultPreset.props,
-				// A sample background, never saved: the preview shows what the block is for.
-				...( defaultPreset.background &&
-					backgroundProp && {
-						[ backgroundProp ]: IMAGE_SAMPLE.url,
-					} ),
-			},
+			attributes: previewOf( defaultPreset, defaultPreset.props ),
 			innerBlocks: toExampleBlocks(
 				toBlocks( resolveParts( parts, defaultPreset.parts ), {
 					sample: true,
@@ -297,15 +307,27 @@ export function blockSettings<
 			),
 		} as unknown as BlockConfiguration< Attributes >[ 'example' ],
 		// WHY a default: inserting the block gives the common one.
-		variations: presets.map( ( preset ) => ( {
-			name: preset.name,
-			title: preset.title,
-			description: preset.description,
-			icon: ICONS[ preset.wpIcon ],
-			attributes: preset.props,
-			innerBlocks: toBlocks( resolveParts( parts, preset.parts ) ),
-			isDefault: preset === defaultPreset,
-			scope: [ 'inserter' ],
-		} ) ) as unknown as BlockVariation< Attributes >[],
+		variations: presets.map( ( preset ) => {
+			// FIX: a Puck-only prop (the Section's `anchor`) would replace WordPress's own.
+			const attributes = ownProps( preset.props as Attributes, props );
+			const tree = resolveParts( parts, preset.parts );
+			return {
+				name: preset.name,
+				title: preset.title,
+				description: preset.description,
+				icon: ICONS[ preset.wpIcon ],
+				attributes,
+				innerBlocks: toBlocks( tree ),
+				// The inserter's preview of the variation, with its sample content; never saved.
+				example: {
+					attributes: previewOf( preset, attributes ),
+					innerBlocks: toExampleBlocks(
+						toBlocks( tree, { sample: true } )
+					),
+				},
+				isDefault: preset === defaultPreset,
+				scope: [ 'inserter' ],
+			};
+		} ) as unknown as BlockVariation< Attributes >[],
 	};
 }
