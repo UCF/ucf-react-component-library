@@ -49,10 +49,10 @@ addons.setConfig( {
 	// SYNC: the groups in preview.ts's storySort, as Storybook writes their ids.
 	sidebar: {
 		collapsedRoots: [
-			'content-ssr',
+			'content-units-ssr',
+			'content-layouts-ssr',
 			'live-ssr',
 			'interactive-csr',
-			'layouts',
 			'page-structure',
 			'primitives',
 		],

@@ -17,7 +17,7 @@ import '../../style.css';
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Layouts/Call to Action',
+	title: 'Content Layouts (SSR)/Call to Action',
 	tags: [ 'ssr' ],
 	component: CallToAction,
 	// WHY the defaults: what a new Call to Action starts with in WordPress and Puck.

@@ -531,7 +531,7 @@ import '../../style.css';
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Content (SSR)/${ n.title }',
+	title: 'Content Units (SSR)/${ n.title }',
 	tags: [ 'ssr' ],
 	component: ${ n.Name },
 	// WHY the defaults: what a new ${ n.title } starts with in WordPress and Puck.

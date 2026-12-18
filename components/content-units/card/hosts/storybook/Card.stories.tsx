@@ -24,7 +24,7 @@ import '../../style.css';
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Content (SSR)/Card',
+	title: 'Content Units (SSR)/Card',
 	tags: [ 'ssr' ],
 	component: Card,
 	// WHY the defaults: what a new Card starts with in WordPress and Puck.

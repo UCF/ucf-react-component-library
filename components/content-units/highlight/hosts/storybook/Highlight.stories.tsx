@@ -62,7 +62,7 @@ const logo: Part = { part: 'logo', alt: PLACEHOLDER_ALT };
 
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Content (SSR)/Highlight',
+	title: 'Content Units (SSR)/Highlight',
 	tags: [ 'ssr' ],
 	component: Highlight,
 	// WHY the defaults: what a new Highlight starts with in WordPress and Puck.

@@ -118,21 +118,22 @@ const preview: Preview = {
 		layout: 'fullscreen',
 		// WHY: content, live, interactive, the order the architecture doc explains them in.
 		// Each group says where its components render (docs/architecture.md, "Three kinds of
-		// component"): Content (SSR) and Live (SSR) work without JavaScript; Interactive
-		// (CSR) needs it. Each component's meta also carries an `ssr` or `csr` tag, so the sidebar's
-		// tag filter can show one kind. Layouts (layouts/), ready-made sections, follow them; then
-		// Page Structure (page-structure/), the content components a page is built from; and last
-		// Primitives (primitives/), the pieces components are built from.
+		// component"): Content Units (SSR), Content Layouts (SSR) and Live (SSR) work without
+		// JavaScript; Interactive (CSR) needs it. Each group is named for its bucket
+		// (content-units/, content-layouts/). Each component's meta also carries an `ssr` or `csr`
+		// tag, so the sidebar's tag filter can show one kind. Then Page Structure
+		// (page-structure/), the content components a page is built from; and last Primitives
+		// (primitives/), the pieces components are built from.
 		// Primitives carry `ssr`: they render without JavaScript.
 		// SYNC: .storybook/manager.ts collapses each of these groups.
 		options: {
 			storySort: {
 				order: [
 					'Welcome',
-					'Content (SSR)',
+					'Content Units (SSR)',
+					'Content Layouts (SSR)',
 					'Live (SSR)',
 					'Interactive (CSR)',
-					'Layouts',
 					'Page Structure',
 					'Primitives',
 				],

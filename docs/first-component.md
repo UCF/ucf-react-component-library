@@ -10,7 +10,7 @@ This guide has three parts:
    same files, and get it into WordPress.
 
 Before you start, follow "Quick start" in the [README](../README.md) and run
-`npm run storybook`. Open **Content (SSR) → Card** to see what you're about to read.
+`npm run storybook`. Open **Content Units (SSR) → Card** to see what you're about to read.
 
 ---
 
@@ -282,7 +282,7 @@ ucf.edu and shows them. That can only happen in the browser, so the rules flip:
 | Its React code may  | Turn props into markup, nothing else     | Hold state, run effects, fetch data                      |
 | WordPress block     | `save.tsx` stores the HTML               | `render.php` writes a container; `view.tsx` mounts React |
 | Changing its markup | Breaks saved posts without a deprecation | Free: nothing is saved                                   |
-| Storybook group     | Content (SSR)                            | Interactive (CSR)                                        |
+| Storybook group     | Content Units (SSR)                      | Interactive (CSR)                                        |
 
 Open **Interactive (CSR) → Degree Finder** in Storybook and try it: choose Bachelors, then
 type "computer" or "psych".
@@ -502,7 +502,7 @@ Added it to:
 
 You now have the Card's files with placeholders in them: one setting (alignment), two parts (a
 title and a sentence) and one preset. It already passes every check. Find it in Storybook under
-**Content (SSR)**.
+**Content Units (SSR)**.
 
 ### 3. Fill it in, as the Card does
 

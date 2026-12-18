@@ -157,8 +157,9 @@ One name per component, spelled the same way in every layer:
   suffix; how it reads goes in the description ("a fact written as a complete statement").
 - **Interactive is named for the subject and the task:** Degree Finder, Tuition Calculator,
   Event Search.
-- **In Storybook, a component sits under its kind** and carries the matching tag:
-  `Content (SSR)/Highlight` and `Live (SSR)/Event List` with `tags: [ 'ssr' ]`,
+- **In Storybook, a component sits under its bucket's group,** named with where it renders,
+  and carries the matching tag: `Content Units (SSR)/Highlight`,
+  `Content Layouts (SSR)/Call to Action` and `Live (SSR)/Event List` with `tags: [ 'ssr' ]`,
   `Interactive (CSR)/Degree Finder` with `tags: [ 'csr' ]`. The Section, Hero and Section
   Nav sit under `Page Structure`, as their folder does, with `tags: [ 'ssr' ]`. A component's
   first story is `Default`; its presets and measured checks follow it in the same file, so each
