@@ -9,7 +9,7 @@ import '../../style.css';
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/List',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: List,
 	args: defaultsIn( PROPS, 'puck' ),
 	argTypes: argTypesOf( PROPS ),

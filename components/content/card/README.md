@@ -62,5 +62,5 @@ Card
 | `style.css`        | the box, the background, and every class in PARTS                                                                                                              |
 | `hosts/wp/`        | WordPress's usual files, each a one-line call: `block.json`, `index.tsx` (registers it), `edit.tsx` (`blockEdit()`), `save.tsx` (`blockSave()`: what's stored) |
 | `hosts/puck/`      | `config.tsx`: `puckConfig( Card )`, with `withTemplate()` and `withPreset()`                                                                                   |
-| `hosts/storybook/` | `Card.stories.tsx` (props), `Card.presets.stories.tsx`, `Card.checks.stories.tsx`                                                                              |
+| `hosts/storybook/` | `Card.stories.tsx`: its props, its presets and its measured checks                                                                                             |
 | `tests/`           | `Card.test.tsx` (markup); its presets are checked by `core/testing/suites/presets.test.tsx`                                                                    |

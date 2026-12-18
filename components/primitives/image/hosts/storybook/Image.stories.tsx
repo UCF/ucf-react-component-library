@@ -16,7 +16,7 @@ const { className, ...defaults } = defaultsIn( PROPS, 'puck' );
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/Image',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: Image,
 	args: {
 		...( defaults as ImageProps ),

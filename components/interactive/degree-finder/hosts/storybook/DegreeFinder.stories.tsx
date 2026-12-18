@@ -8,8 +8,8 @@ import '../../style.css';
 // Try Bachelors, then "computer" or "psych".
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Interactive (Client)/Degree Finder',
-	tags: [ 'client' ],
+	title: 'Interactive (CSR)/Degree Finder',
+	tags: [ 'csr' ],
 	component: DegreeFinder,
 	args: { client: createSampleClient() },
 	argTypes: {

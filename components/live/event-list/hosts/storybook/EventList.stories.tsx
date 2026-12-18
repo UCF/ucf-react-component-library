@@ -18,8 +18,8 @@ const defaults = defaultsIn( PROPS, 'wp' );
  */
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
-	title: 'Live (Server)/Event List',
-	tags: [ 'server' ],
+	title: 'Live (SSR)/Event List',
+	tags: [ 'ssr' ],
 	component: EventList,
 	argTypes: argTypesOf( PROPS ),
 	args: {

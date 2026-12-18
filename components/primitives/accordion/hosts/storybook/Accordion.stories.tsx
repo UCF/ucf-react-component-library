@@ -56,7 +56,7 @@ function Example( { script }: { script: boolean } ) {
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/Accordion',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: Example,
 	args: { script: true },
 	argTypes: { script: { control: 'boolean' } },

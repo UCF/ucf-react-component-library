@@ -50,7 +50,7 @@ const Example = ( props: ColumnsProps ) => (
 const meta = {
 	// SYNC: the group names and tags are explained in .storybook/preview.ts.
 	title: 'Primitives/Columns',
-	tags: [ 'server' ],
+	tags: [ 'ssr' ],
 	component: Columns,
 	argTypes: argTypesOf( PROPS ),
 	args: defaults,
