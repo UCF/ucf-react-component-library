@@ -507,7 +507,8 @@ content, so in WordPress it holds core blocks (see "Frames").
   Column can't hold a Column. It uses the Accordion through `withItems( 'AccordionItem' )`: only
   Accordion Items go in, and a new one starts with two. An Accordion Item's slot is its answer.
   WHY not core's names for the Columns: it lays out on a 12-column grid with five named
-  distributions (P1's names), not free widths, so every page lines up. WordPress editors place
+  distributions (P1's names), plus `1:auto` for a main side and an aside as wide as its content,
+  not free widths, so every page lines up. WordPress editors place
   core Columns instead, which the theme styles (docs/todo.md).
 
 ## Frames

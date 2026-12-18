@@ -22,6 +22,7 @@ function ColumnsMarkup( {
 	distribution = PROPS.distribution.default,
 	gap = PROPS.gap.default,
 	valign = PROPS.valign.default,
+	order = PROPS.order.default,
 	children,
 	className,
 	area,
@@ -41,6 +42,7 @@ function ColumnsMarkup( {
 			}
 			data-gap={ gap === PROPS.gap.default ? undefined : gap }
 			data-valign={ valign === PROPS.valign.default ? undefined : valign }
+			data-order={ order === PROPS.order.default ? undefined : order }
 		>
 			{ area(
 				'content',
